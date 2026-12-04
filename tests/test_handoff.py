@@ -1,0 +1,68 @@
+"""Provisional agent-platform handoff: structure, element separation and research pinning.
+
+Set PYA_RESEARCH_CHECKOUT to a pick-your-ai-research checkout that contains the pinned
+commit to run the research cross-checks; they read git objects only.
+"""
+from copy import deepcopy
+import os
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from validate_handoff import FIXTURES, load, record_errors  # noqa: E402
+
+RECORDS = {path.name: load(path) for path in sorted(FIXTURES.glob("*.json"))}
+
+
+class HandoffShapeTests(unittest.TestCase):
+    def test_fixtures_are_valid_provisional_and_withheld(self):
+        self.assertEqual(set(RECORDS), {"google-adk.provisional.json", "openai-agents.provisional.json"})
+        for name, record in RECORDS.items():
+            with self.subTest(name=name):
+                self.assertEqual(record_errors(record), [])
+                self.assertEqual((record["decision_status"], record["publication_state"]), ("provisional", "withheld"))
+
+    def test_roles_keep_platform_framework_runtime_and_offerings_apart(self):
+        roles = {name: {e["role"] for e in r["elements"]} for name, r in RECORDS.items()}
+        self.assertLessEqual({"vendor_platform", "sdk_framework", "session_store", "model_offering"},
+                             roles["openai-agents.provisional.json"] & roles["google-adk.provisional.json"])
+        self.assertIn("managed_runtime", roles["google-adk.provisional.json"])
+        self.assertNotIn("managed_runtime", roles["openai-agents.provisional.json"],
+                         "no OpenAI-operated runtime is evidenced")
+        self.assertIn("hosted_tool", roles["openai-agents.provisional.json"])
+
+    def test_rejects_unevidenced_or_overclaimed_elements(self):
+        base = RECORDS["openai-agents.provisional.json"]
+        cases = []
+        record = deepcopy(base); record["elements"][1]["evidence"] = []; cases.append(("no evidence", record))
+        record = deepcopy(base); record["elements"][-1]["research_catalog_ref"] = base["elements"][1]["research_catalog_ref"]
+        cases.append(("unknown with catalog ref", record))
+        record = deepcopy(base); del record["elements"][-1]["unknown_reason"]; cases.append(("unknown without reason", record))
+        record = deepcopy(base); record["publication_state"] = "published"; cases.append(("published", record))
+        record = deepcopy(base); record["elements"].append(deepcopy(base["elements"][0])); cases.append(("duplicate", record))
+        record = deepcopy(base); record["elements"][0]["role"] = "orchestrator"; cases.append(("unlisted role", record))
+        record = deepcopy(base); record["elements"][1]["evidence"][0].pop("register_id"); cases.append(("register id", record))
+        for label, record in cases:
+            with self.subTest(case=label):
+                self.assertTrue(record_errors(record))
+
+
+@unittest.skipUnless(os.environ.get("PYA_RESEARCH_CHECKOUT"), "set PYA_RESEARCH_CHECKOUT for pinned research checks")
+class PinnedResearchTests(unittest.TestCase):
+    def test_every_citation_and_catalog_ref_matches_the_pinned_research_commit(self):
+        research = os.environ["PYA_RESEARCH_CHECKOUT"]
+        for name, record in RECORDS.items():
+            with self.subTest(name=name):
+                self.assertEqual(record_errors(record, research), [])
+        broken = deepcopy(RECORDS["google-adk.provisional.json"])
+        broken["elements"][1]["evidence"][0]["register_id"] = "A47"
+        broken["elements"][1]["research_catalog_ref"]["kind"] = "tool"
+        errors = record_errors(broken, research)
+        self.assertTrue(any("not in register A47" in e for e in errors))
+        self.assertTrue(any("id/kind" in e for e in errors))
+
+
+if __name__ == "__main__":
+    unittest.main()

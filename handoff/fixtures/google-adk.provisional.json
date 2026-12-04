@@ -1,0 +1,168 @@
+{
+  "schema_version": "cloud-agents-agent-platform-draft-0.0.1",
+  "decision_status": "provisional",
+  "synthetic": false,
+  "publication_state": "withheld",
+  "record_id": "agent_platform.google-adk",
+  "platform_vendor": {
+    "id": "vendor.google",
+    "name": "Google"
+  },
+  "research_basis": {
+    "repository": "Pick-Your-AI/pick-your-ai-research",
+    "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+    "path": "research/T4-agents-integrations/agent-framework.md",
+    "sha256": "71919ebfa8a2337620a2b7d51551678408f6527e01137b8463fc097760958272"
+  },
+  "elements": [
+    {
+      "element_id": "google.platform",
+      "role": "vendor_platform",
+      "name": "Google agent tooling",
+      "version": null,
+      "operator": "provider",
+      "status": "evidenced",
+      "evidence": [
+        {
+          "basis": "research_register",
+          "register_id": "A42",
+          "source_uri": "https://github.com/google/adk-python/blob/main/README.md"
+        }
+      ],
+      "research_catalog_ref": null
+    },
+    {
+      "element_id": "google.adk-python",
+      "role": "sdk_framework",
+      "name": "Google Agent Development Kit (Python)",
+      "version": "2.12.0",
+      "operator": "application",
+      "status": "evidenced",
+      "evidence": [
+        {
+          "basis": "research_register",
+          "register_id": "A42",
+          "source_uri": "https://pypi.org/pypi/google-adk/json"
+        }
+      ],
+      "research_catalog_ref": {
+        "path": "catalog/proposals/t4a-google-adk-python.json",
+        "id": "agent_framework.google-adk-python",
+        "kind": "agent_framework",
+        "sha256": "fcaac328b09d5a9a32b146229c94e5d3fcdfd5b2a338039696fe7e0a3c7b147a"
+      }
+    },
+    {
+      "element_id": "google.adk-python.database-session-service",
+      "role": "session_store",
+      "name": "Google ADK DatabaseSessionService",
+      "version": "2.12.0",
+      "operator": "application",
+      "status": "evidenced",
+      "evidence": [
+        {
+          "basis": "research_register",
+          "register_id": "A47",
+          "source_uri": "https://adk.dev/sessions/session/index.md"
+        }
+      ],
+      "research_catalog_ref": {
+        "path": "catalog/proposals/t4d-adk-database-session-service.json",
+        "id": "memory_store.google-adk.database-session-service",
+        "kind": "memory_store",
+        "sha256": "b21efc5fe8ae1623643673619ef514f257f90c17743b2cff3ab65e4f8969d437"
+      }
+    },
+    {
+      "element_id": "google.adk-python.in-memory-session-service",
+      "role": "session_store",
+      "name": "Google ADK InMemorySessionService",
+      "version": "2.12.0",
+      "operator": "application",
+      "status": "evidenced",
+      "evidence": [
+        {
+          "basis": "research_register",
+          "register_id": "A47",
+          "source_uri": "https://adk.dev/sessions/session/index.md"
+        }
+      ],
+      "research_catalog_ref": {
+        "path": "catalog/proposals/t4d-adk-in-memory-session-service.json",
+        "id": "memory_store.google-adk.in-memory-session-service",
+        "kind": "memory_store",
+        "sha256": "40ee52861445c04c047f179b5d2902f6a957517015e8c50713c7c7ca1d9612bd"
+      }
+    },
+    {
+      "element_id": "google.agent-runtime",
+      "role": "managed_runtime",
+      "name": "Agent Runtime (ADK deployment target)",
+      "version": null,
+      "operator": "provider",
+      "status": "evidenced",
+      "evidence": [
+        {
+          "basis": "research_register",
+          "register_id": "A48",
+          "source_uri": "https://adk.dev/deploy/index.md"
+        }
+      ],
+      "research_catalog_ref": null
+    },
+    {
+      "element_id": "google.cloud-run",
+      "role": "managed_runtime",
+      "name": "Cloud Run (ADK deployment target)",
+      "version": null,
+      "operator": "provider",
+      "status": "evidenced",
+      "evidence": [
+        {
+          "basis": "research_register",
+          "register_id": "A48",
+          "source_uri": "https://adk.dev/deploy/index.md"
+        }
+      ],
+      "research_catalog_ref": null
+    },
+    {
+      "element_id": "google.gke",
+      "role": "managed_runtime",
+      "name": "GKE (ADK deployment target)",
+      "version": null,
+      "operator": "provider",
+      "status": "evidenced",
+      "evidence": [
+        {
+          "basis": "research_register",
+          "register_id": "A48",
+          "source_uri": "https://adk.dev/deploy/index.md"
+        }
+      ],
+      "research_catalog_ref": null
+    },
+    {
+      "element_id": "google.gemini-models",
+      "role": "model_offering",
+      "name": "Gemini models (ADK is optimized for them)",
+      "version": null,
+      "operator": "provider",
+      "status": "unknown",
+      "evidence": [],
+      "research_catalog_ref": null,
+      "unknown_reason": "A42 states ADK is optimized for Gemini but model-agnostic; no specific model offering, version or endpoint is evidenced in the T4 row."
+    }
+  ],
+  "known_unknowns": [
+    "Plans, regions and prices of the managed targets are not captured (research note: 'Plans and prices not captured').",
+    "Vertex/Agent Runtime session storage is listed in the research matrix but has no catalog proposal; it is not asserted as an element.",
+    "ADK JavaScript, Go, Java and Kotlin SDKs live in separate repositories and have no catalog proposal; not asserted."
+  ],
+  "limitations": [
+    "Restates T4 research rows and catalog proposals at the pinned research commit; no new source was fetched, no package installed and no provider called.",
+    "Research marks these claims unverified: primary documentation and package metadata are not independent verification.",
+    "A listed managed target or hosted tool does not establish a supported release, plan, region, entitlement or price (research agent-framework.md execution arrangements).",
+    "Provisional draft: no producer owner, receiving owner or #40 decision has accepted this shape."
+  ]
+}

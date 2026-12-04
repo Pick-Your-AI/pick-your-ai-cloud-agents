@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/pick-your-ai/cloud-agents/agent-platform-record.schema.json",
+  "title": "Provisional agent-platform producer record (unaccepted draft)",
+  "description": "Groups already-published T4 research evidence for one vendor's agent platform into separately typed elements. It adds no new capability, price or measurement claim and is not an accepted producer contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "decision_status", "synthetic", "publication_state", "record_id", "platform_vendor", "research_basis", "elements", "known_unknowns", "limitations"],
+  "properties": {
+    "schema_version": {"const": "cloud-agents-agent-platform-draft-0.0.1"},
+    "decision_status": {"const": "provisional"},
+    "synthetic": {"type": "boolean"},
+    "publication_state": {"const": "withheld"},
+    "record_id": {"type": "string", "pattern": "^agent_platform\\.[a-z0-9][a-z0-9-]*$"},
+    "platform_vendor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^vendor\\.[a-z0-9][a-z0-9-]*$"},
+        "name": {"type": "string", "minLength": 1}
+      }
+    },
+    "research_basis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "commit", "path", "sha256"],
+      "properties": {
+        "repository": {"const": "Pick-Your-AI/pick-your-ai-research"},
+        "commit": {"$ref": "#/$defs/sha1"},
+        "path": {"type": "string", "pattern": "^research/T4-agents-integrations/[a-z0-9-]+\\.md$"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "elements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/element"}
+    },
+    "known_unknowns": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {
+    "sha1": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["basis", "source_uri"],
+      "properties": {
+        "basis": {"enum": ["research_register", "research_catalog_provenance"]},
+        "register_id": {"type": "string", "pattern": "^[A-Z]+-?[A-Z]*[0-9]+$"},
+        "source_uri": {"type": "string", "pattern": "^https://"}
+      },
+      "if": {"properties": {"basis": {"const": "research_register"}}},
+      "then": {"required": ["register_id"]},
+      "else": {"not": {"required": ["register_id"]}}
+    },
+    "catalog_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "id", "kind", "sha256"],
+      "properties": {
+        "path": {"type": "string", "pattern": "^catalog/proposals/[a-z0-9-]+\\.json$"},
+        "id": {"type": "string", "minLength": 3},
+        "kind": {"type": "string", "pattern": "^[a-z][a-z_]*$"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["element_id", "role", "name", "version", "operator", "status", "evidence", "research_catalog_ref"],
+      "properties": {
+        "element_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*$"},
+        "role": {"enum": ["vendor_platform", "sdk_framework", "managed_runtime", "hosted_tool", "session_store", "telemetry_service", "model_offering"]},
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": ["string", "null"], "minLength": 1},
+        "operator": {"enum": ["application", "provider", "unknown"]},
+        "status": {"enum": ["evidenced", "unknown"]},
+        "unknown_reason": {"type": "string", "minLength": 1},
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+        "research_catalog_ref": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/catalog_ref"}]}
+      },
+      "if": {"properties": {"status": {"const": "unknown"}}},
+      "then": {"required": ["unknown_reason"], "properties": {"research_catalog_ref": {"type": "null"}}},
+      "else": {"not": {"required": ["unknown_reason"]}, "properties": {"evidence": {"minItems": 1}}}
+    }
+  }
+}
