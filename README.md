@@ -30,6 +30,8 @@ Research and planning for cloud agent platforms, SDKs, runtimes, and architectur
 
 This repository is initialized for collaboration. Implementation, provider evaluations, and the delivery backlog have not started.
 
+A provisional, unaccepted [catalog handoff proposal](handoff/README.md) shows how existing T4 research could reach the catalog pipeline as agent-platform records. It adds no new claims and is not an implementation, provider evaluation or accepted contract.
+
 ## Notes
 
 ### Organization

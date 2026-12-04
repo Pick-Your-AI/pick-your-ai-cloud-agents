@@ -1,0 +1,156 @@
+{
+  "schema_version": "cloud-agents-agent-platform-draft-0.0.1",
+  "decision_status": "provisional",
+  "synthetic": false,
+  "publication_state": "withheld",
+  "record_id": "agent_platform.openai-agents",
+  "platform_vendor": {
+    "id": "vendor.openai",
+    "name": "OpenAI"
+  },
+  "research_basis": {
+    "repository": "Pick-Your-AI/pick-your-ai-research",
+    "commit": "01608126652bd67bafd61763039a2e2d9ffaf8e1",
+    "path": "research/T4-agents-integrations/agent-framework.md",
+    "sha256": "71919ebfa8a2337620a2b7d51551678408f6527e01137b8463fc097760958272"
+  },
+  "elements": [
+    {
+      "element_id": "openai.platform",
+      "role": "vendor_platform",
+      "name": "OpenAI agent tooling",
+      "version": null,
+      "operator": "provider",
+      "status": "evidenced",
+      "evidence": [
+        {
+          "basis": "research_register",
+          "register_id": "A35",
+          "source_uri": "https://github.com/openai/openai-agents-python/blob/main/README.md"
+        }
+      ],
+      "research_catalog_ref": null
+    },
+    {
+      "element_id": "openai.agents-sdk-python",
+      "role": "sdk_framework",
+      "name": "OpenAI Agents SDK (Python)",
+      "version": "0.24.0",
+      "operator": "application",
+      "status": "evidenced",
+      "evidence": [
+        {
+          "basis": "research_register",
+          "register_id": "A34",
+          "source_uri": "https://pypi.org/pypi/openai-agents/json"
+        },
+        {
+          "basis": "research_register",
+          "register_id": "A35",
+          "source_uri": "https://github.com/openai/openai-agents-python/blob/main/README.md"
+        }
+      ],
+      "research_catalog_ref": {
+        "path": "catalog/proposals/t4a-openai-agents-python.json",
+        "id": "agent_framework.openai-agents-python",
+        "kind": "agent_framework",
+        "sha256": "61789d0afeaed736000a16f11e4fac3d5ecc622a93f87ab573b39e3c10f430ce"
+      }
+    },
+    {
+      "element_id": "openai.agents-sdk-js",
+      "role": "sdk_framework",
+      "name": "OpenAI Agents SDK (JavaScript/TypeScript)",
+      "version": "0.20.0",
+      "operator": "application",
+      "status": "evidenced",
+      "evidence": [
+        {
+          "basis": "research_register",
+          "register_id": "A39",
+          "source_uri": "https://registry.npmjs.org/@openai/agents"
+        }
+      ],
+      "research_catalog_ref": {
+        "path": "catalog/proposals/t4a-openai-agents-js.json",
+        "id": "agent_framework.openai-agents-js",
+        "kind": "agent_framework",
+        "sha256": "dd6dee395ebbb3882076a270ce5858b251d389cdf1b45351ddf26c3995a0bdde"
+      }
+    },
+    {
+      "element_id": "openai.agents-sdk-python.sqlalchemy-session",
+      "role": "session_store",
+      "name": "OpenAI Agents SDK SQLAlchemySession",
+      "version": "0.24.0",
+      "operator": "application",
+      "status": "evidenced",
+      "evidence": [
+        {
+          "basis": "research_catalog_provenance",
+          "source_uri": "https://openai.github.io/openai-agents-python/sessions/"
+        }
+      ],
+      "research_catalog_ref": {
+        "path": "catalog/proposals/t4d-openai-agents-sqlalchemy-session.json",
+        "id": "memory_store.openai-agents.sqlalchemy-session",
+        "kind": "memory_store",
+        "sha256": "4c74cdc1a08491d32c160f56a19133d2e8b127920beeba068c4492c06290d374"
+      }
+    },
+    {
+      "element_id": "openai.hosted-mcp-tool",
+      "role": "hosted_tool",
+      "name": "OpenAI-hosted MCP (HostedMCPTool, Responses API)",
+      "version": null,
+      "operator": "provider",
+      "status": "evidenced",
+      "evidence": [
+        {
+          "basis": "research_register",
+          "register_id": "A36",
+          "source_uri": "https://raw.githubusercontent.com/openai/openai-agents-python/main/docs/mcp.md"
+        }
+      ],
+      "research_catalog_ref": null
+    },
+    {
+      "element_id": "openai.agents-tracing",
+      "role": "telemetry_service",
+      "name": "OpenAI Agents SDK tracing export to OpenAI (default)",
+      "version": null,
+      "operator": "provider",
+      "status": "evidenced",
+      "evidence": [
+        {
+          "basis": "research_register",
+          "register_id": "A38",
+          "source_uri": "https://raw.githubusercontent.com/openai/openai-agents-python/main/docs/tracing.md"
+        }
+      ],
+      "research_catalog_ref": null
+    },
+    {
+      "element_id": "openai.default-model",
+      "role": "model_offering",
+      "name": "Model behind the default Responses path",
+      "version": null,
+      "operator": "provider",
+      "status": "unknown",
+      "evidence": [],
+      "research_catalog_ref": null,
+      "unknown_reason": "A35 describes the SDK as provider-agnostic with Responses as the default API path; no model is named. Model selection belongs to T1 records, not this platform record."
+    }
+  ],
+  "known_unknowns": [
+    "No OpenAI-operated agent runtime is recorded in the T4 matrix; none is asserted.",
+    "Hosted MCP makes the provider the MCP client; the remote MCP servers it reaches are separate mcp_server records (research rule.agent.mcp.framework).",
+    "Tracing egress under zero-data-retention is out of scope here (A38 notes tracing is unavailable under ZDR)."
+  ],
+  "limitations": [
+    "Restates T4 research rows and catalog proposals at the pinned research commit; no new source was fetched, no package installed and no provider called.",
+    "Research marks these claims unverified: primary documentation and package metadata are not independent verification.",
+    "A listed managed target or hosted tool does not establish a supported release, plan, region, entitlement or price (research agent-framework.md execution arrangements).",
+    "Provisional draft: no producer owner, receiving owner or #40 decision has accepted this shape."
+  ]
+}
