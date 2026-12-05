@@ -77,6 +77,9 @@ def _research_errors(record, research):
                 errors.append(f"{element['element_id']}: {ref['path']} sha256 differs")
             if (proposal.get("id"), proposal.get("kind")) != (ref["id"], ref["kind"]):
                 errors.append(f"{element['element_id']}: catalog ref id/kind does not match {ref['path']}")
+            if (element["role"] == "sdk_framework" and element["version"] is not None
+                    and element["version"] != proposal.get("version")):
+                errors.append(f"{element['element_id']}: SDK version does not match {ref['path']}")
             uris = {p.get("source_uri") for p in proposal.get("provenance", [])}
             for item in element["evidence"]:
                 if item["basis"] == "research_catalog_provenance" and item["source_uri"] not in uris:

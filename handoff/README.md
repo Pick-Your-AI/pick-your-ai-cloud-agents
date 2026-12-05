@@ -41,7 +41,10 @@ typed element, so no part inherits another part's kind, operator or evidence.
   An element with `status: unknown` must give a reason and carries no catalog reference.
 - [`../scripts/validate_handoff.py`](../scripts/validate_handoff.py) runs the schema and identity
   checks. With `--research <checkout>` it also checks the basis document hash, each register ID and
-  URL, and each proposal's id, kind and hash against the pinned commit. It reads them with `git show` only.
+  URL, and each proposal's id, kind and hash against the pinned commit. For an SDK with a
+  catalog reference, a named release must match the proposal's version exactly. A null version
+  stays unspecified. Hosted services do not inherit SDK release numbering. These checks read
+  local Git objects only.
 
 ## Example-to-builder mapping
 
