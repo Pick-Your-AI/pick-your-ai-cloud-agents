@@ -86,13 +86,19 @@ class Validator:
             self._add_error(2, f"paseo.json: invalid JSON syntax: {e}")
             return
 
+        if not isinstance(data, dict):
+            self._add_error(2, f"paseo.json: JSON root must be an object, got {type(data).__name__}")
+            return
+
         if "worktree" not in data:
             self._add_error(5, "paseo.json: missing required key 'worktree'")
         if "scripts" not in data:
             self._add_error(5, "paseo.json: missing required key 'scripts'")
 
         scripts = data.get("scripts", {})
-        if "diff-check" not in scripts:
+        if not isinstance(scripts, dict):
+            self._add_error(5, "paseo.json: 'scripts' must be an object")
+        elif "diff-check" not in scripts:
             self._add_error(5, "paseo.json: missing required script 'diff-check'")
         else:
             diff_check = scripts["diff-check"]
@@ -113,10 +119,13 @@ class Validator:
         else:
             try:
                 data = yaml.safe_load(content)
-                required_keys = ["for", "icon", "subtitle", "chips"]
-                for key in required_keys:
-                    if key not in data:
-                        self._add_error(3, f".github/showcase.yml: missing required key '{key}'")
+                if not isinstance(data, dict):
+                    self._add_error(3, f".github/showcase.yml: YAML root must be a mapping, got {type(data).__name__}")
+                else:
+                    required_keys = ["for", "icon", "subtitle", "chips"]
+                    for key in required_keys:
+                        if key not in data:
+                            self._add_error(3, f".github/showcase.yml: missing required key '{key}'")
             except yaml.YAMLError as e:
                 self._add_error(3, f".github/showcase.yml: invalid YAML syntax: {e}")
 
@@ -126,7 +135,9 @@ class Validator:
                 content = self._read_file(workflow_file)
                 if content:
                     try:
-                        yaml.safe_load(content)
+                        data = yaml.safe_load(content)
+                        if not isinstance(data, dict):
+                            self._add_error(3, f"{workflow_file.relative_to(self.repo_root)}: YAML root must be a mapping, got {type(data).__name__}")
                     except yaml.YAMLError as e:
                         self._add_error(3, f"{workflow_file.relative_to(self.repo_root)}: invalid YAML syntax: {e}")
 
@@ -165,7 +176,14 @@ class Validator:
         except json.JSONDecodeError:
             return
 
-        worktree = data.get("worktree", {})
+        if not isinstance(data, dict):
+            return
+
+        worktree = data.get("worktree")
+        if not isinstance(worktree, dict):
+            self._add_error(5, "paseo.json: 'worktree' must be an object")
+            return
+
         if "setup" not in worktree:
             self._add_error(5, "paseo.json: worktree missing 'setup' array")
         elif not isinstance(worktree["setup"], list) or len(worktree["setup"]) == 0:

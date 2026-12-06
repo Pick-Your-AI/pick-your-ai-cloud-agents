@@ -216,6 +216,45 @@ class TestFixtures(unittest.TestCase):
         subprocess.run(["git", "add", "."], cwd=self.repo_root, capture_output=True)
         subprocess.run(["git", "commit", "-m", "Initial"], cwd=self.repo_root, capture_output=True)
 
+    def _create_minimal_repo(self):
+        (self.repo_root / "AGENTS.md").write_text("# Agents\n")
+        (self.repo_root / "CONTRIBUTING.md").write_text("# Contributing\n")
+        (self.repo_root / "LICENSE").write_text("MIT\n")
+        (self.repo_root / "README.md").write_text("# Test\n\nSee [CONTRIBUTING.md](CONTRIBUTING.md)\n")
+        (self.repo_root / "SUPPORT.md").write_text("# Support\n")
+        (self.repo_root / "paseo.json").write_text(json.dumps({
+            "worktree": {
+                "setup": ["echo setup"],
+                "teardown": "echo teardown"
+            },
+            "scripts": {
+                "diff-check": {"command": "git diff --check"}
+            }
+        }))
+        github = self.repo_root / ".github"
+        github.mkdir()
+        (github / "showcase.yml").write_text("""for: test/repo
+icon: icon.png
+subtitle: "Test"
+chips:
+  key: ["test"]
+  attrs: ["test"]
+""")
+        (github / "PULL_REQUEST_TEMPLATE.md").write_text("# PR Template\n")
+        issue_template = github / "ISSUE_TEMPLATE"
+        issue_template.mkdir()
+        (issue_template / "question.md").write_text("""---
+name: Question
+about: A question
+title: ''
+labels: ''
+assignees: ''
+---
+""")
+        workflows = github / "workflows"
+        workflows.mkdir()
+        (workflows / "test.yml").write_text("name: Test\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo test\n")
+
     def _setup_minimal_except_paseo(self):
         (self.repo_root / "AGENTS.md").write_text("# Agents\n")
         (self.repo_root / "CONTRIBUTING.md").write_text("# Contributing\n")
@@ -285,6 +324,125 @@ assignees: ''
         validator = Validator(self.repo_root)
         validator.run_all()
         self.assertEqual(validator.report(), 3)
+
+    def test_json_root_null_exits_2(self):
+        self._create_minimal_repo()
+        (self.repo_root / "paseo.json").write_text("null")
+        validator = Validator(self.repo_root)
+        validator.run_all()
+        self.assertEqual(validator.report(), 2)
+
+    def test_json_root_array_exits_2(self):
+        self._create_minimal_repo()
+        (self.repo_root / "paseo.json").write_text("[]")
+        validator = Validator(self.repo_root)
+        validator.run_all()
+        self.assertEqual(validator.report(), 2)
+
+    def test_json_root_string_exits_2(self):
+        self._create_minimal_repo()
+        (self.repo_root / "paseo.json").write_text('"string"')
+        validator = Validator(self.repo_root)
+        validator.run_all()
+        self.assertEqual(validator.report(), 2)
+
+    def test_json_root_number_exits_2(self):
+        self._create_minimal_repo()
+        (self.repo_root / "paseo.json").write_text("123")
+        validator = Validator(self.repo_root)
+        validator.run_all()
+        self.assertEqual(validator.report(), 2)
+
+    def test_json_root_boolean_exits_2(self):
+        self._create_minimal_repo()
+        (self.repo_root / "paseo.json").write_text("true")
+        validator = Validator(self.repo_root)
+        validator.run_all()
+        self.assertEqual(validator.report(), 2)
+
+    def test_yaml_root_null_exits_3(self):
+        self._setup_minimal_except_paseo()
+        (self.repo_root / "paseo.json").write_text(json.dumps({
+            "worktree": {"setup": ["echo"], "teardown": "echo"},
+            "scripts": {"diff-check": {"command": "git diff --check"}}
+        }))
+        (self.repo_root / ".github" / "showcase.yml").write_text("null")
+        validator = Validator(self.repo_root)
+        validator.run_all()
+        self.assertEqual(validator.report(), 3)
+
+    def test_yaml_root_array_exits_3(self):
+        self._setup_minimal_except_paseo()
+        (self.repo_root / "paseo.json").write_text(json.dumps({
+            "worktree": {"setup": ["echo"], "teardown": "echo"},
+            "scripts": {"diff-check": {"command": "git diff --check"}}
+        }))
+        (self.repo_root / ".github" / "showcase.yml").write_text("- item1\n- item2")
+        validator = Validator(self.repo_root)
+        validator.run_all()
+        self.assertEqual(validator.report(), 3)
+
+    def test_yaml_root_string_exits_3(self):
+        self._setup_minimal_except_paseo()
+        (self.repo_root / "paseo.json").write_text(json.dumps({
+            "worktree": {"setup": ["echo"], "teardown": "echo"},
+            "scripts": {"diff-check": {"command": "git diff --check"}}
+        }))
+        (self.repo_root / ".github" / "showcase.yml").write_text("string")
+        validator = Validator(self.repo_root)
+        validator.run_all()
+        self.assertEqual(validator.report(), 3)
+
+    def test_workflow_yaml_root_non_dict_exits_3(self):
+        self._setup_minimal_except_paseo()
+        (self.repo_root / "paseo.json").write_text(json.dumps({
+            "worktree": {"setup": ["echo"], "teardown": "echo"},
+            "scripts": {"diff-check": {"command": "git diff --check"}}
+        }))
+        (self.repo_root / ".github" / "workflows" / "test.yml").write_text("- step1\n- step2")
+        validator = Validator(self.repo_root)
+        validator.run_all()
+        self.assertEqual(validator.report(), 3)
+
+    def test_paseo_worktree_non_dict_exits_5(self):
+        self._create_minimal_repo()
+        (self.repo_root / "paseo.json").write_text(json.dumps({
+            "worktree": "string",
+            "scripts": {"diff-check": {"command": "git diff --check"}}
+        }))
+        validator = Validator(self.repo_root)
+        validator.run_all()
+        self.assertEqual(validator.report(), 5)
+
+    def test_paseo_worktree_array_exits_5(self):
+        self._create_minimal_repo()
+        (self.repo_root / "paseo.json").write_text(json.dumps({
+            "worktree": [],
+            "scripts": {"diff-check": {"command": "git diff --check"}}
+        }))
+        validator = Validator(self.repo_root)
+        validator.run_all()
+        self.assertEqual(validator.report(), 5)
+
+    def test_paseo_scripts_non_dict_exits_5(self):
+        self._create_minimal_repo()
+        (self.repo_root / "paseo.json").write_text(json.dumps({
+            "worktree": {"setup": ["echo"], "teardown": "echo"},
+            "scripts": "string"
+        }))
+        validator = Validator(self.repo_root)
+        validator.run_all()
+        self.assertEqual(validator.report(), 5)
+
+    def test_paseo_diff_check_non_dict_exits_5(self):
+        self._create_minimal_repo()
+        (self.repo_root / "paseo.json").write_text(json.dumps({
+            "worktree": {"setup": ["echo"], "teardown": "echo"},
+            "scripts": {"diff-check": "string"}
+        }))
+        validator = Validator(self.repo_root)
+        validator.run_all()
+        self.assertEqual(validator.report(), 5)
 
 
 if __name__ == "__main__":
