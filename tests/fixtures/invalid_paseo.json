@@ -1,0 +1,11 @@
+{
+  "worktree": {
+    "setup": [],
+    "teardown": ""
+  },
+  "scripts": {
+    "diff-check": {
+      "command": "git diff --check"
+    }
+  }
+}
