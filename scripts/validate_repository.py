@@ -139,7 +139,7 @@ class Validator:
 
         workflows_dir = self.repo_root / ".github" / "workflows"
         if workflows_dir.exists():
-            for workflow_file in workflows_dir.glob("*.yml"):
+            for workflow_file in sorted([*workflows_dir.glob("*.yml"), *workflows_dir.glob("*.yaml")]):
                 content = self._read_file(workflow_file)
                 if content:
                     try:
