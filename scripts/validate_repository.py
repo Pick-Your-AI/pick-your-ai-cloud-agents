@@ -84,9 +84,12 @@ class Validator:
             self._add_error(2, "paseo.json not found")
             return
 
+        def reject_constant(value):
+            raise ValueError(f"non-standard JSON constant {value}")
+
         try:
-            data = json.loads(content)
-        except json.JSONDecodeError as e:
+            data = json.loads(content, parse_constant=reject_constant)
+        except ValueError as e:
             self._add_error(2, f"paseo.json: invalid JSON syntax: {e}")
             return
 
