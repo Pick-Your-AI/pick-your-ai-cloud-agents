@@ -9,10 +9,10 @@ The validator (`scripts/validate_repository.py`) performs deterministic, reposit
 ## Installation
 
 ```bash
-pip install -r requirements-repository-validation.txt
+python -m pip install -r requirements-repository-validation.txt
 ```
 
-**Required:** Python 3.11+ with PyYAML 6.0.1 (pinned in requirements).
+**Required:** Python 3.8 or newer. The requirements file pins PyYAML for YAML parsing and Mistune for Markdown parsing.
 
 ## Usage
 
@@ -33,12 +33,12 @@ python scripts/validate_repository.py --repo-root /path/to/repo
 |------|---------|
 | 0 | All validations passed |
 | 1 | Missing required governance document (`AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`, `README.md`, `SUPPORT.md`) |
-| 2 | JSON configuration syntax error (`paseo.json`) |
-| 3 | YAML configuration syntax error (`.github/showcase.yml`, workflows, issue template frontmatter) |
+| 2 | Invalid JSON syntax or a non-object root in `paseo.json` |
+| 3 | YAML configuration error (`.github/showcase.yml` and workflows), or missing PyYAML |
 | 4 | Contribution template validation error (issue template, PR template) |
 | 5 | Paseo configuration validation error (missing/invalid keys) |
 | 6 | Git whitespace validation error (`git diff --check`) |
-| 7 | Local documentation reference validation error (broken internal links) |
+| 7 | Local Markdown reference error, or missing Mistune |
 
 **Multiple failures:** The validator reports all errors but exits with the highest exit code encountered.
 
@@ -53,43 +53,32 @@ Verifies existence and non-emptiness of:
 - `SUPPORT.md`
 
 ### 2. JSON Configuration (Exit Code 2)
-Validates `paseo.json`:
-- Valid JSON syntax
-- Required top-level keys: `worktree`, `scripts`
-- `worktree.setup`: non-empty array
-- `worktree.teardown`: non-empty string
-- `scripts.diff-check.command`: object with `command` key
+Requires `paseo.json` to be valid JSON with an object at the root. See Exit Code 5 for key and value checks.
 
 ### 3. YAML Configuration (Exit Code 3)
 Validates:
 - `.github/showcase.yml`: valid YAML with required keys `for`, `icon`, `subtitle`, `chips`
-- `.github/workflows/*.yml`: valid YAML syntax
-- `.github/ISSUE_TEMPLATE/question.md`: valid YAML frontmatter
+- `.github/workflows/*.yml`: nonempty workflows must parse as YAML mappings
 
 ### 4. Contribution Templates (Exit Code 4)
 Validates:
-- `.github/ISSUE_TEMPLATE/question.md`: exists, has YAML frontmatter
+- `.github/ISSUE_TEMPLATE/question.md`: exists and has closed YAML frontmatter that parses as a mapping
 - `.github/PULL_REQUEST_TEMPLATE.md`: exists, non-empty
 
 ### 5. Paseo Configuration (Exit Code 5)
-Additional `paseo.json` checks beyond JSON syntax:
+Checks keys and values in `paseo.json` after JSON parsing:
+- Top-level `worktree` and `scripts` exist and are objects
 - `worktree.setup` is non-empty array
 - `worktree.teardown` is non-empty string
 - `scripts.diff-check` exists with `command` key
 
 ### 6. Git Whitespace (Exit Code 6)
-Runs `git diff --check` on the working tree. Fails on:
-- Trailing whitespace
-- Non-ASCII characters not in UTF-8
-- Other whitespace errors detected by Git
-
-**Coverage:** Validates staged and unstaged changes in the working tree. Does not validate committed history or untracked files not in the index.
+Runs `git diff --check` and `git diff --cached --check` for unstaged and staged changes. The separate CI step checks the committed pull-request diff against its base. Untracked files are outside these checks.
 
 ### 7. Local Documentation References (Exit Code 7)
-Validates Markdown links in `README.md` and `CONTRIBUTING.md`:
-- Relative paths resolve to existing files
-- External URLs (http/https), anchors (#), and mailto: links are skipped
-- Links pointing outside the repository are warned but not failed
+Parses Markdown links and images in `README.md`, `CONTRIBUTING.md`, and `docs/validation.md`. Targets resolve relative to the source document. Link titles, angle-bracket paths, percent-encoded filenames, reference links, and linked images are handled by the Markdown parser. Code examples are ignored.
+
+The check skips external URLs and anchor-only links. It strips fragments and query strings when checking local file existence. Outside-repository references produce warnings. HTML links and anchor targets within a file are outside this check.
 
 ## Test Fixtures
 
@@ -104,19 +93,18 @@ Located in `tests/fixtures/`:
 python -m unittest discover -s tests -v
 
 # Run specific test class
-python -m unittest tests.test_repository_validation.TestValidator -v
-python -m unittest tests.test_repository_validation.TestFixtures -v
+PYTHONPATH=tests python -m unittest test_repository_validation.TestValidator -v
+PYTHONPATH=tests python -m unittest test_repository_validation.TestFixtures -v
 ```
+
+The Repository validation workflow runs the suite, validator and pull-request whitespace check on Python 3.8 and 3.12. GitHub reports a separate result for each version. Local validation is available without CI.
 
 ## Limitations
 
 - No network access during validation
 - No GitHub Actions workflow semantic validation (requires `actionlint` or GitHub API)
 - No credential/secret scanning (intentionally excluded)
-- Local reference check only covers `README.md` and `CONTRIBUTING.md` in repository root
-- Git whitespace check only covers working tree (staged + unstaged), not committed history
 - YAML validation uses safe loader; does not validate against external schemas
-- Python 3.11+ required (tested on 3.11, 3.12)
 
 ## Contributing
 

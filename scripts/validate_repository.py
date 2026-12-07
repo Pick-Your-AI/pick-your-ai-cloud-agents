@@ -17,17 +17,21 @@ Exit codes:
 """
 
 import json
-import os
-import re
 import subprocess
 import sys
 from pathlib import Path
 from typing import List, Tuple, Optional
+from urllib.parse import unquote, urlsplit
 
 try:
     import yaml
 except ImportError:
     yaml = None
+
+try:
+    from mistune import create_markdown
+except ImportError:
+    create_markdown = None
 
 
 class ValidationError(Exception):
@@ -94,8 +98,9 @@ class Validator:
             self._add_error(5, "paseo.json: missing required key 'worktree'")
         if "scripts" not in data:
             self._add_error(5, "paseo.json: missing required key 'scripts'")
+            return
 
-        scripts = data.get("scripts", {})
+        scripts = data["scripts"]
         if not isinstance(scripts, dict):
             self._add_error(5, "paseo.json: 'scripts' must be an object")
         elif "diff-check" not in scripts:
@@ -147,16 +152,23 @@ class Validator:
         if content is None:
             self._add_error(4, ".github/ISSUE_TEMPLATE/question.md not found")
         else:
-            if not content.startswith("---"):
+            lines = content.lstrip("\ufeff").splitlines()
+            if not lines or lines[0] != "---":
                 self._add_error(4, ".github/ISSUE_TEMPLATE/question.md: missing YAML frontmatter")
             else:
                 try:
-                    frontmatter_end = content.index("\n---", 3)
-                    frontmatter = content[3:frontmatter_end]
-                    if yaml:
-                        yaml.safe_load(frontmatter)
-                except (ValueError, yaml.YAMLError) as e:
-                    self._add_error(4, f".github/ISSUE_TEMPLATE/question.md: invalid frontmatter: {e}")
+                    closing_line = lines.index("---", 1)
+                except ValueError:
+                    self._add_error(4, ".github/ISSUE_TEMPLATE/question.md: unclosed YAML frontmatter")
+                else:
+                    if yaml is not None:
+                        try:
+                            frontmatter = yaml.safe_load("\n".join(lines[1:closing_line]))
+                        except yaml.YAMLError as e:
+                            self._add_error(4, f".github/ISSUE_TEMPLATE/question.md: invalid frontmatter: {e}")
+                        else:
+                            if not isinstance(frontmatter, dict):
+                                self._add_error(4, ".github/ISSUE_TEMPLATE/question.md: frontmatter must be a mapping")
 
         pr_template = self.repo_root / ".github" / "PULL_REQUEST_TEMPLATE.md"
         content = self._read_file(pr_template)
@@ -176,10 +188,10 @@ class Validator:
         except json.JSONDecodeError:
             return
 
-        if not isinstance(data, dict):
+        if not isinstance(data, dict) or "worktree" not in data:
             return
 
-        worktree = data.get("worktree")
+        worktree = data["worktree"]
         if not isinstance(worktree, dict):
             self._add_error(5, "paseo.json: 'worktree' must be an object")
             return
@@ -233,35 +245,43 @@ class Validator:
             self._add_error(6, f"Git whitespace validation error: {e}")
 
     def validate_local_references(self):
-        md_files = [self.repo_root / "README.md", self.repo_root / "CONTRIBUTING.md"]
-        for md_file in md_files:
+        if create_markdown is None:
+            self._add_error(7, "Mistune not installed; cannot validate Markdown references")
+            return
+
+        markdown = create_markdown(renderer="ast", plugins=["table"])
+        repo_root = self.repo_root.resolve()
+        for relative_file in ("README.md", "CONTRIBUTING.md", "docs/validation.md"):
+            md_file = repo_root / relative_file
             content = self._read_file(md_file)
             if content is None:
                 continue
 
-            links = re.findall(r'\[([^\]]+)\]\(([^)]+)\)', content)
-            for text, url in links:
-                if url.startswith("http://") or url.startswith("https://"):
-                    continue
-                if url.startswith("#"):
-                    continue
-                if url.startswith("mailto:"):
+            pending = list(reversed(markdown(content)))
+            while pending:
+                token = pending.pop()
+                pending.extend(reversed(token.get("children", [])))
+                if token["type"] not in ("link", "image"):
                     continue
 
-                # Split on anchor; only validate the file portion
-                file_part = url.split("#")[0]
-                if not file_part:
-                    continue
-
-                target_path = (md_file.parent / file_part).resolve()
+                url = token["attrs"]["url"]
                 try:
-                    target_path.relative_to(self.repo_root.resolve())
+                    destination = urlsplit(url)
                 except ValueError:
-                    self._add_warning(f"{md_file.name}: reference '{url}' points outside repository")
+                    self._add_error(7, f"{relative_file}: invalid reference '{url}'")
+                    continue
+                if destination.scheme or destination.netloc or not destination.path:
+                    continue
+
+                target_path = (md_file.parent / unquote(destination.path)).resolve()
+                try:
+                    target_path.relative_to(repo_root)
+                except ValueError:
+                    self._add_warning(f"{relative_file}: reference '{url}' points outside repository")
                     continue
 
                 if not target_path.exists():
-                    self._add_error(7, f"{md_file.name}: local reference '{url}' does not exist")
+                    self._add_error(7, f"{relative_file}: local reference '{url}' does not exist")
 
     def run_all(self):
         self.validate_governance_documents()

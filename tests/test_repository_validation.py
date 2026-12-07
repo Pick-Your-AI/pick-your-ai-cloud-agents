@@ -11,6 +11,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 
@@ -181,6 +182,99 @@ jobs:
         validator = Validator(self.repo_root)
         validator.run_all()
         self.assertEqual(validator.report(), 0)
+
+    def test_unclosed_frontmatter_when_pyyaml_is_missing(self):
+        self._create_minimal_repo()
+        template = self.repo_root / ".github" / "ISSUE_TEMPLATE" / "question.md"
+        template.write_text("---\nname: Question\n---not-a-delimiter\n")
+        validator = Validator(self.repo_root)
+
+        with patch("validate_repository.yaml", None):
+            validator.run_all()
+
+        self.assertEqual(
+            [(3, "PyYAML not installed; cannot validate YAML files"),
+             (4, ".github/ISSUE_TEMPLATE/question.md: unclosed YAML frontmatter")],
+            validator.errors,
+        )
+
+    def test_issue_frontmatter_requires_a_mapping(self):
+        self._create_minimal_repo()
+        template = self.repo_root / ".github" / "ISSUE_TEMPLATE" / "question.md"
+
+        for frontmatter in ("null", "- item", "name: [}"):
+            with self.subTest(frontmatter=frontmatter):
+                template.write_text(f"---\n{frontmatter}\n---\n")
+                validator = Validator(self.repo_root)
+                validator.validate_contribution_templates()
+                self.assertEqual([4], [code for code, _ in validator.errors])
+
+    def test_issue_frontmatter_accepts_utf8_bom(self):
+        self._create_minimal_repo()
+        template = self.repo_root / ".github" / "ISSUE_TEMPLATE" / "question.md"
+        template.write_text("---\nname: Question\n---\n", encoding="utf-8-sig")
+        validator = Validator(self.repo_root)
+
+        validator.validate_contribution_templates()
+
+        self.assertEqual([], validator.errors)
+
+    def test_missing_paseo_objects_are_reported_once(self):
+        self._create_minimal_repo()
+        (self.repo_root / "paseo.json").write_text("{}")
+        validator = Validator(self.repo_root)
+
+        validator.run_all()
+
+        self.assertEqual(
+            [(5, "paseo.json: missing required key 'worktree'"),
+             (5, "paseo.json: missing required key 'scripts'")],
+            validator.errors,
+        )
+
+    def test_markdown_titles_angles_and_reference_links_pass(self):
+        self._create_minimal_repo()
+        (self.repo_root / "sp ace.md").touch()
+        (self.repo_root / "README.md").write_text(
+            '[Title](CONTRIBUTING.md "A title")\n'
+            "[Spaces](<sp ace.md>)\n"
+            "[Encoded](sp%20ace.md?raw=1#section)\n"
+            "[Reference][guide]\n\n"
+            "[guide]: CONTRIBUTING.md\n\n"
+            "```md\n[Literal example](missing-example.md)\n```\n"
+        )
+        validator = Validator(self.repo_root)
+
+        validator.validate_local_references()
+
+        self.assertEqual([], validator.errors)
+
+    def test_links_wrapping_images_check_both_destinations(self):
+        self._create_minimal_repo()
+        (self.repo_root / "README.md").write_text("[![Example](missing.png)](missing.md)\n")
+        validator = Validator(self.repo_root)
+
+        validator.validate_local_references()
+
+        self.assertEqual(
+            [(7, "README.md: local reference 'missing.md' does not exist"),
+             (7, "README.md: local reference 'missing.png' does not exist")],
+            validator.errors,
+        )
+
+    def test_validation_guide_resolves_links_relative_to_its_directory(self):
+        self._create_minimal_repo()
+        docs = self.repo_root / "docs"
+        docs.mkdir()
+        (docs / "validation.md").write_text("[Readme](../README.md) [Missing](missing.md)\n")
+        validator = Validator(self.repo_root)
+
+        validator.validate_local_references()
+
+        self.assertEqual(
+            [(7, "docs/validation.md: local reference 'missing.md' does not exist")],
+            validator.errors,
+        )
 
     def test_json_output_format(self):
         self._create_minimal_repo()
