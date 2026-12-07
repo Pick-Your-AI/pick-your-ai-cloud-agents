@@ -58,7 +58,7 @@ Requires `paseo.json` to be valid JSON with an object at the root. See Exit Code
 ### 3. YAML Configuration (Exit Code 3)
 Validates:
 - `.github/showcase.yml`: valid YAML with required keys `for`, `icon`, `subtitle`, `chips`
-- `.github/workflows/*.yml`: nonempty workflows must parse as YAML mappings
+- `.github/workflows/*.yml` and `.github/workflows/*.yaml`: nonempty workflows must parse as YAML mappings
 
 ### 4. Contribution Templates (Exit Code 4)
 Validates:
@@ -97,7 +97,7 @@ PYTHONPATH=tests python -m unittest test_repository_validation.TestValidator -v
 PYTHONPATH=tests python -m unittest test_repository_validation.TestFixtures -v
 ```
 
-The Repository validation workflow runs the suite, validator and pull-request whitespace check on Python 3.8 and 3.12. GitHub reports a separate result for each version. Local validation is available without CI.
+Run the test suite and validator locally using the commands above. No hosted validation workflow is configured.
 
 ## Limitations
 
