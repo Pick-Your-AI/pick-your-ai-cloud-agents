@@ -276,7 +276,11 @@ class Validator:
                 if destination.scheme or destination.netloc or not destination.path:
                     continue
 
-                target_path = (md_file.parent / unquote(destination.path)).resolve()
+                try:
+                    target_path = (md_file.parent / unquote(destination.path)).resolve()
+                except (OSError, RuntimeError, ValueError):
+                    self._add_error(7, f"{relative_file}: invalid reference '{url}'")
+                    continue
                 try:
                     target_path.relative_to(repo_root)
                 except ValueError:
