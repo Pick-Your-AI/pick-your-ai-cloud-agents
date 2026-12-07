@@ -4,7 +4,7 @@ This document describes the repository conformance and reproducibility validator
 
 ## Overview
 
-The validator (`scripts/validate_repository.py`) performs deterministic, repository-local checks to ensure configuration integrity, governance compliance, and contribution quality. It requires no external infrastructure, provider credentials, or network access.
+The validator (`scripts/validate_repository.py`) performs deterministic, repository-local checks to ensure configuration integrity, governance compliance, and contribution quality. Run it locally after installing the pinned dependencies. Validation requires no external infrastructure, provider credentials, or network access. Both success and failure JSON reports contain `status`, `exit_code`, `errors`, and `warnings`.
 
 ## Installation
 
@@ -32,7 +32,7 @@ python scripts/validate_repository.py --repo-root /path/to/repo
 | Code | Meaning |
 |------|---------|
 | 0 | All validations passed |
-| 1 | Missing required governance document (`AGENTS.md`, `CONTRIBUTING.md`, `LICENSE`, `README.md`, `SUPPORT.md`) |
+| 1 | Invalid repository root or missing, empty, or non-file governance document |
 | 2 | Invalid JSON syntax or a non-object root in `paseo.json` |
 | 3 | YAML configuration error (`.github/showcase.yml` and workflows), or missing PyYAML |
 | 4 | Contribution template validation error (issue template, PR template) |
@@ -45,7 +45,7 @@ python scripts/validate_repository.py --repo-root /path/to/repo
 ## Validations Performed
 
 ### 1. Governance Documents (Exit Code 1)
-Verifies existence and non-emptiness of:
+Requires these governance documents to be nonempty regular files:
 - `AGENTS.md`
 - `CONTRIBUTING.md`
 - `LICENSE`
@@ -53,12 +53,12 @@ Verifies existence and non-emptiness of:
 - `SUPPORT.md`
 
 ### 2. JSON Configuration (Exit Code 2)
-Requires `paseo.json` to be valid JSON with an object at the root. See Exit Code 5 for key and value checks.
+Requires `paseo.json` to be valid JSON with an object at the root. Non-standard numeric constants such as `NaN`, `Infinity`, and `-Infinity` return exit code 2. See Exit Code 5 for key and value checks after parsing.
 
 ### 3. YAML Configuration (Exit Code 3)
 Validates:
-- `.github/showcase.yml`: valid YAML with required keys `for`, `icon`, `subtitle`, `chips`
-- `.github/workflows/*.yml` and `.github/workflows/*.yaml`: nonempty workflows must parse as YAML mappings
+- `.github/showcase.yml`: a YAML mapping with `for`, `icon`, `subtitle`, and `chips`. This local smoke check checks key presence. The shared showcase tooling owns schema validation.
+- Existing `.yml` and `.yaml` files in `.github/workflows/` must parse as YAML mappings. The validator reports workflow errors in filename order.
 
 ### 4. Contribution Templates (Exit Code 4)
 Validates:
@@ -68,17 +68,17 @@ Validates:
 ### 5. Paseo Configuration (Exit Code 5)
 Checks keys and values in `paseo.json` after JSON parsing:
 - Top-level `worktree` and `scripts` exist and are objects
-- `worktree.setup` is non-empty array
+- `worktree.setup` is a nonempty array of nonempty strings
 - `worktree.teardown` is non-empty string
-- `scripts.diff-check` exists with `command` key
+- `scripts.diff-check.command` is a nonempty string
 
 ### 6. Git Whitespace (Exit Code 6)
-Runs `git diff --check` and `git diff --cached --check` for unstaged and staged changes. The separate CI step checks the committed pull-request diff against its base. Untracked files are outside these checks.
+Runs `git diff --check` and `git diff --cached --check` for unstaged and staged changes. Use `git diff --check main...HEAD` locally to check committed branch changes against the local `main`. Untracked files are outside these checks.
 
 ### 7. Local Documentation References (Exit Code 7)
-Parses Markdown links and images in `README.md`, `CONTRIBUTING.md`, and `docs/validation.md`. Targets resolve relative to the source document. Link titles, angle-bracket paths, percent-encoded filenames, reference links, and linked images are handled by the Markdown parser. Code examples are ignored.
+Parses Markdown links and images in `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `SUPPORT.md`, and `docs/validation.md`. Paths beginning with `/` resolve from the repository root. Other paths resolve from the source document. Link titles, angle-bracket paths, percent-encoded filenames, reference links, and linked images are handled by the Markdown parser. Code examples are ignored.
 
-The check skips external URLs and anchor-only links. It strips fragments and query strings when checking local file existence. Outside-repository references produce warnings. HTML links and anchor targets within a file are outside this check.
+The check skips external URLs and anchor-only links. It strips fragments and query strings when checking local file existence. Malformed local paths, including encoded NUL characters or invalid UTF-8, produce exit code 7. Outside-repository references produce warnings. HTML links and anchor targets within a file are outside this check.
 
 ## Test Fixtures
 
@@ -89,15 +89,13 @@ Located in `tests/fixtures/`:
 ## Running Tests
 
 ```bash
-# Run all tests
-python -m unittest discover -s tests -v
+# Run this validator's suite
+python -m unittest discover -s tests -p test_repository_validation.py -v
 
 # Run specific test class
 PYTHONPATH=tests python -m unittest test_repository_validation.TestValidator -v
 PYTHONPATH=tests python -m unittest test_repository_validation.TestFixtures -v
 ```
-
-Run the test suite and validator locally using the commands above. No hosted validation workflow is configured.
 
 ## Limitations
 

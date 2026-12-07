@@ -4,7 +4,6 @@ Unit tests for repository conformance validator.
 """
 
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -15,7 +14,20 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 
-from validate_repository import Validator
+from validate_repository import Validator, _load_paseo_json
+
+
+def _init_git_repo(repo_root):
+    subprocess.run(["git", "init"], cwd=repo_root, capture_output=True, check=True)
+    (repo_root / "README.md").write_text("# Test\n")
+    subprocess.run(["git", "add", "--", "README.md"], cwd=repo_root, capture_output=True, check=True)
+    subprocess.run(
+        ["git", "-c", "user.email=test@example.com", "-c", "user.name=Test User",
+         "-c", "commit.gpgsign=false", "commit", "-m", "Initial"],
+        cwd=repo_root,
+        capture_output=True,
+        check=True,
+    )
 
 
 class TestValidator(unittest.TestCase):
@@ -23,18 +35,10 @@ class TestValidator(unittest.TestCase):
         self.temp_dir = Path(tempfile.mkdtemp())
         self.repo_root = self.temp_dir / "repo"
         self.repo_root.mkdir()
-        self._init_git_repo()
+        _init_git_repo(self.repo_root)
 
     def tearDown(self):
         shutil.rmtree(self.temp_dir, ignore_errors=True)
-
-    def _init_git_repo(self):
-        subprocess.run(["git", "init"], cwd=self.repo_root, capture_output=True)
-        subprocess.run(["git", "config", "user.email", "test@test.com"], cwd=self.repo_root, capture_output=True)
-        subprocess.run(["git", "config", "user.name", "Test User"], cwd=self.repo_root, capture_output=True)
-        (self.repo_root / "README.md").write_text("# Test\n")
-        subprocess.run(["git", "add", "."], cwd=self.repo_root, capture_output=True)
-        subprocess.run(["git", "commit", "-m", "Initial"], cwd=self.repo_root, capture_output=True)
 
     def _create_minimal_repo(self):
         (self.repo_root / "AGENTS.md").write_text("# Agents\n")
@@ -276,6 +280,237 @@ jobs:
             validator.errors,
         )
 
+    def _run_validator(self, *args):
+        script = Path(__file__).resolve().parent.parent / "scripts" / "validate_repository.py"
+        return subprocess.run(
+            [sys.executable, str(script), "--repo-root", str(self.repo_root), *args],
+            capture_output=True,
+            text=True,
+        )
+
+    def test_nonstandard_json_constants_only_report_code_two(self):
+        self._create_minimal_repo()
+        paseo_path = self.repo_root / "paseo.json"
+        valid_json = paseo_path.read_text()
+
+        for constant in ("NaN", "Infinity", "-Infinity"):
+            with self.subTest(constant=constant):
+                # A permissive Paseo check would also reject the teardown type with code 5.
+                paseo_path.write_text(valid_json.replace('"echo teardown"', constant))
+
+                result = self._run_validator("--json")
+
+                self.assertEqual(2, result.returncode, result.stderr)
+                self.assertEqual("", result.stderr)
+                report = json.loads(result.stdout)
+                self.assertEqual(2, report["exit_code"])
+                self.assertEqual([{
+                    "code": 2,
+                    "message": f"paseo.json: invalid JSON syntax: non-standard JSON constant {constant}",
+                }], report["errors"])
+
+    def test_valid_workflows_with_both_extensions_pass(self):
+        self._create_minimal_repo()
+        workflows = self.repo_root / ".github" / "workflows"
+        (workflows / "second.yaml").write_text((workflows / "test.yml").read_text())
+
+        validator = Validator(self.repo_root)
+        validator.run_all()
+
+        self.assertEqual([], validator.errors)
+
+    def test_invalid_workflows_report_in_filename_order_across_extensions(self):
+        self._create_minimal_repo()
+        workflows = self.repo_root / ".github" / "workflows"
+        (workflows / "z-bad.yml").write_text("name: [}")
+        (workflows / "m-empty.yaml").write_text("")
+        (workflows / "a-bad.yaml").write_text("- not a mapping")
+        (workflows / "irrelevant.txt").write_text("name: [}")
+
+        result = self._run_validator("--json")
+
+        self.assertEqual(3, result.returncode, result.stderr)
+        errors = json.loads(result.stdout)["errors"]
+        self.assertEqual([3, 3, 3], [error["code"] for error in errors])
+        self.assertEqual([
+            ".github/workflows/a-bad.yaml",
+            ".github/workflows/m-empty.yaml",
+            ".github/workflows/z-bad.yml",
+        ], [error["message"].partition(":")[0] for error in errors])
+        self.assertIn("YAML root must be a mapping", errors[0]["message"])
+        self.assertIn("YAML root must be a mapping", errors[1]["message"])
+        self.assertIn("invalid YAML syntax", errors[2]["message"])
+
+    def test_malformed_markdown_paths_report_code_seven_in_both_modes(self):
+        self._create_minimal_repo()
+        for url in ("missing%00.md", "missing%FF.md", "a" * 4_200 + ".md"):
+            (self.repo_root / "README.md").write_text(f"[Malformed]({url})\n")
+            for json_output in (False, True):
+                with self.subTest(url=url, json_output=json_output):
+                    args = ("--json",) if json_output else ()
+                    result = self._run_validator(*args)
+
+                    self.assertEqual(7, result.returncode, result.stderr)
+                    self.assertEqual("", result.stderr)
+                    diagnostic = f"README.md: invalid reference '{url}'"
+                    if json_output:
+                        report = json.loads(result.stdout)
+                        self.assertEqual("fail", report["status"])
+                        self.assertEqual(7, report["exit_code"])
+                        self.assertEqual([7], [error["code"] for error in report["errors"]])
+                        self.assertIn(diagnostic, report["errors"][0]["message"])
+                    else:
+                        self.assertIn(f"ERROR [7]: {diagnostic}", result.stdout)
+
+    def test_link_path_resolution_errors_are_reported(self):
+        self._create_minimal_repo()
+        (self.repo_root / "README.md").write_text("[Blocked](blocked.md)\n")
+        validator = Validator(self.repo_root)
+        original_resolve = Path.resolve
+
+        def resolve(path, *args, **kwargs):
+            if path.name == "blocked.md":
+                raise PermissionError("path could not be resolved")
+            return original_resolve(path, *args, **kwargs)
+
+        with patch.object(Path, "resolve", resolve):
+            validator.validate_local_references()
+
+        self.assertEqual([
+            (7, "README.md: invalid reference 'blocked.md': path could not be resolved"),
+        ], validator.errors)
+
+    def test_json_report_keeps_all_errors_with_the_highest_process_status(self):
+        self._create_minimal_repo()
+        (self.repo_root / "AGENTS.md").unlink()
+        (self.repo_root / "README.md").write_text("[Missing](missing.md)\n")
+
+        result = self._run_validator("--json")
+
+        self.assertEqual(7, result.returncode, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(7, report["exit_code"])
+        self.assertEqual([1, 7], [error["code"] for error in report["errors"]])
+
+    def test_symlink_loop_is_a_structured_reference_error(self):
+        self._create_minimal_repo()
+        loop = self.repo_root / "loop.md"
+        try:
+            loop.symlink_to(loop.name)
+        except (NotImplementedError, OSError) as exc:
+            self.skipTest(f"Symlinks are unavailable: {exc}")
+        (self.repo_root / "README.md").write_text("[Loop](loop.md)\n")
+
+        result = self._run_validator("--json")
+
+        self.assertEqual(7, result.returncode, result.stderr)
+        self.assertEqual("", result.stderr)
+        self.assertEqual([7], [error["code"] for error in json.loads(result.stdout)["errors"]])
+
+    def test_root_relative_links_start_at_repo_root(self):
+        self._create_minimal_repo()
+        docs = self.repo_root / "docs"
+        docs.mkdir()
+        (docs / "validation.md").write_text("[Contributing](/CONTRIBUTING.md#routing-decisions)\n")
+        validator = Validator(self.repo_root)
+
+        validator.validate_local_references()
+
+        self.assertEqual([], validator.errors)
+        self.assertEqual([], validator.warnings)
+
+    def test_link_checks_include_agents_and_support(self):
+        self._create_minimal_repo()
+        for name in ("AGENTS.md", "SUPPORT.md"):
+            (self.repo_root / name).write_text("[Missing](missing.md)\n")
+        validator = Validator(self.repo_root)
+
+        validator.validate_local_references()
+
+        self.assertEqual([
+            (7, "AGENTS.md: local reference 'missing.md' does not exist"),
+            (7, "SUPPORT.md: local reference 'missing.md' does not exist"),
+        ], validator.errors)
+
+    def test_paseo_config_is_decoded_once(self):
+        self._create_minimal_repo()
+        validator = Validator(self.repo_root)
+
+        with patch("validate_repository._load_paseo_json", wraps=_load_paseo_json) as load:
+            validator.run_all()
+
+        load.assert_called_once()
+        self.assertEqual([], validator.errors)
+
+    def test_unreadable_paseo_is_reported_once_with_relative_path(self):
+        self._create_minimal_repo()
+        (self.repo_root / "paseo.json").write_bytes(b'{ "bad": "\xff" }')
+
+        result = self._run_validator("--json")
+
+        self.assertEqual(2, result.returncode, result.stderr)
+        self.assertEqual("", result.stderr)
+        self.assertEqual([
+            {"code": 2, "message": "paseo.json: invalid UTF-8 at byte 10"},
+        ], json.loads(result.stdout)["errors"])
+
+    def test_governance_documents_must_be_nonempty_regular_files(self):
+        self._create_minimal_repo()
+        license_path = self.repo_root / "LICENSE"
+        license_path.unlink()
+        license_path.mkdir()
+        (self.repo_root / "SUPPORT.md").write_text("")
+
+        result = self._run_validator("--json")
+
+        self.assertEqual(1, result.returncode, result.stderr)
+        self.assertEqual([
+            {"code": 1, "message": "Governance document must be a regular file: LICENSE"},
+            {"code": 1, "message": "Governance document is empty: SUPPORT.md"},
+        ], json.loads(result.stdout)["errors"])
+
+    def test_paseo_commands_require_nonempty_strings(self):
+        self._create_minimal_repo()
+        paseo_file = self.repo_root / "paseo.json"
+        valid = paseo_file.read_text()
+        for value in (None, 123, [], "", " "):
+            with self.subTest(value=value):
+                data = json.loads(valid)
+                data["scripts"]["diff-check"]["command"] = value
+                data["worktree"]["setup"] = [value]
+                paseo_file.write_text(json.dumps(data))
+
+                validator = Validator(self.repo_root)
+                validator.run_all()
+
+                self.assertEqual([5, 5], [code for code, _ in validator.errors])
+                self.assertEqual([], validator.warnings)
+
+    def test_missing_repo_root_has_structured_error(self):
+        script = Path(__file__).resolve().parent.parent / "scripts" / "validate_repository.py"
+        result = subprocess.run(
+            [sys.executable, str(script), "--repo-root", str(self.repo_root / "missing"), "--json"],
+            capture_output=True,
+            text=True,
+        )
+
+        self.assertEqual(1, result.returncode, result.stderr)
+        self.assertEqual("", result.stderr)
+        self.assertEqual([
+            {"code": 1, "message": "Repository root does not exist or is not a directory"},
+        ], json.loads(result.stdout)["errors"])
+
+    def test_git_whitespace_includes_stderr(self):
+        empty = self.temp_dir / "outside-git"
+        empty.mkdir()
+        validator = Validator(empty)
+
+        validator.validate_git_whitespace()
+
+        self.assertTrue(validator.errors)
+        self.assertTrue(all(code == 6 for code, _ in validator.errors))
+        self.assertTrue(any("not a git repository" in message.lower() for _, message in validator.errors))
+
     def test_json_output_format(self):
         self._create_minimal_repo()
         validator = Validator(self.repo_root, json_output=True)
@@ -289,7 +524,10 @@ jobs:
         output = f.getvalue()
         self.assertEqual(exit_code, 0)
         data = json.loads(output)
-        self.assertEqual(data["status"], "pass")
+        self.assertEqual(
+            {"status": "pass", "exit_code": 0, "errors": [], "warnings": []},
+            data,
+        )
 
 
 class TestFixtures(unittest.TestCase):
@@ -297,18 +535,10 @@ class TestFixtures(unittest.TestCase):
         self.temp_dir = Path(tempfile.mkdtemp())
         self.repo_root = self.temp_dir / "repo"
         self.repo_root.mkdir()
-        self._init_git_repo()
+        _init_git_repo(self.repo_root)
 
     def tearDown(self):
         shutil.rmtree(self.temp_dir, ignore_errors=True)
-
-    def _init_git_repo(self):
-        subprocess.run(["git", "init"], cwd=self.repo_root, capture_output=True)
-        subprocess.run(["git", "config", "user.email", "test@test.com"], cwd=self.repo_root, capture_output=True)
-        subprocess.run(["git", "config", "user.name", "Test User"], cwd=self.repo_root, capture_output=True)
-        (self.repo_root / "README.md").write_text("# Test\n")
-        subprocess.run(["git", "add", "."], cwd=self.repo_root, capture_output=True)
-        subprocess.run(["git", "commit", "-m", "Initial"], cwd=self.repo_root, capture_output=True)
 
     def _create_minimal_repo(self):
         (self.repo_root / "AGENTS.md").write_text("# Agents\n")
