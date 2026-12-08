@@ -1,0 +1,21 @@
+# Cloud Agents vocabulary index
+
+Source map for [#13](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/13), checked against main `f6e9314` on 2026-12-08. Read the [glossary](GLOSSARY.md) for meanings and gaps and the [roadmap](ROADMAP.md) for pending decisions. This repository is a research collaboration shell with a repository validator; it has no domain schema, database, formal domain enum or accepted provider capability catalog.
+
+| Source | What it establishes |
+| --- | --- |
+| [README.md](README.md) | Research scope words, related T4 research and coverage audit; named providers are examples, not assessed platform identities. |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Ownership, evidence/implementation/deployment distinction, contract ownership, review and routing rules. |
+| [AGENTS.md](AGENTS.md) | Contributor-agent boundaries and treatment of external source text. |
+| [SUPPORT.md](SUPPORT.md) | Public intake, sanitized evidence and private-reporting boundaries. |
+| [PR template](.github/PULL_REQUEST_TEMPLATE.md) / [issue template](.github/ISSUE_TEMPLATE/question.md) | Change, validation and routing-context fields; these are document fields, not domain enums. |
+| [Validation guide](docs/validation.md), [validator](scripts/validate_repository.py), [tests](tests/test_repository_validation.py) | Local repository conformance checks, exit codes and supported validation scope; a passing check is not research acceptance. |
+| [Showcase config](.github/showcase.yml) / [render metadata](docs/images/.showcase.json) | Tooling labels and rendering metadata; not platform capabilities or a domain taxonomy. |
+| [paseo.json](paseo.json) | Worktree setup/teardown and diff-check command vocabulary. |
+| [Pullfrog workflow](.github/workflows/pullfrog.yml) | Manual workflow-dispatch agent entry point accepting a caller prompt; ingestion and prompt-rule enforcement are not verified. |
+| [Image prompt record](assets/PROMPTS.md) | Historical icon-generation provenance, not an active external-text reader. |
+| [llms.txt](llms.txt) | Proposed repository-file entry point for agents; no hosted endpoint claim. |
+
+The [extracted report](https://github.com/Pick-Your-AI/Knowledge-Base/issues/5#issuecomment-7499795391) is a lead, not an authoritative schema: it predates the validator, omits some instruction/validation sources and suggests non-existent upper IDs such as `Software` and `Process`. Its prose status lists are not enums.
+
+Pending work is linked, not copied: [#11/#12](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/11) covers capability research; [#19](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/pull/19) proposes comparison methodology; [#6](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/pull/6) proposes a producer handoff. None establishes accepted policy here. Research-owned [T4](https://github.com/Pick-Your-AI/pick-your-ai-research/issues/24), [#509](https://github.com/Pick-Your-AI/pick-your-ai-research/issues/509) and [Contract v1](https://github.com/Pick-Your-AI/pick-your-ai-research/tree/main/contracts/v1) retain their ownership.
