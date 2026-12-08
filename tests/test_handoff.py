@@ -51,6 +51,15 @@ class HandoffShapeTests(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get("PYA_RESEARCH_CHECKOUT"), "set PYA_RESEARCH_CHECKOUT for pinned research checks")
 class PinnedResearchTests(unittest.TestCase):
+    def test_named_sdk_release_must_match_its_pinned_catalog_proposal(self):
+        research = os.environ["PYA_RESEARCH_CHECKOUT"]
+        record = deepcopy(RECORDS["google-adk.provisional.json"])
+        sdk = next(e for e in record["elements"] if e["role"] == "sdk_framework")
+        sdk["version"] = "different-release"
+        self.assertTrue(any("version" in e and sdk["element_id"] in e for e in record_errors(record, research)))
+        sdk["version"] = None  # unspecified is not a contradictory release claim
+        self.assertEqual(record_errors(record, research), [])
+
     def test_every_citation_and_catalog_ref_matches_the_pinned_research_commit(self):
         research = os.environ["PYA_RESEARCH_CHECKOUT"]
         for name, record in RECORDS.items():
