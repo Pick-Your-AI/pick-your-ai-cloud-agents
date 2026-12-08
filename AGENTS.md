@@ -17,3 +17,19 @@ roles and failed or stale lookups explicitly; do not infer accepted ownership fr
 membership or access. Preserve the existing assignee, local gates and private-reporting
 boundaries. Central links depend on the governance change merging; no automatic
 routing, permission change or recurring job is enabled by these instructions.
+
+## Automated PR review
+
+Two automated reviewers post on pull requests, both as `pullfrog[bot]`:
+
+- **Pullfrog default review** (`.github/workflows/pullfrog.yml`).
+- **Coral Bricks DeepSeek review** (`.github/workflows/pullfrog-deepseek.yml`). Its review body starts with the hidden marker `<!-- pullfrog-ds -->`. It runs once per PR, when the PR is opened, reopened or marked ready for review. Add the `no-review` label to skip it.
+
+Both are advisory. Neither blocks merging; the repository's existing review rules decide that.
+
+When findings land:
+
+1. Judge each finding: fix it if it is real and in scope, or decline it with a reason (out of scope, wrong, or already handled).
+2. Commit and push the fix.
+3. Reply on the thread naming the fix (for example "fixed in `<sha>`") or the reason for declining, then resolve the thread.
+4. Advisory threads may be resolved without a reply.
