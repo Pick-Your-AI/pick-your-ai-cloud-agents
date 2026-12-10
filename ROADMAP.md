@@ -1,5 +1,7 @@
 # Cloud Agents vocabulary roadmap
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/roadmaps/cloud-agents)
+
 Review draft for [#13–17](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/13), as of 2026-12-08. Status describes this documentation work only; it does not assign an owner, accept research or authorize provider calls.
 
 | Milestone | Status | Completion evidence still needed |
