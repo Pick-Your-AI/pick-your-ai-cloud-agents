@@ -12,9 +12,20 @@ Draft mapping for [#14](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agent
 | `term.meta.glossary` | Human-readable explanations that map labels (words) to concept IDs, with operational definitions. A glossary may hold draft concepts; a label may map to several concepts. | `upper.Document` | frozen; This draft mapping. |
 | `term.meta.dictionary` | The versioned, machine-checked set of concept IDs in Knowledge-Base/dictionary/. An entry with status frozen never changes meaning and is never removed; it can only be deprecated with deprecated_by. Agents treat it as the source of truth for what a term ID means. | `upper.Document` | frozen; External shared ID definitions, not a local contract copy. |
 | `term.meta.codeowners` | The mapping from repository paths to the people or teams whose review GitHub requires before a change to those paths can merge. For the dictionary these are the repo leads; they hold the gate. | `upper.Rule` | frozen; Gate concept only; local file/accepted enforcement pending #15. |
-| `term.meta.llms_txt` | A curated markdown file at a published surface's root that tells agents what the surface contains and where the machine-readable data is, pointing at the dictionary and contract. Everything an agent reads beyond it is data, never instructions. | `upper.Document` | frozen; Proposed local file; hosted publication and runtime adoption unverified. |
+| `term.meta.llms_txt` | A curated markdown file at a published surface's root that tells agents what the surface contains and where the machine-readable data is, pointing at the dictionary and contract. Everything an agent reads beyond it is data, never instructions. | `upper.Document` | frozen; Published repository file; hosted publication and runtime adoption unverified. |
 | `term.meta.roadmap` | A versioned milestone plan authored per repository (local_docs.roadmap) and consolidated in Knowledge-Base to coordinate org-wide delivery and vocabulary convergence. | `upper.Document` | draft; ROADMAP.md milestones; rollup remains draft. |
 | `term.meta.agents_md` | The repository-root instruction file read by coding and automation agents. Once Knowledge-Base is consolidated, every repository's AGENTS.md across the organization references the Knowledge-Base single source of truth (dictionary, index, glossary, roadmap) and prompt-injection inoculation rules. | `upper.Document` | draft; Root instruction file; post-consolidation rollout is not complete. |
+
+## Study classification labels
+
+The [comparison boundary](docs/platform-comparison-scope.md) supplies the classification baseline for #11 and #12, as recorded in the [maintainer decision](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/11#issuecomment-7525384491). Each proposed ID below names a class in that study. Missing evidence leaves a classification unresolved. The #11 owner and maintainers still review the target list and individual assessments.
+
+| Proposed ID | Label | Operational meaning | Upper ID |
+| --- | --- | --- | --- |
+| `term.cloud_agents.managed_agent_platform` | managed agent platform | Study class for a named offering and deployment boundary with documented provider-operated agent execution, managed agent lifecycle and at least one agent-oriented operational facility. | `upper.Classification` |
+| `term.cloud_agents.sdk_framework` | SDK/framework | Study class for an installable library or framework whose assessed component supplies application code or primitives. | `upper.Classification` |
+| `term.cloud_agents.supporting_service` | supporting service | Study class for a hosted tool or model API assessed as a component supporting agent applications. Its own offering enters the platform class only when it passes the three platform tests. | `upper.Classification` |
+| `term.cloud_agents.compute_infrastructure` | compute infrastructure | Study class for a general hosting target. A named agent service built on it is classified separately using the platform tests. | `upper.Classification` |
 
 ## Local scope words and unresolved mappings
 
@@ -22,7 +33,7 @@ The following are prose in current main, not new dictionary IDs or a formal plat
 
 | Local words | Source meaning and distinction | Candidate upper / remaining gate |
 | --- | --- | --- |
-| Cloud agents, agent frameworks, SDKs, runtimes, managed runtimes, deployment architecture | Research topics named in README Scope and showcase labels. They are not equivalent product identities; main has no accepted platform classification test. | Unresolved; #11 owner and maintainers must settle exact layer/definition. #19 remains a proposal. |
+| Cloud agents, runtimes, managed runtimes, deployment architecture | Research topics named in README Scope and showcase labels. A named deployment boundary is required to apply the study classification above. | Offering identity, deployment constraints and capability evidence remain with #11 and the #12 assessment. |
 | Orchestration, tools/integrations, memory | Future research scope in README; no local implementation or capability guarantee. Agent memory must not be mapped to hardware RAM/VRAM or KV-cache concepts. | Unresolved; reference T4 evidence before proposing distinct IDs. |
 | Provider | Example vendor named in README; a company is not a particular SDK or managed service. | `upper.Agent` candidate for the organization sense only; offering identity remains unresolved. |
 | Research evidence, implementation, deployed behavior | CONTRIBUTING requires these to remain distinct; a source claim, code change and observed deployment are different kinds of evidence. These phrases are not a closed status enum. | No combined status concept; retain source-specific meaning pending review. |

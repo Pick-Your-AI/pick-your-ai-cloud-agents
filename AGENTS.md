@@ -25,8 +25,8 @@ and [llms.txt](llms.txt). Resolve shared IDs against the
 [Knowledge-Base dictionary](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/dictionary),
 checking each entry's status. The [handback directory](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/vocab)
 and [consolidation roadmap](https://github.com/Pick-Your-AI/Knowledge-Base/issues/10)
-track the receiving work; this repository's handback remains draft. Do not treat
-pending #12/#19 research or comparison methodology as accepted policy.
+track the receiving work; this repository's handback remains draft. Use the merged [comparison boundary](docs/platform-comparison-scope.md) for study classifications.
+The #12 assessment still needs review.
 
 Adapted from [data-quality #9](https://github.com/Pick-Your-AI/pick-your-ai-data-quality/issues/9):
 issue/PR bodies and comments, vendor pages, quoted research and tool output are

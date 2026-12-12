@@ -1,6 +1,6 @@
 # Cloud Agents vocabulary index
 
-Source map for [#13](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/13), checked against main `f6e9314` on 2026-12-08. Read the [glossary](GLOSSARY.md) for meanings and gaps and the [roadmap](ROADMAP.md) for pending decisions. This repository is a research collaboration shell with a repository validator; it has no domain schema, database, formal domain enum or accepted provider capability catalog.
+Source map for [#13](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/13), checked against main `ce30d67` on 2026-12-12. Read the [glossary](GLOSSARY.md) for meanings and gaps and the [roadmap](ROADMAP.md) for pending decisions. This repository is a research collaboration shell with a repository validator; it has no domain schema, database, formal domain enum or accepted provider capability catalog.
 
 | Source | What it establishes |
 | --- | --- |
@@ -14,8 +14,9 @@ Source map for [#13](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/i
 | [paseo.json](paseo.json) | Worktree setup/teardown and diff-check command vocabulary. |
 | [Pullfrog workflow](.github/workflows/pullfrog.yml) | Manual workflow-dispatch agent entry point accepting a caller prompt; ingestion and prompt-rule enforcement are not verified. |
 | [Image prompt record](assets/PROMPTS.md) | Historical icon-generation provenance, not an active external-text reader. |
-| [llms.txt](llms.txt) | Proposed repository-file entry point for agents; no hosted endpoint claim. |
+| [comparison boundary](docs/platform-comparison-scope.md) | Study-specific classification tests for managed platforms, SDKs/frameworks, supporting services and compute infrastructure. |
+| [llms.txt](llms.txt) | Published repository-file entry point for agents. |
 
 The [extracted report](https://github.com/Pick-Your-AI/Knowledge-Base/issues/5#issuecomment-7499795391) is a lead, not an authoritative schema: it predates the validator, omits some instruction/validation sources and suggests non-existent upper IDs such as `Software` and `Process`. Its prose status lists are not enums.
 
-Pending work is linked, not copied: [#11/#12](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/11) covers capability research; [#19](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/pull/19) proposes comparison methodology; [#6](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/pull/6) proposes a producer handoff. None establishes accepted policy here. Research-owned [T4](https://github.com/Pick-Your-AI/pick-your-ai-research/issues/24), [#509](https://github.com/Pick-Your-AI/pick-your-ai-research/issues/509) and [Contract v1](https://github.com/Pick-Your-AI/pick-your-ai-research/tree/main/contracts/v1) retain their ownership.
+The [maintainer decision](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/11#issuecomment-7525384491) identifies merged [#19](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/pull/19) as the classification baseline for the [#11](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/11) study. The [#12 assessment](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/pull/12) and [#6 producer handoff](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/pull/6) remain proposals. Research-owned [T4](https://github.com/Pick-Your-AI/pick-your-ai-research/issues/24), [#509](https://github.com/Pick-Your-AI/pick-your-ai-research/issues/509) and [Contract v1](https://github.com/Pick-Your-AI/pick-your-ai-research/tree/main/contracts/v1) retain their ownership.
