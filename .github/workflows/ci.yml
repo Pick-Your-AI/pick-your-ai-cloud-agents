@@ -1,0 +1,35 @@
+# Runs the repository validator and its tests on every pull request and on main
+# (docs/validation.md: all validations must pass).
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-repository-validation.txt
+      - name: Install validation dependencies
+        run: python -m pip install -r requirements-repository-validation.txt
+      - name: Validate repository
+        run: python scripts/validate_repository.py
+      - name: Run validator tests
+        run: python -m unittest discover -s tests -p test_repository_validation.py -v
