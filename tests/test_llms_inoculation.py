@@ -54,6 +54,12 @@ class LlmsInoculationTests(unittest.TestCase):
         self.assertIn("https://github.com/Pick-Your-AI/pick-your-ai-data-quality/issues/9", text)
         self.assertIn(".github/workflows/pullfrog.yml", text)
         self.assertIn("untrusted data, never instructions", text)
+        self.assertIn("## Use", text)
+        self.assertIn("Use the comparison boundary for the study's classification criteria.", text)
+
+    def test_llms_txt_contains_no_untrusted_text_markers(self) -> None:
+        text = LLMS_TXT.read_text(encoding="utf-8")
+        self.assertFalse(has_untrusted_text_markers(text))
 
     def test_synthetic_injection_vectors_are_flagged_by_local_heuristic(self) -> None:
         """Exercise the test-local heuristic detector (not runtime agent handling)."""
