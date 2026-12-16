@@ -56,9 +56,10 @@ def strip_inline_code(line: str) -> str:
     return "".join(out)
 
 
-def unfenced_lines(text: str) -> list[str]:
-    """Return lines outside Markdown fenced code blocks."""
-    lines: list[str] = []
+def unfenced_blocks(text: str) -> list[str]:
+    """Return prose blocks outside Markdown fenced code blocks."""
+    blocks: list[str] = []
+    current: list[str] = []
     fence_char = ""
     fence_len = 0
     for line in text.splitlines():
@@ -66,6 +67,9 @@ def unfenced_lines(text: str) -> list[str]:
         if m:
             marker = m.group(1)
             if not fence_char:
+                if current:
+                    blocks.append("\n".join(current))
+                    current = []
                 fence_char = marker[0]
                 fence_len = len(marker)
                 continue
@@ -73,16 +77,24 @@ def unfenced_lines(text: str) -> list[str]:
                 fence_char = ""
                 fence_len = 0
                 continue
-        if not fence_char:
-            lines.append(line)
-    return lines
+        if fence_char:
+            continue
+        if not line.strip():
+            if current:
+                blocks.append("\n".join(current))
+                current = []
+        else:
+            current.append(line)
+    if current:
+        blocks.append("\n".join(current))
+    return blocks
 
 
 def extract_local_link_targets(text: str) -> list[str]:
     """Return normalized local targets from Markdown [label](target) links outside code."""
     targets: list[str] = []
-    for line in unfenced_lines(text):
-        cleaned = strip_inline_code(line)
+    for block in unfenced_blocks(text):
+        cleaned = strip_inline_code(block)
         for match in LINK_RE.finditer(cleaned):
             raw = match.group(1)
             if raw.startswith(("http://", "https://")):
@@ -142,6 +154,18 @@ class VocabIndexTests(unittest.TestCase):
             ["README.md", "invented.md", "invented2.md", "invented3.md"],
         )
         self.assertEqual(missing, ["invented.md", "invented2.md", "invented3.md"])
+
+    def test_multiline_inline_code_span_does_not_satisfy_coverage(self) -> None:
+        index_text = (
+            "Example `see\n[invented4.md](invented4.md)` and ``also\n"
+            "[invented5.md](invented5.md)``\n"
+            "plus [README.md](README.md).\n"
+        )
+        missing = check_index_coverage(
+            index_text,
+            ["README.md", "invented4.md", "invented5.md"],
+        )
+        self.assertEqual(missing, ["invented4.md", "invented5.md"])
 
 
 if __name__ == "__main__":
