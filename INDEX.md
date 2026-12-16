@@ -1,6 +1,6 @@
 # Cloud Agents vocabulary index
 
-Source map for [#13](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/13), checked against main `ce30d67` on 2026-12-12. Read the [glossary](GLOSSARY.md) for meanings and gaps and the [roadmap](ROADMAP.md) for pending decisions. This repository is a research collaboration shell with a repository validator; it has no domain schema, database, formal domain enum or accepted provider capability catalog.
+Source map for [#13](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/13), checked against main `25eb045` and guarded by `tests/test_vocab_index.py`. Read the [glossary](GLOSSARY.md) for meanings and gaps and the [roadmap](ROADMAP.md) for pending decisions. This repository is a research collaboration shell with a repository validator; it has no domain schema, database, formal domain enum or accepted provider capability catalog.
 
 | Source | What it establishes |
 | --- | --- |
