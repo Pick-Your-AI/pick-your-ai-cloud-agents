@@ -89,13 +89,15 @@ Located in `tests/fixtures/`:
 ## Running Tests
 
 ```bash
-# Run this validator's suite
-python -m unittest discover -s tests -p test_repository_validation.py -v
+# Run the validator and repository test suites (including llms.txt structural/heuristic checks)
+python -m unittest discover -s tests -p 'test_*.py' -v
 
 # Run specific test class
 PYTHONPATH=tests python -m unittest test_repository_validation.TestValidator -v
 PYTHONPATH=tests python -m unittest test_repository_validation.TestFixtures -v
 ```
+
+Note: `tests/test_llms_inoculation.py` verifies `llms.txt` structure/links and a test-local heuristic detector; it does not test runtime agent behavior.
 
 ## Limitations
 
