@@ -1,6 +1,6 @@
 # Cloud Agents vocabulary index
 
-Source map for [#13](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/13), checked against main `ce30d67` on 2026-12-12. Read the [glossary](GLOSSARY.md) for meanings and gaps and the [roadmap](ROADMAP.md) for pending decisions. This repository is a research collaboration shell with a repository validator; it has no domain schema, database, formal domain enum or accepted provider capability catalog.
+Source map for [#13](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/issues/13), checked against main `25eb045` and guarded by `tests/test_vocab_index.py`. Read the [glossary](GLOSSARY.md) for meanings and gaps and the [roadmap](ROADMAP.md) for pending decisions. This repository is a research collaboration shell with a repository validator; it has no domain schema, database, formal domain enum or accepted provider capability catalog.
 
 | Source | What it establishes |
 | --- | --- |
@@ -15,7 +15,12 @@ Source map for [#13](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/i
 | [Pullfrog workflow](.github/workflows/pullfrog.yml) | Manual workflow-dispatch agent entry point accepting a caller prompt; ingestion and prompt-rule enforcement are not verified. |
 | [Image prompt record](assets/PROMPTS.md) | Historical icon-generation provenance, not an active external-text reader. |
 | [comparison boundary](docs/platform-comparison-scope.md) | Study-specific classification tests for managed platforms, SDKs/frameworks, supporting services and compute infrastructure. |
+| [Glossary](GLOSSARY.md) | Draft repository terms, upper-ontology mappings, and unresolved meanings (`#14`). |
+| [Roadmap](ROADMAP.md) | Repository-local milestone rollup and remaining governance/vocabulary gates. |
 | [llms.txt](llms.txt) | Published repository-file entry point for agents. |
+| [CI workflows](.github/workflows/ci.yml), [brand check](.github/workflows/brand-check.yml), [.brand-check.yml](.brand-check.yml) | Repository CI validation, brand-check workflow, and brand-check exceptions; automation config, not domain vocabulary. |
+| [Validation dependencies](requirements-repository-validation.txt) | Pinned Python dependencies for `scripts/validate_repository.py`; tooling config, not domain terms. |
+| [License](LICENSE), [.gitignore](.gitignore) | Repository MIT license and Git ignore rules; metadata only, not domain vocabulary. |
 
 The [extracted report](https://github.com/Pick-Your-AI/Knowledge-Base/issues/5#issuecomment-7499795391) is a lead, not an authoritative schema: it predates the validator, omits some instruction/validation sources and suggests non-existent upper IDs such as `Software` and `Process`. Its prose status lists are not enums.
 

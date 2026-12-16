@@ -89,7 +89,7 @@ Located in `tests/fixtures/`:
 ## Running Tests
 
 ```bash
-# Run the validator and repository test suites (including llms.txt structural/heuristic checks)
+# Run the validator and repository test suites (including llms.txt and INDEX.md checks)
 python -m unittest discover -s tests -p 'test_*.py' -v
 
 # Run specific test class
@@ -97,7 +97,9 @@ PYTHONPATH=tests python -m unittest test_repository_validation.TestValidator -v
 PYTHONPATH=tests python -m unittest test_repository_validation.TestFixtures -v
 ```
 
-Note: `tests/test_llms_inoculation.py` verifies `llms.txt` structure/links and a test-local heuristic detector; it does not test runtime agent behavior.
+Note:
+- `tests/test_llms_inoculation.py` verifies `llms.txt` structure/links and a test-local heuristic detector; it does not test runtime agent behavior.
+- `tests/test_vocab_index.py` verifies that `INDEX.md` local links resolve and all tracked files (excluding `NOT_INDEXED`) are covered.
 
 ## Limitations
 
