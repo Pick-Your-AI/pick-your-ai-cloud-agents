@@ -19,16 +19,75 @@ NOT_INDEXED = {
 }
 
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)#\s]+)")
+FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
+
+
+def strip_inline_code(line: str) -> str:
+    """Remove CommonMark inline code spans using matching backtick run lengths."""
+    out: list[str] = []
+    i = 0
+    n = len(line)
+    while i < n:
+        if line[i] != "`":
+            out.append(line[i])
+            i += 1
+            continue
+        run_len = 1
+        while i + run_len < n and line[i + run_len] == "`":
+            run_len += 1
+        j = i + run_len
+        matched_end = -1
+        while j < n:
+            if line[j] != "`":
+                j += 1
+                continue
+            close_len = 1
+            while j + close_len < n and line[j + close_len] == "`":
+                close_len += 1
+            if close_len == run_len:
+                matched_end = j + close_len
+                break
+            j += close_len
+        if matched_end != -1:
+            i = matched_end
+        else:
+            out.append(line[i : i + run_len])
+            i += run_len
+    return "".join(out)
+
+
+def unfenced_lines(text: str) -> list[str]:
+    """Return lines outside Markdown fenced code blocks."""
+    lines: list[str] = []
+    fence_char = ""
+    fence_len = 0
+    for line in text.splitlines():
+        m = FENCE_RE.match(line)
+        if m:
+            marker = m.group(1)
+            if not fence_char:
+                fence_char = marker[0]
+                fence_len = len(marker)
+                continue
+            if marker[0] == fence_char and len(marker) >= fence_len and line.strip() == marker:
+                fence_char = ""
+                fence_len = 0
+                continue
+        if not fence_char:
+            lines.append(line)
+    return lines
 
 
 def extract_local_link_targets(text: str) -> list[str]:
-    """Return normalized local targets from Markdown [label](target) links."""
+    """Return normalized local targets from Markdown [label](target) links outside code."""
     targets: list[str] = []
-    for match in LINK_RE.finditer(text):
-        raw = match.group(1)
-        if raw.startswith(("http://", "https://")):
-            continue
-        targets.append(posixpath.normpath(raw))
+    for line in unfenced_lines(text):
+        cleaned = strip_inline_code(line)
+        for match in LINK_RE.finditer(cleaned):
+            raw = match.group(1)
+            if raw.startswith(("http://", "https://")):
+                continue
+            targets.append(posixpath.normpath(raw))
     return targets
 
 
@@ -69,6 +128,20 @@ class VocabIndexTests(unittest.TestCase):
         index_text = "See (invented.md) in prose, and [README.md](README.md).\n"
         missing = check_index_coverage(index_text, ["README.md", "invented.md"])
         self.assertEqual(missing, ["invented.md"])
+
+    def test_inline_code_and_fenced_links_do_not_satisfy_coverage(self) -> None:
+        index_text = (
+            "Example `[invented.md](invented.md)` and ``[invented2.md](invented2.md)`` "
+            "plus [README.md](README.md).\n"
+            "```markdown\n"
+            "[invented3.md](invented3.md)\n"
+            "```\n"
+        )
+        missing = check_index_coverage(
+            index_text,
+            ["README.md", "invented.md", "invented2.md", "invented3.md"],
+        )
+        self.assertEqual(missing, ["invented.md", "invented2.md", "invented3.md"])
 
 
 if __name__ == "__main__":

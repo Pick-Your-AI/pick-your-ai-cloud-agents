@@ -89,13 +89,15 @@ Located in `tests/fixtures/`:
 ## Running Tests
 
 ```bash
-# Run this validator's suite
-python -m unittest discover -s tests -p test_repository_validation.py -v
+# Run the repository validation and index test suites
+python -m unittest discover -s tests -p 'test_*.py' -v
 
 # Run specific test class
 PYTHONPATH=tests python -m unittest test_repository_validation.TestValidator -v
 PYTHONPATH=tests python -m unittest test_repository_validation.TestFixtures -v
 ```
+
+`tests/test_vocab_index.py` verifies that `INDEX.md` local links resolve and all tracked files (excluding `NOT_INDEXED`) are covered.
 
 ## Limitations
 
