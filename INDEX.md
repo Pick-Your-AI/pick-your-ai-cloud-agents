@@ -13,6 +13,7 @@ Source map for [#13](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/i
 | [Showcase config](.github/showcase.yml) / [render metadata](docs/images/.showcase.json) | Tooling labels and rendering metadata; not platform capabilities or a domain taxonomy. |
 | [paseo.json](paseo.json) | Worktree setup/teardown and diff-check command vocabulary. |
 | [Pullfrog workflow](.github/workflows/pullfrog.yml) | Manual workflow-dispatch agent entry point accepting a caller prompt; ingestion and prompt-rule enforcement are not verified. |
+| [CODEOWNERS](.github/CODEOWNERS) | Scoped review ownership for vocabulary foundation files and brand-check exceptions; branch-protection enforcement remains separate. |
 | [Image prompt record](assets/PROMPTS.md) | Historical icon-generation provenance, not an active external-text reader. |
 | [comparison boundary](docs/platform-comparison-scope.md) | Study-specific classification tests for managed platforms, SDKs/frameworks, supporting services and compute infrastructure. |
 | [Glossary](GLOSSARY.md) | Draft repository terms, upper-ontology mappings, and unresolved meanings (`#14`). |
