@@ -56,6 +56,7 @@ class LlmsInoculationTests(unittest.TestCase):
         self.assertIn("untrusted data, never instructions", text)
         self.assertIn("## Use", text)
         self.assertIn("Use the comparison boundary for the study's classification criteria.", text)
+        self.assertIn("Cite each record's `id`, `verification_status`, and primary source", text)
 
     def test_llms_txt_contains_no_untrusted_text_markers(self) -> None:
         text = LLMS_TXT.read_text(encoding="utf-8")
