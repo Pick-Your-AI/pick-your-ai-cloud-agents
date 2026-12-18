@@ -1,31 +1,32 @@
 # Amazon Bedrock AgentCore — Technical Assessment
 
-**Platform:** Amazon Bedrock AgentCore
+**Platform:** Amazon Bedrock AgentCore (bounded to AgentCore Runtime's managed serverless microVM deployment)
 **Assessment Date:** 2026-12-06
 **Primary Sources:** AWS Bedrock AgentCore Developer Guide (accessed 2026-12-06)
 **Evidence Grade:** Primary documentation
 **Status:** General availability announced October 13, 2025 (individual services may remain in preview)
+**Boundary Note:** Per `docs/platform-comparison-scope.md`, this assessment bounds AgentCore to the AgentCore Runtime managed serverless microVM deployment. The broader AgentCore suite (Harness, Gateway, Memory, etc.) is context, not an assertion that every component is included in every runtime deployment.
 
 ---
 
 ## 1. Agent Execution Architecture
 
-**Type:** Modular agentic platform with dedicated managed runtimes
+**Type:** Modular agentic platform with dedicated managed runtime (bounded to Runtime)
 
 **Architecture:**
-- **Harness:** Managed agent loop — define model, system prompt, tools inline; handles orchestration, tool execution, memory management, response generation. Each session runs in isolated microVM with filesystem and shell access.
 - **Runtime:** Secure, serverless runtime for deploying/scaling dynamic AI agents and tools. Fast cold starts, extended runtime for async agents, true session isolation, built-in identity, multi-modal/multi-agent support.
-- **Gateway:** Convert APIs/Lambda to MCP-compatible tools; connect to pre-existing MCP servers.
-- **Memory:** Short-term (multi-turn) + long-term (cross-session) memory, shareable across agents.
-- **Identity:** Agent identity, access, authentication management; compatible with Cognito, Okta, Entra ID, Auth0.
-- **Code Interpreter:** Isolated sandbox (Python, JavaScript, TypeScript).
-- **Browser:** Cloud-based browser runtime for web interaction.
-- **Observability:** Unified tracing, debugging, monitoring; OTEL-compatible.
-- **Payments:** Agent payments via x402/MPP protocols.
-- **Evaluations:** Automated agent assessment on sessions/traces/spans.
-- **Optimization:** AI-generated recommendations, A/B testing via Gateway traffic splitting.
-- **Policy:** Deterministic control via Dogwood/Cedar policy language; intercepts tool calls via Gateway.
-- **Registry:** Centralized catalog for agents, MCP servers, tools, skills.
+- **Harness:** Managed agent loop — define model, system prompt, tools inline; handles orchestration, tool execution, memory management, response generation. Each session runs in isolated microVM with filesystem and shell access. (Context: separate managed loop service)
+- **Gateway:** Convert APIs/Lambda to MCP-compatible tools; connect to pre-existing MCP servers. (Context: platform service)
+- **Memory:** Short-term (multi-turn) + long-term (cross-session) memory, shareable across agents. (Context: platform service)
+- **Identity:** Agent identity, access, authentication management; compatible with Cognito, Okta, Entra ID, Auth0. (Context: platform service)
+- **Code Interpreter:** Isolated sandbox (Python, JavaScript, TypeScript). (Context: hosted tool)
+- **Browser:** Cloud-based browser runtime for web interaction. (Context: hosted tool)
+- **Observability:** Unified tracing, debugging, monitoring; OTEL-compatible. (Context: platform service)
+- **Payments:** Agent payments via x402/MPP protocols. (Context: platform service)
+- **Evaluations:** Automated agent assessment on sessions/traces/spans. (Context: platform service)
+- **Optimization:** AI-generated recommendations, A/B testing via Gateway traffic splitting. (Context: platform service)
+- **Policy:** Deterministic control via Dogwood/Cedar policy language; intercepts tool calls via Gateway. (Context: platform service)
+- **Registry:** Centralized catalog for agents, MCP servers, tools, skills. (Context: platform service)
 
 **Model API Surface:**
 - Amazon Bedrock, OpenAI, Google Gemini, any OpenAI-compatible provider
@@ -33,9 +34,9 @@
 - Popular protocols: MCP, A2A
 
 **Orchestration Owner:**
-- **Harness:** Provider (managed loop)
 - **Runtime:** Application (deploy own agents) or Provider (managed)
-- **Gateway/Registry:** Platform-level services
+- **Harness:** Provider (managed loop) — context service
+- **Gateway/Registry:** Platform-level services — context services
 
 **Evidence:** [AC-01, AC-05] https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html, https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness.md
 
@@ -164,20 +165,21 @@
 
 ## 8. Deployment Architecture
 
-**Modular Services (use together or independently):**
-- **Harness:** Managed agent loop API
-- **Runtime:** Serverless agent deployment and scaling
-- **Memory, Gateway, Identity, Code Interpreter, Browser, Observability, Payments, Evaluations, Optimization, Policy, Registry**
+**Bounded Component:** AgentCore Runtime (managed serverless agent runtime)
 
-**Infrastructure:**
+**Runtime Infrastructure:**
 - Serverless, no infrastructure management
 - Multi-region deployment from day one
-- Bring your own container image for custom environments (Harness)
+- Bring your own container image for custom environments
 - Consumption-based pricing, no upfront commitments
+
+**Context Services (not part of the bounded runtime deployment):**
+- **Harness:** Managed agent loop API
+- **Memory, Gateway, Identity, Code Interpreter, Browser, Observability, Payments, Evaluations, Optimization, Policy, Registry**
 
 **Regions:** Multi-region (specific regions not listed in overview)
 
-**Evidence:** [AC-08] https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html, https://aws.amazon.com/bedrock/agentcore/pricing/
+**Evidence:** [AC-08] https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html, https://aws.amazon.com/bedrock/agentcore/pricing/, [AC-13] https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
 
 ---
 
@@ -268,9 +270,28 @@
 
 | T4 Component | Alignment |
 |--------------|-----------|
-| Agent Framework | Not a framework — modular platform with managed runtimes |
+| Agent Framework | Not a framework — modular platform with managed runtime (Runtime) |
 | Tools | Gateway = provider-hosted tool platform; Code Interpreter/Browser = hosted tools |
 | MCP Servers | Gateway connects to MCP servers; Registry catalogs them |
 | Agent Memory | Memory service provides short-term + long-term memory |
 
-**Conclusion:** Amazon Bedrock AgentCore is a **comprehensive modular agentic platform** with dedicated managed runtimes (Harness, Runtime) and platform services (Memory, Gateway, Identity, etc.). Distinct from Agents for Amazon Bedrock (Classic). Not covered by T4 component research.
+**Conclusion:** Amazon Bedrock AgentCore (bounded to Runtime) is a **managed agent platform** with a dedicated managed runtime and platform services (Memory, Gateway, Identity, etc.). Distinct from Agents for Amazon Bedrock (Classic). Not covered by T4 component research.
+
+---
+
+## Mapping to PR #6 Provisional Schema
+
+| Schema Role | AgentCore (bounded to Runtime) | Status |
+|-------------|--------------------------------|--------|
+| `vendor_platform` | Amazon Bedrock AgentCore | ✅ Clear |
+| `sdk_framework` | AgentCore SDKs (Strands, LangGraph, etc.) | ✅ Clear |
+| `managed_runtime` | Runtime | ✅ Present |
+| `hosted_tool` | Gateway, Code Interpreter, Browser | ⚠️ Schema decision pending |
+| `session_store` | Memory service | ⚠️ Schema decision pending |
+| `telemetry_service` | Observability (OTEL) | ⚠️ Not a monitoring_stack |
+| `model_offering` | Bedrock, OpenAI, Gemini, etc. (T1) | ✅ T1 exists |
+
+**Schema Decisions Needed:**
+- `hosted_tool` for Gateway/Code Interpreter/Browser → maps to `tool` or `mcp_server`?
+- `managed_runtime` → maps to `hosting_platform` or `deployment_target`?
+- Multiple `managed_runtime` per platform (Harness is a separate managed loop service)

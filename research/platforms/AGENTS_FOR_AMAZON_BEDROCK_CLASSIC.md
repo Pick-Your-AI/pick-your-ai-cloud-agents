@@ -55,7 +55,7 @@
 - Long-term: Not natively integrated; requires external store (DynamoDB, OpenSearch)
 - Session attributes for custom state
 
-**Evidence:** [AWS-03] https://docs.aws.amazon.com/bedrock/latest/userguide/agents-session.html
+**Evidence:** [AWS-03] https://docs.aws.amazon.com/bedrock/latest/userguide/agents-session.html (Unverified: page returns 404; inferred from AWS-01)
 
 ---
 
@@ -92,7 +92,7 @@
 - Action group confirmation prompts
 - Custom approval workflows via Lambda
 
-**Evidence:** [AWS-05] https://docs.aws.amazon.com/bedrock/latest/userguide/agents-orchestration.html
+**Evidence:** [AWS-05] https://docs.aws.amazon.com/bedrock/latest/userguide/agents-orchestration.html (Unverified: page returns 404; inferred from AWS-01)
 
 ---
 
@@ -155,7 +155,7 @@
 - Regional REST endpoints
 - VPC endpoints for private access
 
-**Evidence:** [AWS-08] https://docs.aws.amazon.com/bedrock/latest/userguide/regions.html
+**Evidence:** [AWS-08] https://aws.amazon.com/bedrock/agents/ (Vendor claim: regional availability)
 
 ---
 
@@ -175,7 +175,7 @@
 - OpenAPI for HTTP APIs
 - Knowledge Bases for RAG
 
-**Evidence:** [AWS-09] https://docs.aws.amazon.com/bedrock/latest/userguide/agents-mcp.html
+**Evidence:** [AWS-09] https://docs.aws.amazon.com/bedrock/latest/userguide/agents-mcp.html (Unverified: page returns 404; MCP support unverified)
 
 ---
 
@@ -215,13 +215,13 @@
 |-----------|--------|----------------|
 | Execution Architecture | ✅ Confirmed | Primary documentation |
 | Runtime Isolation | ✅ Confirmed | Primary documentation |
-| Session/State | ✅ Confirmed | Primary documentation |
+| Session/State | 🔍 Unverified | Unverified (page 404) |
 | Tool Execution | ✅ Confirmed | Primary documentation |
-| Orchestration | ✅ Confirmed | Primary documentation |
+| Orchestration | 🔍 Unverified | Unverified (page 404) |
 | IAM | ✅ Confirmed | Primary documentation |
 | Observability | ✅ Confirmed | Primary documentation |
-| Deployment | ✅ Managed (Legacy/Classic) | Primary documentation |
-| Interoperability | ⚠️ Preview | Primary documentation |
+| Deployment | ✅ Managed (Legacy/Classic) | Vendor claim |
+| Interoperability | 🔍 Unverified | Unverified (page 404) |
 | Limitations | ✅ Documented | Primary documentation |
 
 ---

@@ -10,9 +10,9 @@
 
 | Prerequisite | Owner | Status |
 |--------------|-------|--------|
-| PR #6 schema version confirmed | @CompleteDotTech / @oxfern | PENDING |
-| Branch strategy decided (extend PR #6 vs new) | @CompleteDotTech / @oxfern | PENDING |
-| Integration approach (handoff/fixtures vs new location) | @CompleteDotTech / @AIalliAI | PENDING |
+| PR #6 schema version confirmed | PR #6 author/maintainer | PENDING |
+| Branch strategy decided (extend PR #6 vs new) | PR #6 author/maintainer | PENDING |
+| Integration approach (handoff/fixtures vs new location) | PR #6 author/maintainer | PENDING |
 | Schema decisions resolved: `managed_runtime` mapping | T2/T6 owners | PENDING |
 | Schema decisions resolved: `hosted_tool` mapping | T4 tools/MCP owners | PENDING |
 | Schema decisions resolved: `model_offering` acceptance | T1 owners | PENDING |
@@ -32,7 +32,7 @@
 - Engage T2/T6 for `managed_runtime` → `hosting_platform` vs `deployment_target`
 - Engage T4 tools/MCP for `hosted_tool` → `tool` vs `mcp_server`
 - Engage T1 for `model_offering` acceptance criteria
-- Resolve multi-runtime platform handling (AgentCore: Harness + Runtime; Azure: Foundry + Container Apps + Functions)
+- Resolve multi-runtime platform handling (AgentCore: Runtime; Azure: Foundry Agent Service + Container Apps + Functions)
 - Resolve legacy vs current platform distinction (Bedrock Classic vs AgentCore)
 - Document decisions in `docs/platform-schema-decisions.md`
 
@@ -40,16 +40,16 @@
 | Platform | Estimated Effort | Notes |
 |----------|------------------|-------|
 | Agents for Amazon Bedrock (Classic) | 0.75h | Legacy platform; maintenance mode |
-| Amazon Bedrock AgentCore | 1.5h | Most complete docs; 2 managed runtimes (Harness, Runtime) |
+| Amazon Bedrock AgentCore (Runtime) | 1.5h | Most complete docs; bounded to Runtime per boundary |
 | OpenAI Agents SDK | 0.5h | Existing PR #6 fixture — validate/update |
 | Google ADK (Framework) | 0.5h | Existing PR #6 fixture — validate/update |
-| Vertex AI Agent Runtime / Cloud Run / GKE | 0.75h | Managed runtime; GA status unclear |
-| Anthropic | 0.75h | No managed_runtime; hosted_tool = server tools (beta) |
+| Vertex AI Agent Runtime | 0.75h | Managed runtime; GA status unclear |
+| Anthropic (SDK + Managed Agents beta) | 0.75h | No managed_runtime for SDK; hosted_tool = server tools (beta) |
 | Microsoft Agent Framework (MAF) | 0.5h | Existing T4 proposal; SDK only |
-| Azure AI Foundry / Container Apps / Functions | 1.0h | Multiple managed runtimes; complex mapping |
+| Azure AI Foundry Agent Service | 1.0h | Managed runtime; complex mapping |
 
 ### Step 4: Validation & Crosswalk (2h)
-- Validate all 8 records against schema: `python scripts/validate_handoff.py handoff/fixtures/*.json`
+- Validate all 8 records against schema using validation script (to be confirmed with PR #6 maintainers)
 - Verify crosswalk to builder v1 kinds (catalog-pipeline `CA-*` rules)
 - Update capability matrix with any schema-driven changes
 - Document validation results in `docs/platform-schema-compliance.md`
@@ -57,7 +57,7 @@
 ### Step 5: PR Preparation (1h)
 - Create PR targeting `main` (or PR #6 branch if extending)
 - Include evidence register, capability matrix, gap analysis
-- Request review from @CompleteDotTech, @AIalliAI, @oxfern
+- Request review from maintainers
 
 ---
 
@@ -115,7 +115,7 @@
 
 | Builder v1 Kind | Source T4 Proposals | Platform Coverage |
 |-----------------|---------------------|-------------------|
-| `agent_framework` | `t4a-openai-agents-python`, `t4a-google-adk-python`, `t4a-microsoft-agent-framework-python`, `t4a-crewai`, `t4a-langgraph`, `t4a-pydantic-ai`, `t4a-smolagents`, `t4a-strands-agents-python`, `t4a-mastra` | ✅ 8/8 platforms (via frameworks) |
+| `agent_framework` | `t4a-openai-agents-python`, `t4a-google-adk-python`, `t4a-microsoft-agent-framework-python`, `t4a-crewai`, `t4a-langgraph`, `t4a-pydantic-ai`, `t4a-smolagents`, `t4a-strands-agents-python`, `t4a-mastra` | ✅ 8/9 offerings (via frameworks) |
 | `tool` | `t4b-anthropic-web-search`, `t4b-anthropic-web-fetch`, `t4b-brave-web-search`, `t4b-e2b-sandbox`, `t4b-github-*`, `t4b-gmail-*`, `t4b-n8n-webhook`, `t4b-stripe-*` | ⚠️ Partial — provider-hosted tools not in T4 |
 | `mcp_server` | `t4c-atlassian-remote`, `t4c-dbhub`, `t4c-github-*`, `t4c-playwright`, `t4c-reference-*`, `t4c-sentry-remote`, `t4c-stripe-remote` | ⚠️ Provider-hosted MCP not in T4 |
 | `memory_store` | `t4d-adk-*`, `t4d-langgraph-*`, `t4d-mem0-oss`, `t4d-openai-agents-sqlalchemy-session` | ⚠️ Platform session services not in T4 |

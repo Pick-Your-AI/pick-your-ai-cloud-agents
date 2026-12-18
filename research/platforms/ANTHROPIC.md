@@ -1,24 +1,24 @@
 # Anthropic Agent Infrastructure — Technical Assessment
 
-**Platform:** Anthropic (Claude SDK + Server Tools + MCP Connector)
+**Platform:** Anthropic (Claude SDK + Server Tools + MCP Connector + Managed Agents)
 **Assessment Date:** 2026-12-06
 **Primary Sources:** Anthropic Platform Docs, GitHub SDKs (accessed 2026-12-06)
-**Evidence Grade:** Primary documentation / Vendor claim
+**Evidence Grade:** Primary documentation / Vendor claim / Unverified
 
 ---
 
 ## 1. Agent Execution Architecture
 
-**Type:** Application-operated SDK + Provider-hosted server tools
+**Type:** Application-operated SDK + Provider-hosted server tools + Provider-hosted managed runtime (beta)
 
 **Architecture:**
-- **Primary:** Application runs orchestration loop using Anthropic SDK (`anthropic` Python, `@anthropic-ai/sdk` JS)
+- **Primary (SDK):** Application runs orchestration loop using Anthropic SDK (`anthropic` Python, `@anthropic-ai/sdk` JS)
 - **Model API:** Anthropic Messages API (`/v1/messages`)
 - **Tool Use:** Model returns `tool_use` blocks → application executes → sends `tool_result`
 - **Tool Runner (SDK Helper):** Automates the round-trip (model → tool → model)
-- **Server Tools (Provider-Hosted):** Tools execute on Anthropic's infrastructure (beta)
-- **MCP Connector:** Connects to remote external MCP servers over Streamable HTTP or SSE; local stdio is not supported
-- **Claude Managed Agents:** Beta provider-hosted agent runtime with a managed sandbox and server-side session history
+- **Server Tools (Provider-Hosted):** Anthropic-defined tools execute on Anthropic's infrastructure (beta). Customer does not supply implementation. Examples include web_search, web_fetch, code_execution, tool_search.
+- **MCP Connector:** Connects to remote external MCP servers over Streamable HTTP or SSE; local stdio is not supported.
+- **Claude Managed Agents (Beta):** Provider-hosted agent runtime with a managed sandbox and server-side session history. Separate offering from the SDK loop.
 
 **Model API Surface:**
 - Anthropic Messages API (primary)
@@ -26,7 +26,7 @@
 - `disable_parallel_tool_use` for sequential execution
 - Streaming tool calls supported
 
-**Orchestration Owner:** **Application** (SDK loop); Provider for server tools
+**Orchestration Owner:** **Application** (SDK loop); **Provider** for server tools and Managed Agents runtime
 
 **Evidence:** [ANT-01] https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
 
@@ -49,6 +49,7 @@
 - Tools execute on Anthropic's infrastructure
 - Anthropic manages runtime, scaling, isolation
 - Customer provides tool schema; Anthropic executes
+- Not ZDR eligible (Zero Data Retention)
 
 **MCP Connector:**
 - Connects to remote external MCP servers
@@ -68,7 +69,7 @@
 - **Claude Managed Agents:** Provider-managed server-side session history
 - **Application-Managed:** Claude SDK customers may store conversation history and context themselves
 - **SDK Helpers:** Message history management in the SDK
-- **Not established:** Conversations API support for a general agent session store
+- **Not established:** Conversations API support for a general agent session store (ANT-03 source page returns 404)
 
 **Evidence:** [ANT-03] https://platform.claude.com/docs/en/managed-agents/overview
 
@@ -84,13 +85,15 @@
 **Server Tools (Provider-Hosted):**
 - Anthropic executes its server-defined tools on Anthropic infrastructure
 - Customer does not supply a server-tool implementation
-- Examples include web_search, web_fetch, code_execution and tool_search
+- Examples include web_search, web_fetch, code_execution, tool_search
 - Customer-facing availability and beta status should be taken only from the live service documentation
+- Not ZDR eligible
 
 **Tool Runner (SDK Helper):**
 - Automates model → tool → model loop
 - Handles streaming, parallel tool use
 - Configurable via `disable_parallel_tool_use`
+- Runs in the application process via the SDK; not a hosted tool service
 
 **MCP Connector:**
 - Connects to remote external MCP servers
@@ -131,7 +134,7 @@
 
 **Cross-Org:** Organization admin only
 
-**Evidence:** [ANT-06] https://platform.claude.com/docs/en/admin-api/organizations
+**Evidence:** [ANT-06] https://platform.claude.com/docs/en/admin-api/organizations (Unverified: page returns 404)
 
 ---
 
@@ -154,17 +157,17 @@
 
 ## 8. Deployment Architecture
 
-**Managed Runtime:** **None**
+**Managed Runtime for SDK Loop:** **None**
+
+**Managed Runtime (Separate Offering):** **Claude Managed Agents (beta)** — provider-hosted agent runtime with managed sandbox and server-side session history
 
 **Self-Hosted Options:**
 - Any infrastructure (Docker, K8s, serverless, VMs)
 - Application runs SDK loop
 
-**Partner Offering:** CrewAI AMP (on-premise/cloud) — external partnership
-
 **Regions:** Global API endpoints (US, EU)
 
-**Evidence:** [ANT-08] https://github.com/crewAIInc/crewAI/blob/main/README.md (CrewAI AMP)
+**Evidence:** [ANT-08] https://platform.claude.com/docs/en/managed-agents/overview
 
 ---
 
@@ -172,14 +175,15 @@
 
 **MCP Support:**
 - MCP Connector (connects to external MCP servers)
-- stdio (local process) and SSE (remote)
+- Remote Streamable HTTP and SSE only
+- Local stdio is not supported
 - Not an MCP server itself
 
 **Agent-to-Agent:** Application-defined
 
 **External Systems:** Via custom functions or MCP connector
 
-**Evidence:** [ANT-09] https://platform.claude.com/docs/en/agents-and-tools/mcp
+**Evidence:** [ANT-09] https://platform.claude.com/docs/en/agents-and-tools/mcp-connector
 
 ---
 
@@ -189,15 +193,15 @@
 
 **Managed Sessions:** Claude Managed Agents provides server-side session history; SDK application state remains customer-managed
 
-**Server Tools:** Anthropic-defined tools execute on Anthropic infrastructure; customer implementation is not required
+**Server Tools:** Anthropic-defined tools execute on Anthropic infrastructure; customer implementation is not required; not ZDR eligible
 
-**ZDR (Zero Data Retention):** Unclear for server tools / MCP connector
+**ZDR (Zero Data Retention):** Managed Agents not eligible for ZDR except self-hosted; server tools not ZDR eligible; web_search is ZDR eligible
 
-**Parallel Tool Use:** Supported but can be disabled
+**Parallel Tool Use:** Supported but can be disabled via `disable_parallel_tool_use`
 
 **Model Support:** Claude models only (no multi-provider routing in SDK)
 
-**Evidence:** [ANT-10] https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+**Evidence:** [ANT-10] https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview; [ANT-11] https://platform.claude.com/docs/en/managed-agents/overview
 
 ---
 
@@ -206,14 +210,14 @@
 | Dimension | Status | Evidence Grade |
 |-----------|--------|----------------|
 | Execution Architecture | ✅ Confirmed | Primary documentation |
-| Runtime Isolation | ⚠️ App + server | Primary documentation |
-| Session/State | ⚠️ Conversations only | Primary documentation |
+| Runtime Isolation | ⚠️ App + server + managed (beta) | Primary documentation |
+| Session/State | ⚠️ Managed Agents only | Primary documentation |
 | Tool Execution | ✅ Confirmed | Primary documentation |
 | Orchestration | ❌ App-only | Primary documentation |
-| IAM | ⚠️ Workspace-level | Primary documentation |
+| IAM | 🔍 Unverified (admin API 404) | Unverified |
 | Observability | ⚠️ SDK hooks only | Primary documentation |
-| Deployment | ❌ Self-hosted | Primary documentation / Vendor claim |
-| Interoperability | ⚠️ Connector only | Primary documentation |
+| Deployment | ❌ Self-hosted (SDK); ✅ Managed (beta, separate) | Primary documentation |
+| Interoperability | ⚠️ Connector only (remote HTTP/SSE) | Primary documentation |
 | Limitations | ✅ Documented | Primary documentation |
 
 ---
@@ -222,11 +226,11 @@
 
 | Gap | Reason |
 |-----|--------|
-| Managed Agents beta / GA timeline | Beta status is stated for Managed Agents; no unqualified GA claim |
+| Managed Agents beta / GA timeline | Beta status stated; no unqualified GA claim |
 | Server tools implementation scope | Anthropic-defined; customer implementation not required |
 | MCP connector protocol versions | Not specified |
 | Server tools isolation guarantees | Not documented |
-| ZDR applicability to server tools | Not documented |
+| ZDR applicability to server tools | Not ZDR eligible per Managed Agents overview |
 | MCP server hosting by Anthropic | Not offered |
 | Fine-grained IAM for agent actions | Not available |
 | OTel/native tracing export | Not documented |
@@ -237,12 +241,12 @@
 
 | T4 Component | Alignment |
 |--------------|-----------|
-| Agent Framework | Not a framework — SDK + server tools |
+| Agent Framework | Not a framework — SDK + server tools + managed runtime (beta) |
 | Tools | Server tools = provider-hosted tool; custom functions = custom tools |
 | MCP Servers | MCP connector (client) — not a server |
 | Agent Memory | Managed Agents server-side session history; SDK state is application-managed |
 
-**Conclusion:** Anthropic provides **SDK + server tools + MCP connector** — not an integrated agent platform with managed runtime. Complementary to T4.
+**Conclusion:** Anthropic provides **SDK + server tools + MCP connector + Managed Agents (beta)** — not an integrated agent platform with managed runtime for the SDK loop. The Managed Agents beta is a separate provider-hosted runtime. Complementary to T4.
 
 ---
 
@@ -252,9 +256,9 @@
 |-------------|-------------------|--------|
 | `vendor_platform` | Anthropic Agent Platform | ✅ Clear |
 | `sdk_framework` | `anthropic` (Python), `@anthropic-ai/sdk` (JS) | ✅ T4 proposal exists |
-| `managed_runtime` | **None** | ✅ Absent |
+| `managed_runtime` | Managed Agents (beta) | ✅ Present (beta) |
 | `hosted_tool` | Server tools, Tool Runner | ⚠️ Schema decision pending |
-| `session_store` | Managed Agents / application-managed SDK state | ⚠️ Treat SDK and hosted runtime state separately |
+| `session_store` | Managed Agents session history / application-managed SDK state | ⚠️ Treat SDK and hosted runtime state separately |
 | `telemetry_service` | SDK hooks, message batches | ⚠️ Not a monitoring_stack |
 | `model_offering` | Claude models (T1: `t1-model-sonnet55-anthropic.json`) | ✅ T1 exists |
 

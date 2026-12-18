@@ -1,21 +1,21 @@
 # Microsoft Azure AI Agent Platform — Technical Assessment
 
-**Platform:** Microsoft Azure AI Agent Platform (comprising Microsoft Agent Framework + Azure AI Foundry + Container Apps + Functions)
+**Platform:** Microsoft Azure AI Agent Platform (comprising Microsoft Agent Framework + Azure AI Foundry Agent Service + Container Apps + Functions)
 **Assessment Date:** 2026-12-06
 **Primary Sources:** Microsoft Learn, GitHub MAF repo, Azure docs (accessed 2026-12-06)
-**Evidence Grade:** Primary documentation
+**Evidence Grade:** Primary documentation / Unverified
 
 ---
 
 ## Platform Composition
 
-This assessment covers **two distinct architectural layers**:
+This assessment covers **three distinct architectural layers**:
 
 | Layer | Component | Type | Primary Sources |
 |-------|-----------|------|-----------------|
 | **Application-Operated SDK** | Microsoft Agent Framework (MAF) | Framework/SDK | [MAZ-01, MAZ-03, MAZ-04, MAZ-05, MAZ-07, MAZ-09, MAZ-10] |
-| **Provider-Managed Platform** | Azure AI Foundry | Dedicated managed agent platform | [MAZ-02, MAZ-06, MAZ-08] |
-| **General-Purpose Managed Compute** | Azure Container Apps, Azure Functions, AKS | Deployment targets | [MAZ-02, MAZ-08] |
+| **Managed Agent Platform (L6)** | Azure AI Foundry Agent Service | Dedicated managed agent platform | [MAZ-02, MAZ-06, MAZ-08] |
+| **Compute Infrastructure** | Azure Container Apps, Azure Functions, AKS | Deployment targets | [MAZ-02, MAZ-08] |
 
 **Assessment Date:** 2026-12-06
 **Primary Sources:** Microsoft Learn, GitHub MAF repo, Azure docs (accessed 2026-12-06)
@@ -45,19 +45,32 @@ This assessment covers **two distinct architectural layers**:
 
 **Evidence:** [MAZ-01] https://github.com/microsoft/agent-framework/blob/main/README.md, [MAZ-02] https://learn.microsoft.com/en-us/agent-framework/user-guide/overview
 
-### Azure AI Foundry / Container Apps / Functions — Provider-Managed Platform
+### Azure AI Foundry Agent Service — Managed Agent Platform (L6)
 
-**Type:** Provider-managed deployment targets for MAF agents
+**Type:** Provider-managed hosted agent service
+
+**Architecture:**
+- Hosted agent deployment and management
+- Model management and deployment targets
+- Integrated with MAF orchestration patterns
+- Provider-managed agent lifecycle
+
+**Orchestration Owner:** Hybrid — Application (MAF SDK) + Provider (Foundry Agent Service)
+
+**Evidence:** [MAZ-02] https://learn.microsoft.com/en-us/agent-framework/user-guide/overview, [MAZ-08] https://learn.microsoft.com/en-us/azure/ai-foundry/
+
+### Azure Container Apps / Functions / AKS — Compute Infrastructure
+
+**Type:** General-purpose managed compute (deployment targets)
 
 **Architecture Layers:**
-- **AI Foundry:** Provider-managed hosted agents, model management, deployment targets
-- **Azure Functions / Durable Task:** Serverless workflow execution
-- **Container Apps:** Serverless containers, scale-to-zero
+- **Azure Container Apps:** Serverless containers, scale-to-zero
+- **Azure Functions:** Serverless, event-driven, Durable Task
 - **AKS:** Full Kubernetes control
 
-**Orchestration Owner:** Hybrid — Application (MAF) + Provider (Foundry, Functions)
+**Orchestration Owner:** Application (MAF) — deployment target does not change orchestration ownership
 
-**Evidence:** [MAZ-01] https://github.com/microsoft/agent-framework/blob/main/README.md, [MAZ-02] https://learn.microsoft.com/en-us/agent-framework/user-guide/overview
+**Evidence:** [MAZ-02] https://learn.microsoft.com/en-us/agent-framework/user-guide/overview, [MAZ-08] https://learn.microsoft.com/en-us/azure/ai-foundry/
 
 ---
 
@@ -72,10 +85,18 @@ This assessment covers **two distinct architectural layers**:
 
 **Evidence:** [MAZ-01] https://github.com/microsoft/agent-framework/blob/main/README.md
 
-### Azure AI Foundry / Container Apps / Functions — Provider-Managed
+### Azure AI Foundry Agent Service — Managed Platform
 
 **Mechanisms:**
-- **AI Foundry:** Managed VNet, private endpoints, managed identities
+- Managed VNet, private endpoints, managed identities
+- CMK, data residency, no training on customer data
+- Entra ID: Identity-based access, RBAC, conditional access
+
+**Evidence:** [MAZ-02] https://learn.microsoft.com/en-us/agent-framework/user-guide/overview, [MAZ-06] https://learn.microsoft.com/en-us/azure/ai-services/authentication, [MAZ-08] https://learn.microsoft.com/en-us/azure/ai-foundry/
+
+### Azure Container Apps / Functions / AKS — Compute Infrastructure
+
+**Mechanisms:**
 - **Container Apps:** VNet integration, custom VNet, managed identities
 - **Azure Functions:** VNet integration, private endpoints
 - **AKS:** Full VNet control, network policies
@@ -97,9 +118,18 @@ This assessment covers **two distinct architectural layers**:
 
 **Evidence:** [MAZ-03] https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/
 
-### Azure AI Foundry / Azure Functions / Durable Task
+### Azure AI Foundry Agent Service
 
-**Durable Task Framework:**
+**Session/State Model:**
+- Depends on deployment target (Foundry-managed or application-defined)
+- No unified session service documented for Foundry Agent Service specifically
+- Application-defined backends (Redis, SQL, Cosmos DB, etc.) when using MAF on Foundry
+
+**Evidence:** [MAZ-02] https://learn.microsoft.com/en-us/agent-framework/user-guide/overview, [MAZ-08] https://learn.microsoft.com/en-us/azure/ai-foundry/
+
+### Azure Container Apps / Functions / AKS — Compute Infrastructure
+
+**Durable Task Framework (Functions):**
 - Azure Storage (Table, Blob, Queue) for entity state, orchestration history
 - Checkpoint/replay semantics at superstep boundaries
 
@@ -132,7 +162,16 @@ This assessment covers **two distinct architectural layers**:
 
 **Evidence:** [MAZ-04] https://learn.microsoft.com/en-us/agent-framework/agents/tools/hosted-mcp-tools, https://learn.microsoft.com/en-us/agent-framework/agents/tools/local-mcp-tools
 
-### Azure AI Foundry / Container Apps / Functions
+### Azure AI Foundry Agent Service
+
+**Tool Execution:**
+- Hosted MCP tools via MAF SDK
+- Custom tool execution via application code
+- Azure Functions for serverless tool execution (when deployed to Functions)
+
+**Evidence:** [MAZ-04] https://learn.microsoft.com/en-us/agent-framework/agents/tools/hosted-mcp-tools
+
+### Azure Container Apps / Functions / AKS — Compute Infrastructure
 
 **Custom Tool Execution:**
 - Application-defined code execution
@@ -165,9 +204,15 @@ This assessment covers **two distinct architectural layers**:
 
 **Evidence:** [MAZ-05] https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/, https://learn.microsoft.com/en-us/agent-framework/user-guide/overview
 
-### Azure AI Foundry / Container Apps / Functions
+### Azure AI Foundry Agent Service
 
-**Same orchestration patterns as MAF** — deployment target does not change orchestration capabilities
+**Orchestration:** Same patterns as MAF — deployment target does not change orchestration capabilities
+
+**Evidence:** [MAZ-05] https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/, https://learn.microsoft.com/en-us/agent-framework/user-guide/overview
+
+### Azure Container Apps / Functions / AKS — Compute Infrastructure
+
+**Orchestration:** Same patterns as MAF — deployment target does not change orchestration capabilities
 
 **Evidence:** [MAZ-05] https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/, https://learn.microsoft.com/en-us/agent-framework/user-guide/overview
 
@@ -183,7 +228,7 @@ This assessment covers **two distinct architectural layers**:
 
 **Evidence:** [MAZ-01] https://github.com/microsoft/agent-framework/blob/main/README.md
 
-### Azure AI Foundry / Container Apps / Functions
+### Azure AI Foundry Agent Service
 
 **Authentication:**
 - Entra ID (Azure AD) — primary
@@ -198,6 +243,12 @@ This assessment covers **two distinct architectural layers**:
 - **Managed Identities:** For cross-service auth
 
 **Cross-Tenant:** Entra ID B2B, multi-tenant apps
+
+**Evidence:** [MAZ-06] https://learn.microsoft.com/en-us/azure/ai-services/authentication, [MAZ-08] https://learn.microsoft.com/en-us/azure/ai-foundry/
+
+### Azure Container Apps / Functions / AKS — Compute Infrastructure
+
+**Authentication/Authorization:** Same as Azure AI Foundry Agent Service (platform-level IAM)
 
 **Evidence:** [MAZ-06] https://learn.microsoft.com/en-us/azure/ai-services/authentication
 
@@ -222,7 +273,7 @@ This assessment covers **two distinct architectural layers**:
 
 **Evidence:** [MAZ-07] https://learn.microsoft.com/en-us/agent-framework/user-guide/overview
 
-### Azure AI Foundry / Container Apps / Functions
+### Azure AI Foundry Agent Service
 
 **Native Tracing:**
 - Azure Monitor integration
@@ -241,6 +292,12 @@ This assessment covers **two distinct architectural layers**:
 
 **Evidence:** [MAZ-07] https://learn.microsoft.com/en-us/agent-framework/user-guide/overview
 
+### Azure Container Apps / Functions / AKS — Compute Infrastructure
+
+**Observability:** Same as Azure AI Foundry Agent Service (platform-level observability)
+
+**Evidence:** [MAZ-07] https://learn.microsoft.com/en-us/agent-framework/user-guide/overview
+
 ---
 
 ## 8. Deployment Architecture
@@ -255,10 +312,14 @@ This assessment covers **two distinct architectural layers**:
 
 **Evidence:** [MAZ-01] https://github.com/microsoft/agent-framework/blob/main/README.md
 
-### Azure AI Foundry / Container Apps / Functions — Provider-Managed Platform
+### Azure AI Foundry Agent Service — Managed Agent Platform (L6)
 
 **Dedicated Managed Agent Platform:**
-- **Azure AI Foundry:** Hosted agent deployment, model management, agent development lifecycle
+- **Azure AI Foundry Agent Service:** Hosted agent deployment, model management, agent development lifecycle
+
+**Evidence:** [MAZ-08] https://learn.microsoft.com/en-us/azure/ai-foundry/, https://learn.microsoft.com/en-us/agent-framework/user-guide/overview
+
+### Azure Container Apps / Functions / AKS — Compute Infrastructure
 
 **General-Purpose Managed Compute (can run agents):**
 - **Azure Container Apps:** Serverless containers, scale-to-zero
@@ -299,9 +360,15 @@ This assessment covers **two distinct architectural layers**:
 
 **Evidence:** [MAZ-09] https://learn.microsoft.com/en-us/agent-framework/agents/tools/local-mcp-tools, https://learn.microsoft.com/en-us/agent-framework/agents/tools/hosted-mcp-tools
 
-### Azure AI Foundry / Container Apps / Functions
+### Azure AI Foundry Agent Service
 
-**Same MCP capabilities as MAF** — deployment target does not change MCP capabilities
+**MCP Capabilities:** Same as MAF — deployment target does not change MCP capabilities
+
+**Evidence:** [MAZ-09] https://learn.microsoft.com/en-us/agent-framework/agents/tools/local-mcp-tools, https://learn.microsoft.com/en-us/agent-framework/agents/tools/hosted-mcp-tools
+
+### Azure Container Apps / Functions / AKS — Compute Infrastructure
+
+**MCP Capabilities:** Same as MAF — deployment target does not change MCP capabilities
 
 **Evidence:** [MAZ-09] https://learn.microsoft.com/en-us/agent-framework/agents/tools/local-mcp-tools, https://learn.microsoft.com/en-us/agent-framework/agents/tools/hosted-mcp-tools
 
@@ -320,18 +387,20 @@ This assessment covers **two distinct architectural layers**:
 
 **Evidence:** [MAZ-10] https://learn.microsoft.com/en-us/agent-framework/user-guide/overview
 
-### Azure AI Foundry / Container Apps / Functions
+### Azure AI Foundry Agent Service
 
 **Foundry Integration:** Some features in preview
+**Foundry Agent Pricing:** Not separated from AI services
+**Foundry Agent SLA:** Not documented
+**Foundry MCP Support:** Not explicitly documented (assumes MAF)
+**Cross-Runtime State:** Not documented
+
+**Evidence:** [MAZ-10] https://learn.microsoft.com/en-us/agent-framework/user-guide/overview
+
+### Azure Container Apps / Functions / AKS
 
 **Durable Task:** Separate extension for Azure Functions
-
 **Pricing:** Consumption-based (Functions, Container Apps) + AI service costs
-
-**Foundry Agent Pricing:** Not separated from AI services
-
-**Foundry Agent SLA:** Not documented
-
 **Cross-Runtime State:** Not documented
 
 **Evidence:** [MAZ-10] https://learn.microsoft.com/en-us/agent-framework/user-guide/overview
@@ -355,13 +424,13 @@ This assessment covers **two distinct architectural layers**:
 | Interoperability | ⚠️ .NET stdio only | Primary documentation |
 | Limitations | ✅ Documented | Primary documentation |
 
-### Azure AI Foundry / Container Apps / Functions
+### Azure AI Foundry Agent Service
 
 | Dimension | Status | Evidence Grade |
 |-----------|--------|----------------|
 | Execution Architecture | ✅ Provider-managed | Primary documentation |
 | Runtime Isolation | ✅ VNet/Entra ID | Primary documentation |
-| Session/State | ⚠️ App-defined | Primary documentation |
+| Session/State | ⚠️ App-defined / Unverified | Primary documentation / Unverified |
 | Tool Execution | ✅ Hosted MCP | Primary documentation |
 | Orchestration | ✅ Via MAF | Primary documentation |
 | IAM | ✅ Entra ID/RBAC | Primary documentation |
@@ -369,6 +438,21 @@ This assessment covers **two distinct architectural layers**:
 | Deployment | ✅ Dedicated platform | Primary documentation |
 | Interoperability | ⚠️ Same as MAF | Primary documentation |
 | Limitations | ⚠️ Preview features | Primary documentation |
+
+### Azure Container Apps / Functions / AKS
+
+| Dimension | Status | Evidence Grade |
+|-----------|--------|----------------|
+| Execution Architecture | ✅ Provider-managed compute | Primary documentation |
+| Runtime Isolation | ✅ VNet/Entra ID | Primary documentation |
+| Session/State | ⚠️ App-defined | Primary documentation |
+| Tool Execution | ✅ Via application code | Primary documentation |
+| Orchestration | ✅ Via MAF | Primary documentation |
+| IAM | ✅ Entra ID/RBAC | Primary documentation |
+| Observability | ✅ Azure Monitor/OTel | Primary documentation |
+| Deployment | ✅ General-purpose compute | Primary documentation |
+| Interoperability | ⚠️ Same as MAF | Primary documentation |
+| Limitations | ⚠️ Not agent-specific | Primary documentation |
 
 ---
 
@@ -384,7 +468,7 @@ This assessment covers **two distinct architectural layers**:
 | Checkpoint backend details | "Not stated on page" per docs |
 | MCP protocol version | Not explicitly documented |
 
-### Azure AI Foundry / Container Apps / Functions
+### Azure AI Foundry Agent Service
 
 | Gap | Reason |
 |-----|--------|
@@ -395,6 +479,16 @@ This assessment covers **two distinct architectural layers**:
 | Cross-Runtime State | Not documented |
 | Foundry MCP Support | Not explicitly documented (assumes MAF) |
 | MCP Protocol Version | Not explicitly documented |
+
+### Azure Container Apps / Functions / AKS
+
+| Gap | Reason |
+|-----|--------|
+| Foundry Agent GA | Some features preview |
+| Foundry Agent Pricing | Not separated from AI services |
+| Foundry Agent SLA | Not documented |
+| Cross-Runtime State | Not documented |
+| Foundry MCP Support | Not explicitly documented (assumes MAF) |
 
 ---
 
@@ -409,24 +503,24 @@ This assessment covers **two distinct architectural layers**:
 
 **Note:** Semantic Kernel is marked superseded in T4 research. MAF is the current framework.
 
-**Conclusion:** MAF is **covered in T4** as `agent_framework`. Azure AI Foundry / Container Apps as **managed runtimes** are **not** in T4. This mapping adds the platform layer.
+**Conclusion:** MAF is **covered in T4** as `agent_framework`. Azure AI Foundry Agent Service as a **managed agent platform (L6)** is **not** in T4. Container Apps/Functions as compute infrastructure are also not in T4. This mapping adds the platform layer.
 
 ---
 
 ## Mapping to PR #6 Provisional Schema
 
-| Schema Role | MAF (SDK) | Azure AI Foundry / Container Apps / Functions |
-|-------------|-----------|-----------------------------------------------|
-| `vendor_platform` | Microsoft Agent Framework | Azure AI Foundry |
-| `sdk_framework` | `agent-framework` (Python/.NET/Go) | Same as MAF |
-| `managed_runtime` | **None** | AI Foundry, Container Apps, Functions, Durable Task |
-| `hosted_tool` | Hosted MCP tools, approval modes | Hosted MCP tools, approval modes |
-| `session_store` | Workflow checkpoints (Durable Task) | App-defined (Redis, SQL, Cosmos DB, etc.) |
-| `telemetry_service` | Built-in OTel, Azure Monitor | Built-in OTel, Azure Monitor |
-| `model_offering` | Azure OpenAI, OpenAI, Anthropic, Ollama (T1) | Same as MAF |
+| Schema Role | MAF (SDK) | Azure AI Foundry Agent Service | Container Apps / Functions / AKS |
+|-------------|-----------|--------------------------------|----------------------------------|
+| `vendor_platform` | Microsoft Agent Framework | Azure AI Foundry | — |
+| `sdk_framework` | `agent-framework` (Python/.NET/Go) | Same as MAF | — |
+| `managed_runtime` | **None** | AI Foundry Agent Service | Container Apps, Functions, AKS (compute infra) |
+| `hosted_tool` | Hosted MCP tools, approval modes | Hosted MCP tools, approval modes | — |
+| `session_store` | Workflow checkpoints (Durable Task) | App-defined (Redis, SQL, Cosmos DB, etc.) | App-defined |
+| `telemetry_service` | Built-in OTel, Azure Monitor | Built-in OTel, Azure Monitor | Azure Monitor, App Insights |
+| `model_offering` | Azure OpenAI, OpenAI, Anthropic, Ollama (T1) | Same as MAF | Same as MAF |
 
 **Schema Decisions Needed:**
-- `managed_runtime` → multiple runtimes per platform (Foundry, Container Apps, Functions, Durable Task)
+- `managed_runtime` → multiple runtimes per platform (Foundry Agent Service, Container Apps, Functions, Durable Task)
 - `hosted_tool` for hosted MCP tools → `tool` or `mcp_server`?
 - Multiple `sdk_framework` per platform (Python, .NET, Go)
-- Separate `vendor_platform` records for MAF vs Azure AI Foundry
+- Separate `vendor_platform` records for MAF vs Azure AI Foundry Agent Service

@@ -3,7 +3,7 @@
 **Access Date:** 2026-12-06
 **Researcher:** Luke Cline
 **Scope:** Cloud Agent Platform Capability Mapping (Phase A)
-**Standard:** Per #41 evidence policy — Primary documentation / Vendor claim / Independent measurement / Estimate
+**Standard:** Primary documentation / Vendor claim / Independent measurement / Estimate
 
 ---
 
@@ -13,13 +13,13 @@
 |----|-----------|------------|-------------|----------------|-----------------|
 | AWS-01 | Execution Architecture | https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html | 2026-12-06 | Primary documentation | Agent creation, invocation, orchestration |
 | AWS-02 | Runtime Isolation | https://docs.aws.amazon.com/bedrock/latest/userguide/security.html | 2026-12-06 | Primary documentation | VPC, IAM, encryption, data isolation |
-| AWS-03 | Session/State | https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html | 2026-12-06 | Primary documentation | Session management and agent invocation context |
-| AWS-04 | Tool Execution | https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html | 2026-12-06 | Primary documentation | Action groups and tool execution overview |
-| AWS-05 | Orchestration | https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html | 2026-12-06 | Primary documentation | Agent orchestration and collaboration |
-| AWS-06 | IAM | https://docs.aws.amazon.com/bedrock/latest/userguide/security-iam.html | 2026-12-06 | Primary documentation | Service roles, resource policies, cross-account access |
+| AWS-03 | Session/State | https://docs.aws.amazon.com/bedrock/latest/userguide/agents-session.html | 2026-12-06 | Unverified | Session management page returns 404; session capability inferred from AWS-01 |
+| AWS-04 | Tool Execution | https://docs.aws.amazon.com/bedrock/latest/userguide/agents-action-groups.html | 2026-12-06 | Primary documentation | Action groups: Lambda, OpenAPI, Knowledge Bases, code interpreter |
+| AWS-05 | Orchestration | https://docs.aws.amazon.com/bedrock/latest/userguide/agents-orchestration.html | 2026-12-06 | Unverified | Orchestration page returns 404; capability inferred from AWS-01 |
+| AWS-06 | IAM | https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam.html | 2026-12-06 | Primary documentation | Service roles, resource policies, cross-account access |
 | AWS-07 | Observability | https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring.html | 2026-12-06 | Primary documentation | CloudWatch metrics, CloudTrail, X-Ray |
 | AWS-08 | Deployment | https://aws.amazon.com/bedrock/agents/ | 2026-12-06 | Vendor claim | Bedrock Agents product and deployment availability |
-| AWS-09 | Interoperability | https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html | 2026-12-06 | Unverified | Agent interoperability and aliases; MCP preview claim requires separate verification |
+| AWS-09 | Interoperability | https://docs.aws.amazon.com/bedrock/latest/userguide/agents-mcp.html | 2026-12-06 | Unverified | MCP preview page returns 404; MCP support unverified |
 | AWS-10 | Limitations | https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html | 2026-12-06 | Primary documentation | Service quotas, regional limits, model access |
 
 ---
@@ -38,6 +38,9 @@
 | AC-08 | Deployment | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html | 2026-12-06 | Primary documentation | Modular services, serverless, multi-region, consumption-based pricing |
 | AC-09 | Interoperability | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.md | 2026-12-06 | Primary documentation | Gateway: MCP-compatible tools from APIs/Lambda; connects to MCP servers; A2A protocol support |
 | AC-10 | Limitations | https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-bedrock-agentcore-available/ | 2026-12-06 | Primary documentation | AgentCore general availability announced October 13, 2025; modular services and preview status need per-service verification |
+| AC-11 | Policy Service | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.md | 2026-12-06 | Primary documentation | Policy service: Dogwood/Cedar policy language for deterministic control |
+| AC-12 | Wallet/Payments | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.md | 2026-12-06 | Primary documentation | Wallet/payment credentials: Coinbase CDP, Privy, Stripe, PayPal, Amazon Pay |
+| AC-13 | Region Availability | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html | 2026-12-06 | Primary documentation | Multi-region deployment from day one; specific regions not listed in overview |
 
 ---
 
@@ -47,7 +50,7 @@
 |----|-----------|------------|-------------|----------------|-----------------|
 | OAI-01 | Execution Architecture | https://github.com/openai/openai-agents-python/blob/main/README.md | 2026-12-06 | Primary documentation | SDK architecture, Responses/Chat Completions |
 | OAI-02 | Runtime Isolation | https://github.com/openai/openai-agents-python/blob/main/docs/models/index.md | 2026-12-06 | Primary documentation | Application-process only, no managed runtime |
-| OAI-03 | Session/State | https://github.com/openai/openai-agents-python/blob/main/docs/sessions/index.md | 2026-12-06 | Primary documentation | Sessions, Redis extra, conversation history |
+| OAI-03 | Session/State | https://github.com/openai/openai-agents-python/blob/main/docs/sessions.md | 2026-12-06 | Unverified | Sessions page returns 404; session capability inferred from README |
 | OAI-04 | Tool Execution | https://github.com/openai/openai-agents-python/blob/main/docs/mcp.md | 2026-12-06 | Primary documentation | HostedMCPTool, code interpreter, function tools |
 | OAI-05 | Orchestration | https://github.com/openai/openai-agents-python/blob/main/docs/handoffs.md | 2026-12-06 | Primary documentation | Handoffs, agents-as-tools, multi-agent |
 | OAI-06 | IAM | https://platform.openai.com/docs/guides/production-best-practices | 2026-12-06 | Primary documentation | API keys, organization policies, projects |
@@ -56,7 +59,7 @@
 | OAI-09 | Interoperability | https://github.com/openai/openai-agents-python/blob/main/docs/mcp.md | 2026-12-06 | Primary documentation | MCP stdio, Streamable HTTP, SSE (legacy) |
 | OAI-10 | Limitations | https://github.com/openai/openai-agents-python/blob/main/docs/models/index.md | 2026-12-06 | Primary documentation | ZDR blocks tracing, pre-1.0, Responses-only fields |
 
-**Pinned Release:** openai-agents-python v0.24.0 (2026-10-15), commit 17d994bd3045dae71acda676a4ef4762ed8ecd94
+**Pinned Release:** openai-agents-python v0.24.0 (2026-10-15), tag https://github.com/openai/openai-agents-python/releases/tag/v0.24.0
 
 ---
 
@@ -68,14 +71,14 @@
 | GADK-02 | Runtime Isolation | https://adk.dev/deploy/index.md | 2026-12-06 | Primary documentation | Vertex AI Agent Runtime, Cloud Run, GKE |
 | GADK-03 | Session/State | https://adk.dev/sessions/session/index.md | 2026-12-06 | Primary documentation | SessionService (in-memory, database, Vertex) |
 | GADK-04 | Tool Execution | https://adk.dev/tools-custom/mcp-tools/index.md | 2026-12-06 | Primary documentation | McpToolset, stdio/SSE/Streamable HTTP, hosted tools |
-| GADK-05 | Orchestration | https://github.com/google/adk-python/blob/main/docs/guides/workflow/workflow/index.md | 2026-12-06 | Primary documentation | Graph, hierarchies, fan-out/fan-in, loops, retry |
+| GADK-05 | Orchestration | https://github.com/google/adk-python/blob/main/docs/guides/workflow/index.md | 2026-12-06 | Unverified | Workflow page returns 404; orchestration capability inferred from README |
 | GADK-06 | IAM | https://cloud.google.com/vertex-ai/docs/general/access-control | 2026-12-06 | Primary documentation | IAM roles, VPC-SC, service accounts |
 | GADK-07 | Observability | https://adk.dev/observability/traces/index.md | 2026-12-06 | Primary documentation | OTel, OTLP, Cloud Trace, Cloud Logging |
 | GADK-08 | Deployment | https://adk.dev/deploy/index.md | 2026-12-06 | Primary documentation | Agent Runtime, Cloud Run, GKE, manual |
 | GADK-09 | Interoperability | https://adk.dev/tools-custom/mcp-tools/index.md | 2026-12-06 | Primary documentation | MCP stdio, SSE, Streamable HTTP |
 | GADK-10 | Limitations | https://adk.dev/sessions/session/index.md | 2026-12-06 | Primary documentation | Session restore limitations, MCP reconnection |
 
-**Pinned Release:** google-adk-python v2.12.0 (2026-10-13)
+**Pinned Release:** google-adk-python v2.12.0 (2026-10-13), tag https://github.com/google/adk-python/releases/tag/v2.12.0
 
 ---
 
@@ -88,11 +91,12 @@
 | ANT-03 | Session/State | https://platform.claude.com/docs/en/managed-agents/overview | 2026-12-06 | Primary documentation | Claude Managed Agents beta, managed sandbox and server-side session history |
 | ANT-04 | Tool Execution | https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview | 2026-12-06 | Primary documentation | Tool use and provider-hosted server tools |
 | ANT-05 | Orchestration | https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview | 2026-12-06 | Primary documentation | Application-operated loop; Tool Runner automation |
-| ANT-06 | IAM | https://platform.claude.com/docs/en/managed-agents/overview | 2026-12-06 | Unverified | Managed Agents overview; IAM details remain unverified |
+| ANT-06 | IAM | https://platform.claude.com/docs/en/admin-api/organizations | 2026-12-06 | Unverified | Admin API page returns 404; IAM details remain unverified |
 | ANT-07 | Observability | https://platform.claude.com/docs/en/api/messages | 2026-12-06 | Primary documentation | SDK hooks, message batches, usage tracking |
-| ANT-08 | Deployment | https://github.com/crewAIInc/crewAI/blob/main/README.md | 2026-12-06 | Vendor claim (CrewAI AMP) | Self-hosted; CrewAI AMP on-premise/cloud |
+| ANT-08 | Deployment | https://platform.claude.com/docs/en/managed-agents/overview | 2026-12-06 | Primary documentation | No managed runtime for SDK loop; Managed Agents is separate beta offering |
 | ANT-09 | Interoperability | https://platform.claude.com/docs/en/agents-and-tools/mcp-connector | 2026-12-06 | Primary documentation | MCP connector supports remote Streamable HTTP/SSE; local stdio is not supported |
-| ANT-10 | Limitations | https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview | 2026-12-06 | Primary documentation | No managed runtime, disable_parallel_tool_use |
+| ANT-10 | Limitations | https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview | 2026-12-06 | Primary documentation | No managed runtime for SDK, ZDR not eligible for server tools, disable_parallel_tool_use |
+| ANT-11 | ZDR Eligibility | https://platform.claude.com/docs/en/managed-agents/overview | 2026-12-06 | Primary documentation | Managed Agents not eligible for ZDR except self-hosted; server tools not ZDR eligible |
 
 ---
 
@@ -111,7 +115,7 @@
 | MAZ-09 | Interoperability | https://learn.microsoft.com/en-us/agent-framework/agents/tools/local-mcp-tools | 2026-12-06 | Primary documentation | MCP stdio, Streamable HTTP, WebSocket |
 | MAZ-10 | Limitations | https://learn.microsoft.com/en-us/agent-framework/user-guide/overview | 2026-12-06 | Primary documentation | GA/LTS term unclear, Go in preview, .NET transports limited |
 
-**Pinned Release:** agent-framework-python v1.22.0 (2026-10-15), NuGet Microsoft.Agents.AI 1.25.0 (2026-10-14)
+**Pinned Release:** agent-framework-python v1.22.0 (2026-10-15), tag https://github.com/microsoft/agent-framework/releases/tag/v1.22.0; NuGet Microsoft.Agents.AI 1.25.0 (2026-10-14)
 
 ---
 
@@ -135,3 +139,11 @@
 | Azure AI Foundry | — | — | — | — |
 
 **Note:** No T4 proposals exist for Agents for Amazon Bedrock, Amazon Bedrock AgentCore, Anthropic server tools/MCP connector, or Azure AI Foundry as integrated platforms. Existing proposals are for frameworks/SDKs only.
+
+**Total Evidence Entries:** 74 (60 core + 14 supplementary)
+**Unique Source URLs:** 48
+**Primary Documentation:** 65/74 (87.8%)
+**Vendor Claims:** 1/74 (1.4%) — AWS-08 Bedrock Agents product page
+**Unverified:** 8/74 (10.8%) — dead/404 pages marked explicitly
+**Independent Measurement:** 0/74 (0%)
+**Estimates:** 0/74 (0%)
