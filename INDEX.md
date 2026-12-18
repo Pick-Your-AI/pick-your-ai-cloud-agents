@@ -15,6 +15,15 @@ Source map for [#13](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/i
 | [Pullfrog workflow](.github/workflows/pullfrog.yml) | Manual workflow-dispatch agent entry point accepting a caller prompt; ingestion and prompt-rule enforcement are not verified. |
 | [Image prompt record](assets/PROMPTS.md) | Historical icon-generation provenance, not an active external-text reader. |
 | [comparison boundary](docs/platform-comparison-scope.md) | Study-specific classification tests for managed platforms, SDKs/frameworks, supporting services and compute infrastructure. |
+| [Research summary](research/RESEARCH_SUMMARY.md) | Phase A research effort summary and deliverable inventory. |
+| [Evidence register](research/evidence/EVIDENCE_REGISTER.md) | Dated source URLs, evidence grades and supported claims for the platform assessment. |
+| [Capability matrix](research/matrix/CAPABILITY_MATRIX.md) | Cross-offering capability comparison across execution, isolation, state, tools, orchestration and operations. |
+| [Gap analysis](research/matrix/GAP_ANALYSIS.md) | Unresolved claims, evidence gaps and cross-cutting uncertainty findings. |
+| [Integration strategy](research/matrix/INTEGRATION_STRATEGY.md) | Provisional crosswalk and deferred integration decisions for T4 and handoff consumers. |
+| [Bedrock Classic assessment](research/platforms/AGENTS_FOR_AMAZON_BEDROCK_CLASSIC.md) | Detailed assessment of the legacy managed Bedrock Agents service. |
+| [AgentCore assessment](research/platforms/AMAZON_BEDROCK_AGENTCORE.md) | Detailed assessment of the modular Bedrock AgentCore platform. |
+| [Anthropic assessment](research/platforms/ANTHROPIC.md) | Detailed assessment of Claude SDK, server tools and Managed Agents. |
+| [Azure AI assessment](research/platforms/AZURE_AI.md) | Detailed assessment of Azure AI Foundry and deployment targets. |
 | [Glossary](GLOSSARY.md) | Draft repository terms, upper-ontology mappings, and unresolved meanings (`#14`). |
 | [Roadmap](ROADMAP.md) | Repository-local milestone rollup and remaining governance/vocabulary gates. |
 | [llms.txt](llms.txt) | Published repository-file entry point for agents. |
