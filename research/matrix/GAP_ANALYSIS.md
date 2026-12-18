@@ -127,7 +127,7 @@
 | Server Tools GA | Beta — no timeline | Unknown | Not Python-only; Anthropic-run |
 | Server Tools Isolation | Guarantees not documented | Unknown | Sandbox details not public |
 | MCP Connector Protocol | Version not specified | Unknown | Remote HTTP/SSE only; no local stdio |
-| ZDR + Server Tools | Not ZDR eligible | Confirmed | Per Managed Agents overview |
+| ZDR + Server Tools | Feature-specific eligibility | Documented | ANT-11 |
 | Fine-Grained IAM | Not available | Confirmed | Workspace-level only |
 | OTel/Tracing Export | Not documented | Unknown | SDK hooks only |
 | Admin API Page | Organizations page returns 404 | Unverified | IAM details remain unverified |
@@ -155,24 +155,24 @@
 
 | Platform | Primary Docs | Vendor Claims | Unverified | Total Entries | Unique URLs |
 |----------|--------------|---------------|------------|---------------|-------------|
-| Agents for Amazon Bedrock (Classic) | 7/10 | 1/10 | 2/10 | 10 | 10 |
-| Amazon Bedrock AgentCore | 13/13 | 0/13 | 0/13 | 13 | 13 |
-| OpenAI Agents SDK | 8/10 | 0/10 | 2/10 | 10 | 8 |
-| Google ADK (Framework) | 8/10 | 0/10 | 2/10 | 10 | 6 |
-| Anthropic (SDK + Managed Agents + Server Tools) | 9/11 | 0/11 | 2/11 | 11 | 6 |
-| Microsoft Agent Framework (MAF) / Azure | 10/10 | 0/10 | 0/10 | 10 | 6 |
-| **Total** | **55/64** | **1/64** | **8/64** | **64** | **48** |
+| Agents for Amazon Bedrock (Classic) | 4/10 | 1/10 | 5/10 | 10 | 9 |
+| Amazon Bedrock AgentCore | 13/13 | 0/13 | 0/13 | 13 | 8 |
+| OpenAI Agents SDK | 9/10 | 0/10 | 1/10 | 10 | 7 |
+| Google ADK (Framework) | 9/10 | 0/10 | 1/10 | 10 | 7 |
+| Anthropic (SDK + Managed Agents + Server Tools) | 10/11 | 0/11 | 1/11 | 11 | 6 |
+| Microsoft Agent Framework (MAF) / Azure | 10/10 | 0/10 | 0/10 | 10 | 7 |
+| **Total** | **55/64** | **1/64** | **8/64** | **64** | **44** |
 
 **Evidence Grade Distribution:**
 - Primary documentation: 55/64 (85.9%)
-- Vendor claim: 1/64 (1.6%) — AWS-08 Bedrock Agents product page
-- Unverified: 8/64 (12.5%) — dead/404 pages marked explicitly
-- Independent measurement: 0/64 (0%)
-- Estimate: 0/64 (0%)
+- Vendor claim: 1/64 (1.6%)
+- Unverified: 8/64 (12.5%)
+- Independent measurement: 0/64 (0.0%)
+- Estimate: 0/64 (0.0%)
 
-**Unique Source URLs:** 48 (64 entries across 48 unique URLs; repeated citations acceptable but not counted as independent sources)
+**Unique Source URLs:** 44
 
-**Note:** Repeated citations from the same authoritative document across multiple dimensions are acceptable practice but must not be represented as independent sources. The 64 evidence entries cite 48 unique URLs. Vertex AI Runtime and Azure AI Foundry share source documentation with Google ADK and MAF respectively, and are not counted as separate evidence entries.
+**Note:** Repeated citations from the same authoritative document across multiple dimensions are acceptable practice but must not be represented as independent sources. The 64 evidence entries cite 44 unique URLs. Vertex AI Runtime and Azure AI Foundry share source documentation with Google ADK and MAF respectively, and are not counted as separate evidence entries.
 
 ---
 

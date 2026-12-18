@@ -61,7 +61,7 @@ The separately assessed detailed pages cover 4 offerings: Bedrock Classic, Agent
 | **OpenAI Agents SDK** | Application process only | Application responsibility | Application responsibility; ZDR available | [OAI-02] Primary docs: "application-process only" |
 | **Google ADK (Framework)** | Application process only | Application responsibility | Application responsibility | [GADK-01] Primary docs: framework runs in app process |
 | **Microsoft Agent Framework (MAF)** | Application process only | Application responsibility | Application responsibility | [MAZ-01] Primary docs: MAF runs in app process |
-| **Anthropic Claude SDK** | Application process; server tools on Anthropic side | Application responsibility | ZDR not eligible for server tools; web search ZDR eligible | [ANT-02, ANT-11] Primary docs: server tools run on Anthropic side; Managed Agents ZDR eligibility |
+| **Anthropic Claude SDK** | Application process; server tools on Anthropic side | Application responsibility | ZDR eligibility varies by feature (see ANT-11) | [ANT-02, ANT-11] Primary docs: server tools run on Anthropic side; Managed Agents ZDR eligibility |
 
 **Key Distinction:**
 - **Platform-level isolation (microVM, session isolation):** Amazon Bedrock AgentCore (Runtime session isolation, Harness microVM)
@@ -98,7 +98,7 @@ The separately assessed detailed pages cover 4 offerings: Bedrock Classic, Agent
 
 | Platform | Hosted Tools | Custom Tools | MCP Support | Code Execution | Evidence |
 |----------|--------------|--------------|-------------|----------------|----------|
-| **Agents for Amazon Bedrock (Classic)** | Code interpreter, action groups (Lambda, OpenAPI, Knowledge Bases) | Lambda, OpenAPI schemas | MCP (preview, unverified) | Built-in code interpreter | [AWS-04] Primary docs: action groups, code interpreter; [AWS-09] Unverified |
+| **Agents for Amazon Bedrock (Classic)** | Code interpreter, action groups (Lambda, OpenAPI, Knowledge Bases) | Lambda, OpenAPI schemas | MCP (preview, unverified) | Built-in code interpreter | [AWS-04] Unverified: detailed tool capabilities; [AWS-09] Unverified |
 | **Amazon Bedrock AgentCore (Runtime)** | Gateway: APIs/Lambda→MCP tools, MCP server connections; Code Interpreter (Python, JS, TS); Browser (cloud browser) | Inline functions, custom containers | Gateway: MCP-compatible tools from APIs/Lambda; connects to MCP servers; A2A protocol | Code Interpreter: isolated sandbox (Python, JS, TS); Browser: cloud browser runtime | [AC-04] Primary docs: Gateway, Code Interpreter, Browser |
 | **Vertex AI Agent Runtime** | Same as ADK framework | Same as ADK | Same as ADK | Same as ADK | [GADK-04] Primary docs: McpToolset |
 | **Azure AI Foundry Agent Service** | Hosted MCP tools via MAF | Custom tool execution via application code; Azure Functions for serverless | Same as MAF | Via custom functions / Azure Functions | [MAZ-04] Primary docs: Hosted MCP tools |
@@ -141,7 +141,7 @@ The separately assessed detailed pages cover 4 offerings: Bedrock Classic, Agent
 
 | Platform | Auth Model | Authorization Granularity | Cross-Account/Org | Evidence |
 |----------|------------|---------------------------|-------------------|----------|
-| **Agents for Amazon Bedrock (Classic)** | IAM roles, resource policies | Action-level (InvokeAgent, etc.) | Cross-account via resource policies | [AWS-06] Primary docs: service roles, resource policies |
+| **Agents for Amazon Bedrock (Classic)** | IAM roles, resource policies | Action-level (InvokeAgent, etc.) | Cross-account via resource policies | [AWS-06] Unverified: detailed IAM capabilities |
 | **Amazon Bedrock AgentCore (Runtime)** | Identity service: Cognito, Okta, Entra ID, Auth0; wallet/payment credentials | Policy service: fine-grained rules via Dogwood/Cedar; Gateway: tool-level access | Compatible with existing IdPs; cross-account via IAM | [AC-06, AC-11, AC-12] Primary docs: Identity, Policy, wallet credentials |
 | **Vertex AI Agent Runtime** | IAM, VPC-SC, service accounts | IAM roles, VPC-SC | Org policies, folder-level | [GADK-06] Primary docs: IAM, VPC-SC |
 | **Azure AI Foundry Agent Service** | Entra ID, RBAC, managed identities | RBAC roles, resource-level | Cross-tenant via Entra ID | [MAZ-06] Primary docs: Entra ID, RBAC |
@@ -183,7 +183,7 @@ The separately assessed detailed pages cover 4 offerings: Bedrock Classic, Agent
 
 | Platform | Dedicated Managed Agent Runtime | General-Purpose Managed Compute | Self-Hosted Options | Regions/Availability | Evidence |
 |----------|--------------------------------|--------------------------------|---------------------|----------------------|----------|
-| **Agents for Amazon Bedrock (Classic)** | Bedrock Agents (managed, now Classic) | — | Not applicable | 15+ regions | [AWS-08] Vendor claim: regional availability |
+| **Agents for Amazon Bedrock (Classic)** | Bedrock Agents (managed, now Classic) | — | Not applicable | Region count unverified | [AWS-08] Vendor claim: regional availability |
 | **Amazon Bedrock AgentCore (Runtime)** | Runtime (serverless agent runtime), Harness (managed loop) | — | Not applicable | Multi-region, GA October 13, 2025 | [AC-08, AC-10, AC-13] Primary docs: serverless, multi-region, GA date |
 | **Vertex AI Agent Runtime** | Vertex AI Agent Runtime (dedicated) | Cloud Run, GKE (general-purpose) | Manual (Docker, VM) | 30+ regions | [GADK-02, GADK-08] Primary docs: Vertex AI Agent Runtime, Cloud Run, GKE |
 | **Azure AI Foundry Agent Service** | AI Foundry (dedicated agent platform) | Container Apps, Functions, AKS (general-purpose) | Any (VM, K8s, on-prem) | 60+ regions | [MAZ-08] Primary docs: AI Foundry, Container Apps, Functions |
@@ -228,15 +228,15 @@ The separately assessed detailed pages cover 4 offerings: Bedrock Classic, Agent
 
 | Platform | Key Limitations | Regional/Quota Limits | Maturity | Evidence |
 |----------|-----------------|----------------------|----------|----------|
-| **Agents for Amazon Bedrock (Classic)** | Regional availability, model access, quotas; maintenance mode | 15+ regions, service quotas | Classic (maintenance mode) | [AWS-10] Primary docs: quotas, regional limits; [AWS-01] Classic notice |
+| **Agents for Amazon Bedrock (Classic)** | Regional availability, model access, quotas; maintenance mode | Region count unverified, service quotas | Classic (maintenance mode) | [AWS-10] Primary docs: quotas, regional limits; [AWS-01] Classic notice |
 | **Amazon Bedrock AgentCore (Runtime)** | Newer service (GA October 13, 2025); some services in preview; consumption-based pricing | Multi-region, service quotas | GA October 13, 2025 | [AC-10] Primary docs: pricing and AWS GA notice |
 | **Vertex AI Agent Runtime** | Agent Runtime GA status not confirmed; pricing bundled; SLA not documented | 30+ regions, Vertex quotas | Vertex GA, Agent Runtime status unclear | [GADK-02] Primary docs: Vertex AI Agent Runtime listed |
 | **Azure AI Foundry Agent Service** | Some Foundry features in preview; pricing bundled with AI services | 60+ regions, Azure quotas | Foundry GA, some features preview | [MAZ-10] Primary docs: GA/LTS unclear, preview features |
-| **Anthropic Claude Managed Agents (beta)** | Beta status; ZDR not eligible except self-hosted; server tools not ZDR eligible | Global API, rate limits | Beta | [ANT-03, ANT-11] Primary docs: Managed Agents overview, ZDR eligibility |
+| **Anthropic Claude Managed Agents (beta)** | Beta status; ZDR not eligible except self-hosted; server-tool eligibility varies by feature (see ANT-11) | Global API, rate limits | Beta | [ANT-03, ANT-11] Primary docs: Managed Agents overview, ZDR eligibility |
 | **OpenAI Agents SDK** | Pre-1.0, ZDR blocks tracing, Responses-only fields dropped on Chat Completions | Global API, rate limits | Pre-1.0 (0.24.0) | [OAI-10] Primary docs: ZDR, pre-1.0, Responses-only |
 | **Google ADK (Framework)** | Session restore doesn't reconnect MCP, Ollama requires `ollama_chat` | Global API, Vertex quotas | GA (v2.12.0) | [GADK-10] Primary docs: session restore, Ollama |
 | **Microsoft Agent Framework (MAF)** | GA/LTS term unclear, Go preview, .NET transports limited (stdio only) | Global | GA (v1.22.0) | [MAZ-10] Primary docs: GA/LTS unclear, Go preview |
-| **Anthropic Claude SDK** | SDK loop is application-operated; Managed Agents is separate beta; ZDR not eligible for server tools; web search ZDR eligible | Global API, rate limits | SDK GA; Managed Agents and server tools beta | [ANT-10, ANT-11] Primary docs: Managed Agents, server tools, ZDR eligibility |
+| **Anthropic Claude SDK** | SDK loop is application-operated; Managed Agents is separate beta; ZDR eligibility varies by feature (see ANT-11) | Global API, rate limits | SDK GA; Managed Agents beta; server-tool status varies | [ANT-10, ANT-11] Primary docs: Managed Agents, server tools, ZDR eligibility |
 
 ---
 
@@ -299,7 +299,7 @@ The separately assessed detailed pages cover 4 offerings: Bedrock Classic, Agent
 | Activity | Planned Allocation (hours) | Estimated Equivalent Effort (hours) |
 |----------|---------------------------|-------------------------------------|
 | Worktree setup & environment | 0.25 | 0.25 |
-| Primary source collection (74 URLs) | 2.5 | 3.0 |
+| Primary source collection (44 unique URLs) | 2.5 | 3.0 |
 | Evidence register creation | 1.5 | 1.75 |
 | Cross-platform capability matrix (10×9) | 2.0 | 2.5 |
 | Platform technical assessments (4) | 2.0 | 3.0 |

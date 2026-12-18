@@ -179,7 +179,7 @@
 
 **Regions:** Multi-region (specific regions not listed in overview)
 
-**Evidence:** [AC-08] https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html, https://aws.amazon.com/bedrock/agentcore/pricing/, [AC-13] https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
+**Evidence:** [AC-08] https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html, [AC-13] https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
 
 ---
 
@@ -227,7 +227,7 @@
 - Rate limits for Gateway not documented
 - Memory service storage limits not documented
 
-**Evidence:** [AC-10] https://aws.amazon.com/bedrock/agentcore/pricing/, https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
+**Evidence:** [AC-10] https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-bedrock-agentcore-available/
 
 ---
 

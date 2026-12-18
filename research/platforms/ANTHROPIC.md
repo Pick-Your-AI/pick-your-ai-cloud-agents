@@ -49,7 +49,7 @@
 - Tools execute on Anthropic's infrastructure
 - Anthropic manages runtime, scaling, isolation
 - Customer provides tool schema; Anthropic executes
-- Not ZDR eligible (Zero Data Retention)
+- ZDR eligibility varies by feature (see ANT-11)
 
 **MCP Connector:**
 - Connects to remote external MCP servers
@@ -87,7 +87,7 @@
 - Customer does not supply a server-tool implementation
 - Examples include web_search, web_fetch, code_execution, tool_search
 - Customer-facing availability and beta status should be taken only from the live service documentation
-- Not ZDR eligible
+- ZDR eligibility varies by feature (see ANT-11)
 
 **Tool Runner (SDK Helper):**
 - Automates model → tool → model loop
@@ -123,16 +123,7 @@
 
 ## 6. Identity and Access Management
 
-**Authentication:**
-- API keys (per workspace)
-- OAuth for enterprise (admin API)
-
-**Authorization:**
-- Workspace-level roles (admin, member, billing)
-- Organization admin API for user management
-- No fine-grained resource-level authorization for agents
-
-**Cross-Org:** Organization admin only
+Detailed workspace roles, OAuth, cross-organization access and resource-level authorization remain unverified.
 
 **Evidence:** [ANT-06] https://platform.claude.com/docs/en/admin-api/organizations (Unverified: page returns 404)
 
@@ -193,9 +184,9 @@
 
 **Managed Sessions:** Claude Managed Agents provides server-side session history; SDK application state remains customer-managed
 
-**Server Tools:** Anthropic-defined tools execute on Anthropic infrastructure; customer implementation is not required; not ZDR eligible
+**Server Tools:** Anthropic-defined tools execute on Anthropic infrastructure; customer implementation is not required; ZDR eligibility varies by feature (see ANT-11)
 
-**ZDR (Zero Data Retention):** Managed Agents not eligible for ZDR except self-hosted; server tools not ZDR eligible; web_search is ZDR eligible
+**ZDR (Zero Data Retention):** Managed Agents not eligible for ZDR except self-hosted; server-tool eligibility varies by feature (see ANT-11)
 
 **Parallel Tool Use:** Supported but can be disabled via `disable_parallel_tool_use`
 
@@ -230,7 +221,7 @@
 | Server tools implementation scope | Anthropic-defined; customer implementation not required |
 | MCP connector protocol versions | Not specified |
 | Server tools isolation guarantees | Not documented |
-| ZDR applicability to server tools | Not ZDR eligible per Managed Agents overview |
+| ZDR applicability to server tools | Feature-specific; see ANT-11 |
 | MCP server hosting by Anthropic | Not offered |
 | Fine-grained IAM for agent actions | Not available |
 | OTel/native tracing export | Not documented |
@@ -265,3 +256,4 @@
 **Schema Decisions Needed:**
 - `hosted_tool` for server tools → maps to `tool` or `mcp_server`?
 - `session_store` for Managed Agents or SDK state → do not collapse into a single kind
+**ZDR evidence:** [ANT-11] https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#feature-eligibility — web search, web fetch and tool search are eligible subject to feature conditions; code execution, MCP connector and Managed Agents are not eligible. Web search/fetch versions `_20260209` and later require dynamic filtering disabled for eligibility.

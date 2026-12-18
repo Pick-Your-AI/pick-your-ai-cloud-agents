@@ -72,7 +72,9 @@
 - Synchronous and asynchronous patterns
 - Tool results fed back into orchestration loop
 
-**Evidence:** [AWS-04] https://docs.aws.amazon.com/bedrock/latest/userguide/agents-action-groups.html
+Detailed execution claims above remain unverified.
+
+**Evidence:** [AWS-04] https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html
 
 ---
 
@@ -112,7 +114,9 @@
 - Resource-based policies on agent
 - IAM roles for cross-account invocation
 
-**Evidence:** [AWS-06] https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam.html
+Detailed IAM claims above remain unverified.
+
+**Evidence:** [AWS-06] https://docs.aws.amazon.com/bedrock/latest/userguide/security-iam.html
 
 ---
 
@@ -148,7 +152,7 @@
 - **No new signups accepted** — maintenance mode
 
 **Regional Availability:**
-- 15+ AWS regions (US East/West, EU, Asia Pacific)
+- Exact region count unverified
 - Region-specific model availability
 
 **Endpoints:**
@@ -162,9 +166,7 @@
 ## 9. Interoperability
 
 **MCP Support:**
-- Preview support for Model Context Protocol
-- Can act as MCP client to external servers
-- Agent aliases for multi-agent routing
+- MCP preview, client support and alias routing remain unverified.
 
 **Agent-to-Agent:**
 - Supervisor agent pattern via aliases
@@ -216,9 +218,9 @@
 | Execution Architecture | ✅ Confirmed | Primary documentation |
 | Runtime Isolation | ✅ Confirmed | Primary documentation |
 | Session/State | 🔍 Unverified | Unverified (page 404) |
-| Tool Execution | ✅ Confirmed | Primary documentation |
+| Tool Execution | 🔍 Unverified | Unverified |
 | Orchestration | 🔍 Unverified | Unverified (page 404) |
-| IAM | ✅ Confirmed | Primary documentation |
+| IAM | 🔍 Unverified | Unverified |
 | Observability | ✅ Confirmed | Primary documentation |
 | Deployment | ✅ Managed (Legacy/Classic) | Vendor claim |
 | Interoperability | 🔍 Unverified | Unverified (page 404) |

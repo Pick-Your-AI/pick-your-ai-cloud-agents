@@ -3,7 +3,7 @@
 **Access Date:** 2026-12-06
 **Researcher:** Luke Cline
 **Scope:** Cloud Agent Platform Capability Mapping (Phase A)
-**Standard:** Primary documentation / Vendor claim / Independent measurement / Estimate
+**Standard:** Primary documentation / Vendor claim / Independent measurement / Estimate / Unverified
 
 ---
 
@@ -14,9 +14,9 @@
 | AWS-01 | Execution Architecture | https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html | 2026-12-06 | Primary documentation | Agent creation, invocation, orchestration |
 | AWS-02 | Runtime Isolation | https://docs.aws.amazon.com/bedrock/latest/userguide/security.html | 2026-12-06 | Primary documentation | VPC, IAM, encryption, data isolation |
 | AWS-03 | Session/State | https://docs.aws.amazon.com/bedrock/latest/userguide/agents-session.html | 2026-12-06 | Unverified | Session management page returns 404; session capability inferred from AWS-01 |
-| AWS-04 | Tool Execution | https://docs.aws.amazon.com/bedrock/latest/userguide/agents-action-groups.html | 2026-12-06 | Primary documentation | Action groups: Lambda, OpenAPI, Knowledge Bases, code interpreter |
+| AWS-04 | Tool Execution | https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html | 2026-12-06 | Unverified | Action groups overview; detailed execution claims require verification |
 | AWS-05 | Orchestration | https://docs.aws.amazon.com/bedrock/latest/userguide/agents-orchestration.html | 2026-12-06 | Unverified | Orchestration page returns 404; capability inferred from AWS-01 |
-| AWS-06 | IAM | https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam.html | 2026-12-06 | Primary documentation | Service roles, resource policies, cross-account access |
+| AWS-06 | IAM | https://docs.aws.amazon.com/bedrock/latest/userguide/security-iam.html | 2026-12-06 | Unverified | IAM security overview; detailed claims require verification |
 | AWS-07 | Observability | https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring.html | 2026-12-06 | Primary documentation | CloudWatch metrics, CloudTrail, X-Ray |
 | AWS-08 | Deployment | https://aws.amazon.com/bedrock/agents/ | 2026-12-06 | Vendor claim | Bedrock Agents product and deployment availability |
 | AWS-09 | Interoperability | https://docs.aws.amazon.com/bedrock/latest/userguide/agents-mcp.html | 2026-12-06 | Unverified | MCP preview page returns 404; MCP support unverified |
@@ -95,8 +95,8 @@
 | ANT-07 | Observability | https://platform.claude.com/docs/en/api/messages | 2026-12-06 | Primary documentation | SDK hooks, message batches, usage tracking |
 | ANT-08 | Deployment | https://platform.claude.com/docs/en/managed-agents/overview | 2026-12-06 | Primary documentation | No managed runtime for SDK loop; Managed Agents is separate beta offering |
 | ANT-09 | Interoperability | https://platform.claude.com/docs/en/agents-and-tools/mcp-connector | 2026-12-06 | Primary documentation | MCP connector supports remote Streamable HTTP/SSE; local stdio is not supported |
-| ANT-10 | Limitations | https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview | 2026-12-06 | Primary documentation | No managed runtime for SDK, ZDR not eligible for server tools, disable_parallel_tool_use |
-| ANT-11 | ZDR Eligibility | https://platform.claude.com/docs/en/managed-agents/overview | 2026-12-06 | Primary documentation | Managed Agents not eligible for ZDR except self-hosted; server tools not ZDR eligible |
+| ANT-10 | Limitations | https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview | 2026-12-06 | Primary documentation | Application-operated SDK tool loop; disable_parallel_tool_use |
+| ANT-11 | ZDR Eligibility | https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#feature-eligibility | 2026-12-18 | Primary documentation | Feature-specific ZDR eligibility; web search, web fetch and tool search eligible subject to conditions; code execution, MCP connector and Managed Agents not eligible |
 
 ---
 
@@ -140,10 +140,11 @@
 
 **Note:** No T4 proposals exist for Agents for Amazon Bedrock, Amazon Bedrock AgentCore, Anthropic server tools/MCP connector, or Azure AI Foundry as integrated platforms. Existing proposals are for frameworks/SDKs only.
 
-**Total Evidence Entries:** 74 (60 core + 14 supplementary)
-**Unique Source URLs:** 48
-**Primary Documentation:** 65/74 (87.8%)
-**Vendor Claims:** 1/74 (1.4%) — AWS-08 Bedrock Agents product page
-**Unverified:** 8/74 (10.8%) — dead/404 pages marked explicitly
-**Independent Measurement:** 0/74 (0%)
-**Estimates:** 0/74 (0%)
+**Total Evidence Entries:** 64
+**Unique Source URLs:** 44
+
+- Primary documentation: 55/64 (85.9%)
+- Vendor claim: 1/64 (1.6%)
+- Unverified: 8/64 (12.5%)
+- Independent measurement: 0/64 (0.0%)
+- Estimate: 0/64 (0.0%)

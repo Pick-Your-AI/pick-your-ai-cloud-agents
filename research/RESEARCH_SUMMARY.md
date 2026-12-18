@@ -12,7 +12,7 @@
 | Activity | Original Allocation (hours) | Revised Allocation (hours) | Notes |
 |----------|----------------------------|----------------------------|-------|
 | Worktree setup & environment | 0.25 | 0.25 | Git worktree created |
-| Primary source collection (74 URLs) | 2.5 | 3.0 | Expanded to 9 assessed offerings |
+| Primary source collection (44 unique URLs) | 2.5 | 3.0 | Expanded to 9 assessed offerings |
 | Evidence register creation | 1.5 | 1.75 | 64 source records |
 | Cross-platform capability matrix (10×9) | 2.0 | 2.5 | 9 assessed offerings × 10 dimensions |
 | Platform technical assessments (4) | 2.0 | 3.0 | 4 detailed assessments; remaining offerings are matrix-only |
@@ -34,7 +34,7 @@
 
 | File | Location | Lines | Description |
 |------|----------|-------|-------------|
-| `EVIDENCE_REGISTER.md` | `research/evidence/` | 170 | 64 evidence entries (48 unique URLs) |
+| `EVIDENCE_REGISTER.md` | `research/evidence/` | 170 | 64 evidence entries (44 unique URLs) |
 | `CAPABILITY_MATRIX.md` | `research/matrix/` | 420 | 10 dimensions × 9 offerings + schema mapping |
 | `GAP_ANALYSIS.md` | `research/matrix/` | 240 | Per-platform gaps, cross-cutting uncertainties |
 | `INTEGRATION_STRATEGY.md` | `research/matrix/` | 210 | Phase B plan (deferred) |
@@ -53,21 +53,21 @@
 | Metric | Count |
 |--------|-------|
 | Total evidence entries | 64 |
-| Unique source URLs | 48 |
+| Unique source URLs | 44 |
 | Primary documentation sources | 55 |
 | Vendor claim sources | 1 (AWS-08 Bedrock Agents product page) |
-| Unverified sources | 8 (dead/404 pages marked explicitly) |
+| Unverified sources | 8 |
 | Independent measurement | 0 |
 | Estimates | 0 |
 
 **Evidence Grade Distribution:**
 - Primary documentation: 55/64 (85.9%)
-- Vendor claim: 1/64 (1.6%) — AWS-08 Bedrock Agents product page
-- Unverified: 8/64 (12.5%) — dead/404 pages marked explicitly
-- Independent measurement: 0/64 (0%)
-- Estimate: 0/64 (0%)
+- Vendor claim: 1/64 (1.6%)
+- Unverified: 8/64 (12.5%)
+- Independent measurement: 0/64 (0.0%)
+- Estimate: 0/64 (0.0%)
 
-**Note:** Repeated citations from the same authoritative document across multiple dimensions are acceptable practice but are not counted as independent sources. The 64 evidence entries cite 48 unique URLs. Vertex AI Runtime and Azure AI Foundry share source documentation with Google ADK and MAF respectively, and are not counted as separate evidence entries.
+**Note:** Repeated citations from the same authoritative document across multiple dimensions are acceptable practice but are not counted as independent sources. The 64 evidence entries cite 44 unique URLs. Vertex AI Runtime and Azure AI Foundry share source documentation with Google ADK and MAF respectively, and are not counted as separate evidence entries.
 
 ---
 
