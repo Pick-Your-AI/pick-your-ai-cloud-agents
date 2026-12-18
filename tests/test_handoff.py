@@ -26,9 +26,14 @@ class HandoffShapeTests(unittest.TestCase):
 
     def test_roles_keep_platform_framework_runtime_and_offerings_apart(self):
         roles = {name: {e["role"] for e in r["elements"]} for name, r in RECORDS.items()}
-        self.assertLessEqual({"vendor_platform", "sdk_framework", "session_store", "model_offering"},
+        self.assertLessEqual({"sdk_framework", "session_store", "model_offering"},
                              roles["openai-agents.provisional.json"] & roles["google-adk.provisional.json"])
         self.assertIn("managed_runtime", roles["google-adk.provisional.json"])
+        self.assertIn("compute_infrastructure",
+                      roles["google-adk.provisional.json"])
+        self.assertNotIn("vendor_platform",
+                         roles["openai-agents.provisional.json"] |
+                         roles["google-adk.provisional.json"])
         self.assertNotIn("managed_runtime", roles["openai-agents.provisional.json"],
                          "no OpenAI-operated runtime is evidenced")
         self.assertIn("hosted_tool", roles["openai-agents.provisional.json"])

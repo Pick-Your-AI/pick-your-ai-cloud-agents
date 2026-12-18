@@ -43,8 +43,6 @@ def record_errors(record, research=None):
     ids = [e["element_id"] for e in record["elements"]]
     if len(ids) != len(set(ids)):
         errors.append("duplicate element_id")
-    if sum(e["role"] == "vendor_platform" for e in record["elements"]) != 1:
-        errors.append("exactly one vendor_platform element is required")
     if research is not None:
         errors += _research_errors(record, Path(research))
     return errors

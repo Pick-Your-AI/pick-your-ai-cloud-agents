@@ -14,6 +14,17 @@ python -m pip install -r requirements-repository-validation.txt
 
 **Required:** Python 3.8 or newer. The requirements file pins PyYAML for YAML parsing and Mistune for Markdown parsing.
 
+Handoff validation has separate offline dependencies:
+
+```bash
+python -m pip install -r requirements-validation.txt
+python scripts/validate_handoff.py
+python -m unittest tests/test_handoff.py -v
+```
+
+Set `PYA_RESEARCH_CHECKOUT` to a local pinned research checkout to enable the
+source and catalog cross-check tests.
+
 ## Usage
 
 ```bash

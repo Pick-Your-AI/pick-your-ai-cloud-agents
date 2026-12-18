@@ -16,22 +16,6 @@
   },
   "elements": [
     {
-      "element_id": "openai.platform",
-      "role": "vendor_platform",
-      "name": "OpenAI agent tooling",
-      "version": null,
-      "operator": "provider",
-      "status": "evidenced",
-      "evidence": [
-        {
-          "basis": "research_register",
-          "register_id": "A35",
-          "source_uri": "https://github.com/openai/openai-agents-python/blob/main/README.md"
-        }
-      ],
-      "research_catalog_ref": null
-    },
-    {
       "element_id": "openai.agents-sdk-python",
       "role": "sdk_framework",
       "name": "OpenAI Agents SDK (Python)",

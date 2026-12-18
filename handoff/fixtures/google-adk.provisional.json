@@ -16,22 +16,6 @@
   },
   "elements": [
     {
-      "element_id": "google.platform",
-      "role": "vendor_platform",
-      "name": "Google agent tooling",
-      "version": null,
-      "operator": "provider",
-      "status": "evidenced",
-      "evidence": [
-        {
-          "basis": "research_register",
-          "register_id": "A42",
-          "source_uri": "https://github.com/google/adk-python/blob/main/README.md"
-        }
-      ],
-      "research_catalog_ref": null
-    },
-    {
       "element_id": "google.adk-python",
       "role": "sdk_framework",
       "name": "Google Agent Development Kit (Python)",
@@ -96,7 +80,7 @@
     },
     {
       "element_id": "google.agent-runtime",
-      "role": "managed_runtime",
+      "role": "compute_infrastructure",
       "name": "Agent Runtime (ADK deployment target)",
       "version": null,
       "operator": "provider",
@@ -112,7 +96,7 @@
     },
     {
       "element_id": "google.cloud-run",
-      "role": "managed_runtime",
+      "role": "compute_infrastructure",
       "name": "Cloud Run (ADK deployment target)",
       "version": null,
       "operator": "provider",

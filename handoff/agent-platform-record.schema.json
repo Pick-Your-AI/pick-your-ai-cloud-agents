@@ -73,7 +73,7 @@
       "required": ["element_id", "role", "name", "version", "operator", "status", "evidence", "research_catalog_ref"],
       "properties": {
         "element_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*$"},
-        "role": {"enum": ["vendor_platform", "sdk_framework", "managed_runtime", "hosted_tool", "session_store", "telemetry_service", "model_offering"]},
+        "role": {"enum": ["sdk_framework", "managed_runtime", "compute_infrastructure", "hosted_tool", "session_store", "telemetry_service", "model_offering"]},
         "name": {"type": "string", "minLength": 1},
         "version": {"type": ["string", "null"], "minLength": 1},
         "operator": {"enum": ["application", "provider", "unknown"]},
