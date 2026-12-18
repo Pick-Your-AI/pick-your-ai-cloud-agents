@@ -155,7 +155,7 @@ Every platform record element MUST include:
 | PR preparation | 1.0 |
 | **Total** | **11.0** |
 
-**Exceeds 10-hour budget.** Phase B scope expanded to 8 platforms. Recommend phased approach or budget adjustment.
+**Exceeds 10-hour budget.** Phase B scope expanded to 8 assessed offerings. Recommend a smaller first implementation or budget adjustment.
 
 ---
 

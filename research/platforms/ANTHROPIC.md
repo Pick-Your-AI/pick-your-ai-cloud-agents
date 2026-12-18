@@ -17,7 +17,8 @@
 - **Tool Use:** Model returns `tool_use` blocks → application executes → sends `tool_result`
 - **Tool Runner (SDK Helper):** Automates the round-trip (model → tool → model)
 - **Server Tools (Provider-Hosted):** Tools execute on Anthropic's infrastructure (beta)
-- **MCP Connector:** Connects to external MCP servers (stdio/SSE)
+- **MCP Connector:** Connects to remote external MCP servers over Streamable HTTP or SSE; local stdio is not supported
+- **Claude Managed Agents:** Beta provider-hosted agent runtime with a managed sandbox and server-side session history
 
 **Model API Surface:**
 - Anthropic Messages API (primary)
@@ -36,7 +37,13 @@
 **Application-Process (SDK):**
 - Runs in customer's application process
 - Customer responsible for network, data isolation
-- No provider-managed runtime
+- No provider-managed runtime for the SDK loop
+
+**Claude Managed Agents (Beta):**
+- Provider-hosted agent runtime
+- Managed sandbox
+- Server-side session history
+- Separate hosted offering from the SDK loop
 
 **Server Tools (Provider-Hosted):**
 - Tools execute on Anthropic's infrastructure
@@ -44,9 +51,10 @@
 - Customer provides tool schema; Anthropic executes
 
 **MCP Connector:**
-- Connects to external MCP servers (customer-managed)
-- stdio (local process) or SSE (remote)
-- Isolation depends on deployment model
+- Connects to remote external MCP servers
+- Supports Streamable HTTP and SSE
+- Local stdio is not supported
+- Isolation depends on the remote server and hosted runtime
 
 **Evidence:** [ANT-02] https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
 
@@ -54,15 +62,15 @@
 
 ## 3. Session and State Persistence
 
-**Native Session Service:** **None**
+**Native Session Service:** **Claude Managed Agents (beta)**
 
 **Available Options:**
-- **Conversations API:** Thread-level message history (`/v1/conversations`)
-- **Application-Managed:** Customer stores conversation history, context
-- **SDK Helpers:** Message history management in SDK
-- **No Native Agent Session Service:** No built-in session ID, state persistence, or recovery
+- **Claude Managed Agents:** Provider-managed server-side session history
+- **Application-Managed:** Claude SDK customers may store conversation history and context themselves
+- **SDK Helpers:** Message history management in the SDK
+- **Not established:** Conversations API support for a general agent session store
 
-**Evidence:** [ANT-03] https://platform.claude.com/docs/en/api/conversations
+**Evidence:** [ANT-03] https://platform.claude.com/docs/en/managed-agents/overview
 
 ---
 
@@ -73,11 +81,11 @@
 - Model returns `tool_use` → app executes → sends `tool_result`
 - Full application control over execution, auth, errors
 
-**Server Tools (Provider-Hosted, Beta):**
-- Anthropic executes tool on their infrastructure
-- Customer provides tool schema + implementation (Python)
-- Anthropic handles sandbox, execution, results
-- Reduces application complexity
+**Server Tools (Provider-Hosted):**
+- Anthropic executes its server-defined tools on Anthropic infrastructure
+- Customer does not supply a server-tool implementation
+- Examples include web_search, web_fetch, code_execution and tool_search
+- Customer-facing availability and beta status should be taken only from the live service documentation
 
 **Tool Runner (SDK Helper):**
 - Automates model → tool → model loop
@@ -85,9 +93,10 @@
 - Configurable via `disable_parallel_tool_use`
 
 **MCP Connector:**
-- Connects to external MCP servers
-- stdio (local) or SSE (remote)
-- Tool definitions fetched from server
+- Connects to remote external MCP servers
+- Supports Streamable HTTP and SSE
+- Local stdio is not supported
+- Tool definitions are fetched from the remote server
 
 **Evidence:** [ANT-04] https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
 
@@ -176,11 +185,11 @@
 
 ## 10. Operational Limitations
 
-**No Managed Runtime:** Customer must host orchestration loop
+**No Managed Runtime for the SDK Loop:** Customer must host SDK orchestration; Claude Managed Agents is a separate beta hosted runtime
 
-**No Native Session Service:** Only Conversations API (thread-level)
+**Managed Sessions:** Claude Managed Agents provides server-side session history; SDK application state remains customer-managed
 
-**Server Tools:** Beta — limited availability, Python only
+**Server Tools:** Anthropic-defined tools execute on Anthropic infrastructure; customer implementation is not required
 
 **ZDR (Zero Data Retention):** Unclear for server tools / MCP connector
 
@@ -213,8 +222,8 @@
 
 | Gap | Reason |
 |-----|--------|
-| Server tools GA timeline | Beta — no public timeline |
-| Server tools language support | Python only currently |
+| Managed Agents beta / GA timeline | Beta status is stated for Managed Agents; no unqualified GA claim |
+| Server tools implementation scope | Anthropic-defined; customer implementation not required |
 | MCP connector protocol versions | Not specified |
 | Server tools isolation guarantees | Not documented |
 | ZDR applicability to server tools | Not documented |
@@ -231,7 +240,7 @@
 | Agent Framework | Not a framework — SDK + server tools |
 | Tools | Server tools = provider-hosted tool; custom functions = custom tools |
 | MCP Servers | MCP connector (client) — not a server |
-| Agent Memory | Conversations API only — no session/memory kinds |
+| Agent Memory | Managed Agents server-side session history; SDK state is application-managed |
 
 **Conclusion:** Anthropic provides **SDK + server tools + MCP connector** — not an integrated agent platform with managed runtime. Complementary to T4.
 
@@ -245,10 +254,10 @@
 | `sdk_framework` | `anthropic` (Python), `@anthropic-ai/sdk` (JS) | ✅ T4 proposal exists |
 | `managed_runtime` | **None** | ✅ Absent |
 | `hosted_tool` | Server tools, Tool Runner | ⚠️ Schema decision pending |
-| `session_store` | Conversations API | ⚠️ Not a session store kind |
+| `session_store` | Managed Agents / application-managed SDK state | ⚠️ Treat SDK and hosted runtime state separately |
 | `telemetry_service` | SDK hooks, message batches | ⚠️ Not a monitoring_stack |
 | `model_offering` | Claude models (T1: `t1-model-sonnet55-anthropic.json`) | ✅ T1 exists |
 
 **Schema Decisions Needed:**
 - `hosted_tool` for server tools → maps to `tool` or `mcp_server`?
-- `session_store` for Conversations API → not a `memory_store` kind
+- `session_store` for Managed Agents or SDK state → do not collapse into a single kind

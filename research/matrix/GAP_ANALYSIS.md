@@ -1,7 +1,7 @@
 # Evidence Gap and Uncertainty Analysis
 
 **Assessment Date:** 2026-12-06
-**Scope:** 6 Cloud Agent Platforms
+**Scope:** 8 assessed offerings × 10 dimensions; managed platforms, application-operated SDK/frameworks, compute targets and hosted-tool services are classified separately.
 **Method:** Systematic review of primary documentation against 10 technical dimensions
 
 ---
@@ -83,7 +83,7 @@
 | Dimension | Gap | Classification | Notes |
 |-----------|-----|----------------|-------|
 | Managed Runtime | None | Confirmed | Self-hosted only (CrewAI AMP external) |
-| Native Session Service | None | Confirmed | Only Conversations API |
+| Native Session Service | Managed Agents only | Confirmed / partial | Claude Managed Agents (beta) has provider-managed execution and server-side session history; SDK state remains application-managed |
 | Server Tools GA | Beta — no timeline | Unknown | Python only currently |
 | Server Tools Isolation | Guarantees not documented | Unknown | Sandbox details not public |
 | MCP Connector Protocol | Version not specified | Unknown | stdio/SSE only |
@@ -141,10 +141,10 @@
 | Google ADK (Framework) | 10/10 | 0/10 | 0/10 | 0/10 | 10 | 6 |
 | Anthropic | 9/10 | 1/10 (CrewAI AMP) | 0/10 | 0/10 | 10 | 6 |
 | Microsoft Agent Framework (MAF) / Azure AI Foundry | 10/10 | 0/10 | 0/10 | 0/10 | 10 | 6 |
-| **Total** | **59/60** | **1/60** | **0/60** | **0/60** | **60** | **45** |
+| **Total** | **56/60** | **2/60** | **2/60** | **0/60** | **60** | **45** |
 
 **Evidence Grade Distribution:**
-- Primary documentation: 59/60 (98.3%)
+- Primary documentation: 56/60 (93.3%)
 - Vendor claim: 1/60 (1.67%) — CrewAI AMP for Anthropic deployment
 - Independent measurement: 0/60 (0%)
 - Estimate: 0/60 (0%)

@@ -4,7 +4,7 @@
 **Assessment Date:** 2026-12-06
 **Primary Sources:** AWS Bedrock AgentCore Developer Guide (accessed 2026-12-06)
 **Evidence Grade:** Primary documentation
-**Status:** GA 2024 (some services in preview)
+**Status:** General availability announced October 13, 2025 (individual services may remain in preview)
 
 ---
 
@@ -207,7 +207,7 @@
 ## 10. Operational Limitations
 
 **Service Maturity:**
-- GA 2024, but some services in preview
+- GA announced October 13, 2025; some services remain in preview
 - Service maturity varies across 14+ services
 - Production readiness varies by service
 

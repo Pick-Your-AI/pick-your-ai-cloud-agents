@@ -1,7 +1,11 @@
 # Cross-Platform Capability Matrix
 
 **Access Date:** 2026-12-06
-**Scope:** 6 Cloud Agent Platforms × 10 Technical Dimensions
+**Scope:** 8 assessed offerings × 10 technical dimensions. "Offering" is used deliberately:
+managed platforms are compared separately from application-operated SDK/frameworks and deployment targets.
+This matrix does not grade SDKs as missing managed-platform isolation or deployment services.
+The 8 assessment columns comprise 4 provider-managed offerings/offerings sets and 4 application-operated SDK/framework offerings,
+not 8 independent "platform" categories.
 **Legend:**
 - ✅ Documented native capability (Primary documentation)
 - ⚠️ Partial / Inferred / Language-specific / Transport-specific
@@ -9,8 +13,18 @@
 - 🏷️ Vendor claim
 - N/A Not applicable
 - 🔍 Unverified
-
 ---
+
+## Offering Classification
+
+| Offering class | Qualified offerings in this matrix | Comparison rule |
+|---|---|---|
+| Provider-managed agent platform | Agents for Amazon Bedrock (Classic), Amazon Bedrock AgentCore, Vertex AI Agent Runtime, Azure AI Foundry | Compare managed orchestration, isolation, sessions, IAM and deployment |
+| Application-operated SDK/framework | OpenAI Agents SDK, Google ADK, Anthropic Claude SDK, Microsoft Agent Framework | Compare application loop, library primitives and customer-operated deployment; do not penalize for provider-managed runtime absence |
+| Compute target | Cloud Run, GKE, Azure Container Apps, Azure Functions | Deployment targets, not standalone SDK identity or alternate orchestration owner |
+| Vendor/hosted-tool service | Anthropic server tools and Managed Agents | Evaluate provider-hosted operations separately from the SDK |
+
+The separately assessed detailed pages cover 4 offerings: Bedrock Classic, AgentCore, Anthropic and Azure. OpenAI, Google and Microsoft framework content is detailed only in this matrix or its T4 crosswalk; it is not an 8-page detailed assessment set.
 
 ## Dimension 1: Agent Execution Architecture
 
@@ -63,7 +77,7 @@
 | **OpenAI Agents SDK** | Sessions class + Redis extra | Application-owned (Redis, DB) | Application-controlled | [OAI-03] Primary docs: Sessions, Redis extra |
 | **Google ADK (Framework)** | SessionService (pluggable) | In-memory, Database, Vertex AI | Configurable per backend | [GADK-03] Primary docs: in-memory, database, Vertex |
 | **Vertex AI Agent Runtime** | Integrated with ADK SessionService | Same as ADK | Same as ADK | [GADK-03] Primary docs: SessionService backends |
-| **Anthropic** | Conversations API only (thread-level) | Anthropic-managed (conversations) | No native agent session service | [ANT-03] Primary docs: Conversations API |
+| **Anthropic** | Managed Agents (beta) provides provider-managed execution and server-side session history; Claude SDK application state remains customer-managed | Managed Agents (beta) / application-defined SDK state | Managed Agents session history and SDK session/session-state options | [ANT-03] Primary documentation: Managed Agents |
 | **Microsoft Agent Framework (MAF)** | Workflow checkpoints at superstep boundaries | Durable Task, Azure Storage (implied) | Checkpoint/replay semantics | [MAZ-03] Primary docs: workflow checkpoints |
 | **Azure AI Foundry / Container Apps / Functions** | Depends on deployment target | Application-defined (Redis, SQL, Cosmos DB, etc.) | Application-defined | [MAZ-02] Primary docs: deployment targets |
 
@@ -71,7 +85,7 @@
 - **Native integrated session/memory services:** Agents for Amazon Bedrock (Classic), Amazon Bedrock AgentCore (Memory service)
 - **Pluggable session services:** Google ADK (SessionService), OpenAI Agents SDK (Sessions + Redis)
 - **Workflow checkpoints only:** Microsoft Agent Framework (Durable Task checkpoints)
-- **No native agent session service:** Anthropic (only Conversations API)
+- **Native managed session service:** Claude Managed Agents is provider-managed; Anthropic SDK application state remains customer-managed
 
 ---
 
@@ -84,7 +98,7 @@
 | **OpenAI Agents SDK** | HostedMCPTool, code interpreter (Responses API) | Function tools, custom functions | stdio, Streamable HTTP, SSE (legacy) | Built-in code interpreter (Responses) | [OAI-04] Primary docs: HostedMCPTool, code interpreter |
 | **Google ADK (Framework)** | Hosted tools via MCP, Vertex extensions | Custom functions, McpToolset | stdio, SSE, Streamable HTTP | Via hosted tools / custom | [GADK-04] Primary docs: McpToolset, hosted tools |
 | **Vertex AI Agent Runtime** | Same as ADK framework | Same as ADK | Same as ADK | Same as ADK | [GADK-04] Primary docs: McpToolset |
-| **Anthropic** | Server tools (provider-hosted, beta, Python-only); Tool Runner (SDK helper) | Custom functions, MCP connector | MCP connector (stdio, SSE) | Server tools (provider-hosted) | [ANT-04] Primary docs: server tools (beta), MCP connector |
+| **Anthropic** | Server tools (provider-hosted); Tool Runner (SDK helper) | Custom functions supplied and implemented by the customer; MCP connector | MCP connector supports remote servers over Streamable HTTP or SSE; local stdio is not supported | Provider-hosted server tools execute Anthropic implementations; no customer implementation is required | [ANT-04] Primary docs: server tools, MCP connector |
 | **Microsoft Agent Framework (MAF)** | Hosted MCP tools (approval modes) | Function tools (application-defined) | Python: stdio, Streamable HTTP, WebSocket; .NET: stdio only; Go: preview | Via custom functions | [MAZ-04] Primary docs: Hosted MCP tools, approval modes |
 | **Azure AI Foundry / Container Apps / Functions** | Custom tool execution via application code; Azure Functions for serverless | Same as MAF | Same as MAF | Same as MAF | [MAZ-04] Primary docs: deployment targets |
 
@@ -161,7 +175,7 @@
 | Platform | Dedicated Managed Agent Runtime | General-Purpose Managed Compute | Self-Hosted Options | Regions/Availability | Evidence |
 |----------|--------------------------------|--------------------------------|---------------------|----------------------|----------|
 | **Agents for Amazon Bedrock (Classic)** | Bedrock Agents (managed, now Classic) | — | Not applicable | 15+ regions | [AWS-08] Primary docs: regional availability |
-| **Amazon Bedrock AgentCore** | Harness (managed loop), Runtime (serverless agent runtime) | — | Not applicable | Multi-region, GA 2024 | [AC-08] Primary docs: serverless, multi-region |
+| **Amazon Bedrock AgentCore** | Harness (managed loop), Runtime (serverless agent runtime) | — | Not applicable | Multi-region, GA October 2025 | [AC-08] Primary docs: serverless, multi-region |
 | **OpenAI Agents SDK** | None | — | Any (Docker, K8s, serverless) | Global (API) | [OAI-08] Primary docs: "Self-hosted only" |
 | **Google ADK (Framework)** | None | — | Any (Docker, K8s, serverless) | Global (API) | [GADK-01] Primary docs: framework runs in app |
 | **Vertex AI Agent Runtime / Cloud Run / GKE** | Vertex AI Agent Runtime (dedicated) | Cloud Run, GKE (general-purpose) | Manual (Docker, VM) | 30+ regions | [GADK-02, GADK-08] Primary docs: Vertex AI Agent Runtime, Cloud Run, GKE |
@@ -186,7 +200,7 @@
 | **OpenAI Agents SDK** | Full | 2026-07-28 (via mcp>=1.19.0,<3) | stdio, Streamable HTTP, SSE | Handoffs, agents-as-tools | [OAI-09] Primary docs: MCP stdio/HTTP/SSE |
 | **Google ADK (Framework)** | Full | 2026-07-28 | stdio, SSE, Streamable HTTP | Hierarchies, fan-out/fan-in | [GADK-09] Primary docs: MCP stdio/SSE/HTTP |
 | **Vertex AI Agent Runtime** | Same as ADK | Same as ADK | Same as ADK | Same as ADK | [GADK-09] Primary docs: ADK MCP |
-| **Anthropic** | Connector (beta) | Not specified | stdio, SSE | Application-defined | [ANT-09] Primary docs: MCP connector |
+| **Anthropic** | Remote MCP connector (beta) | Not specified | Remote Streamable HTTP/SSE; local stdio unsupported | Application-defined | [ANT-09] Primary docs: MCP connector |
 | **Microsoft Agent Framework (MAF)** | Python: stdio, Streamable HTTP, WebSocket; .NET: stdio only; Go: preview | Not specified | Per-language | Handoff, group, functional | [MAZ-09] Primary docs: MCP stdio/HTTP/WS |
 | **Azure AI Foundry / Container Apps / Functions** | Same as MAF | Same as MAF | Same as MAF | Same as MAF | [MAZ-09] Primary docs: MAF MCP |
 
@@ -204,11 +218,11 @@
 | Platform | Key Limitations | Regional/Quota Limits | Maturity | Evidence |
 |----------|-----------------|----------------------|----------|----------|
 | **Agents for Amazon Bedrock (Classic)** | Regional availability, model access, quotas; now in maintenance mode | 15+ regions, service quotas | Classic (maintenance mode) | [AWS-10] Primary docs: quotas, regional limits; [AWS-01] Classic notice |
-| **Amazon Bedrock AgentCore** | Newer service (GA 2024); some services in preview; consumption-based pricing | Multi-region, service quotas | GA 2024 | [AC-10] Primary docs: pricing, GA 2024; some services preview |
+| **Amazon Bedrock AgentCore** | Newer service (GA October 2025); some services in preview; consumption-based pricing | Multi-region, service quotas | GA October 2025 | [AC-10] Primary docs: pricing and AWS GA notice |
 | **OpenAI Agents SDK** | Pre-1.0, ZDR blocks tracing, Responses-only fields dropped on Chat Completions | Global API, rate limits | Pre-1.0 (0.24.0) | [OAI-10] Primary docs: ZDR, pre-1.0, Responses-only |
 | **Google ADK (Framework)** | Session restore doesn't reconnect MCP, Ollama requires `ollama_chat` | Global API, Vertex quotas | GA (v2.12.0) | [GADK-10] Primary docs: session restore, Ollama |
 | **Vertex AI Agent Runtime** | Not confirmed GA status for Agent Runtime specifically | 30+ regions, Vertex quotas | Vertex GA, Agent Runtime status unclear | [GADK-02] Primary docs: Vertex AI Agent Runtime listed |
-| **Anthropic** | No managed runtime, no native session service, ZDR unclear; server tools beta (Python-only) | Global API, rate limits | SDK GA, server tools beta | [ANT-10] Primary docs: no managed runtime; server tools beta |
+| **Anthropic** | SDK loop is application-operated; Claude Managed Agents (beta) is provider-managed with server-side session history; ZDR applicability is unverified | Global API, rate limits | SDK GA; Managed Agents and server-tool beta status to be confirmed by live docs | [ANT-10] Primary docs: Managed Agents and server tools |
 | **Microsoft Agent Framework (MAF)** | GA/LTS term unclear, Go preview, .NET transports limited (stdio only) | Global | GA (v1.22.0) | [MAZ-10] Primary docs: GA/LTS unclear, Go preview |
 | **Azure AI Foundry / Container Apps / Functions** | Some Foundry features in preview; pricing bundled with AI services | 60+ regions, Azure quotas | Foundry GA, some features preview | [MAZ-10] Primary docs: GA/LTS unclear, Go preview |
 
@@ -239,7 +253,7 @@
 | `sdk_framework` | Bedrock SDK (boto3) | AgentCore SDKs (Strands, LangGraph, etc.) | openai-agents (Py/JS) | google-adk (Py/JS) | Same as ADK | anthropic (Py/JS) | agent-framework (Py/.NET/Go) | Same as MAF |
 | `managed_runtime` | Bedrock Agents | Harness, Runtime | **None** | **None** | Vertex AI Agent Runtime | **None** | **None** | AI Foundry, Container Apps, Functions |
 | `hosted_tool` | Code interpreter, action groups | Gateway, Code Interpreter, Browser | HostedMCPTool, code interpreter | McpToolset, Vertex extensions | McpToolset | Server tools (beta), Tool Runner | Hosted MCP tools, approval modes | Hosted MCP tools, approval modes |
-| `session_store` | Bedrock session mgmt | Memory service | Sessions (Redis extra) | SessionService (DB, Vertex) | SessionService (DB, Vertex) | Conversations API | Workflow checkpoints | App-defined |
+| `session_store` | Bedrock session mgmt | Memory service | Sessions (Redis extra) | SessionService (DB, Vertex) | SessionService (DB, Vertex) | Managed Agents (beta) / app-managed SDK state | Workflow checkpoints | App-defined |
 | `telemetry_service` | CloudWatch, X-Ray | Observability (OTEL) | OpenAI tracing, OTel | App-level | Cloud Trace, OTel | SDK hooks, message batches | Built-in OTel | Azure Monitor, OTel |
 | `model_offering` | Bedrock models (T1) | Bedrock, OpenAI, Gemini, etc. | OpenAI models (T1) | Gemini, Vertex (T1) | Same as ADK | Claude models (T1) | Azure OpenAI, OpenAI, Ollama (T1) | Same as MAF |
 
@@ -277,9 +291,9 @@
 | Gap/uncertainty analysis | 1.0 | 1.25 |
 | Schema mapping & T4 compatibility | 1.0 | 1.5 |
 | Integration strategy (Phase B) | 0.5 | 0.5 |
-| **Total Allocated Budget** | **10.0** | **13.25** |
+| **Total Allocated Budget** | **10.0** | **13.75** |
 
-**Note:** The original 10-hour allocation is exceeded by the expanded scope (8 platforms). Estimated equivalent engineering effort is 13.25 hours. Actual measurable execution time was not recorded (no time-tracking performed). The 10-hour allocation represents the authorized budget ceiling; actual effort is unmeasured.
+**Note:** The original 10-hour allocation is exceeded by the expanded scope (8 assessed offerings). Estimated equivalent engineering effort is 13.75 hours. Actual measurable execution time was not recorded (no time-tracking performed). The 10-hour allocation represents the authorized budget ceiling; actual effort is unmeasured.
 
 ---
 

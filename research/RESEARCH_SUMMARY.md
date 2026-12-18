@@ -12,13 +12,13 @@
 | Activity | Original Allocation (hours) | Revised Allocation (hours) | Notes |
 |----------|----------------------------|----------------------------|-------|
 | Worktree setup & environment | 0.25 | 0.25 | Git worktree created |
-| Primary source collection (60+ URLs) | 2.5 | 3.0 | Expanded to 6 platforms + AgentCore |
-| Evidence register creation | 1.5 | 1.75 | 80 entries (expanded scope) |
-| Cross-platform capability matrix (10×8) | 2.0 | 2.5 | 8 platforms × 10 dimensions |
-| Platform technical assessments (8) | 2.0 | 3.0 | 8 platform assessments |
+| Primary source collection (60+ URLs) | 2.5 | 3.0 | Expanded to 8 assessed offerings |
+| Evidence register creation | 1.5 | 1.75 | 60 source records |
+| Cross-platform capability matrix (10×8) | 2.0 | 2.5 | 8 assessed offerings × 10 dimensions |
+| Platform technical assessments (4) | 2.0 | 3.0 | 4 detailed assessments; remaining offerings are matrix-only |
 | Gap/uncertainty analysis | 1.0 | 1.25 | Expanded scope |
-| Schema mapping & T4 compatibility | 1.0 | 1.5 | 8 platforms + multi-runtime |
-| Integration strategy (Phase B) | 0.5 | 0.5 | Updated for 8 platforms |
+| Schema mapping & T4 compatibility | 1.0 | 1.5 | 8 assessed offerings + multi-runtime |
+| Integration strategy (Phase B) | 0.5 | 0.5 | Updated for 8 assessed offerings |
 | **Total Original Allocation** | **10.0** | — | Authorized budget ceiling |
 | **Revised Estimated Equivalent Effort** | — | **13.75** | Exceeds budget due to scope expansion |
 
@@ -26,7 +26,7 @@
 - **Authorized Budget:** 10.0 hours (allocation ceiling)
 - **Estimated Equivalent Engineering Effort:** 13.75 hours (based on deliverable complexity)
 - **Actual Measurable Execution Time:** **Unmeasured** (no time-tracking performed)
-- **Budget Adherence:** The original 10-hour allocation represents the authorized budget ceiling. The expanded scope (8 platforms vs. original 5, plus AgentCore separation) resulted in estimated equivalent effort exceeding the budget. Actual execution time was not recorded via time-tracking tool.
+- **Budget Adherence:** The original 10-hour allocation represents the authorized budget ceiling. The expanded scope (8 assessed offerings vs. the original 5, plus AgentCore separation) resulted in estimated equivalent effort exceeding the budget. Actual execution time was not recorded via time-tracking tool.
 
 ---
 
@@ -42,7 +42,7 @@
 | `AMAZON_BEDROCK_AGENTCORE.md` | `research/platforms/` | 275 | AgentCore assessment |
 | `ANTHROPIC.md` | `research/platforms/` | 254 | Anthropic assessment |
 | `AZURE_AI.md` | `research/platforms/` | 431 | MAF + Azure Foundry assessment |
-| `RESEARCH_SUMMARY.md` | root | 180 | This summary |
+| `RESEARCH_SUMMARY.md` | `research/` | 180 | This summary |
 
 **Total: 9 research documents, ~2,223 lines**
 
@@ -60,7 +60,7 @@
 | Estimates | 0 |
 
 **Evidence Grade Distribution:**
-- Primary documentation: 59/60 (98.3%)
+- Primary documentation: 56/60 (93.3%)
 - Vendor claim: 1/60 (1.67%) — CrewAI AMP for Anthropic deployment
 - Independent measurement: 0/60 (0%)
 - Estimate: 0/60 (0%)
@@ -150,34 +150,3 @@
 **Upon confirmation:**
 - Phase B: 11.0 hours for 8 records + validation + PR (exceeds 10-hour budget)
 - Total project: ~24.75 hours across two phases
-
----
-
-## File Inventory (Research Worktree)
-
-```
-pick-your-ai-cloud-agents-research/
-├── research/
-│   ├── evidence/
-│   │   └── EVIDENCE_REGISTER.md
-│   ├── matrix/
-│   │   ├── CAPABILITY_MATRIX.md
-│   │   ├── GAP_ANALYSIS.md
-│   │   └── INTEGRATION_STRATEGY.md
-│   └── platforms/
-│       ├── AGENTS_FOR_AMAZON_BEDROCK_CLASSIC.md
-│       ├── AMAZON_BEDROCK_AGENTCORE.md
-│       ├── ANTHROPIC.md
-│       └── AZURE_AI.md
-├── AGENTS.md
-├── CONTRIBUTING.md
-├── LICENSE
-├── README.md
-├── SUPPORT.md
-├── paseo.json
-├── assets/
-├── docs/
-└── .github/
-```
-
-**All research documents are in the isolated worktree.** No changes to main repository. PR #10 branch preserved.

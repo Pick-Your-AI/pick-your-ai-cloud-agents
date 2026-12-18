@@ -13,13 +13,13 @@
 |----|-----------|------------|-------------|----------------|-----------------|
 | AWS-01 | Execution Architecture | https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html | 2026-12-06 | Primary documentation | Agent creation, invocation, orchestration |
 | AWS-02 | Runtime Isolation | https://docs.aws.amazon.com/bedrock/latest/userguide/security.html | 2026-12-06 | Primary documentation | VPC, IAM, encryption, data isolation |
-| AWS-03 | Session/State | https://docs.aws.amazon.com/bedrock/latest/userguide/agents-session.html | 2026-12-06 | Primary documentation | Session management, memory, context |
-| AWS-04 | Tool Execution | https://docs.aws.amazon.com/bedrock/latest/userguide/agents-action-groups.html | 2026-12-06 | Primary documentation | Action groups, Lambda, OpenAPI, code interpreter |
-| AWS-05 | Orchestration | https://docs.aws.amazon.com/bedrock/latest/userguide/agents-orchestration.html | 2026-12-06 | Primary documentation | Orchestration strategies, multi-agent |
-| AWS-06 | IAM | https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam.html | 2026-12-06 | Primary documentation | Service roles, resource policies, cross-account |
+| AWS-03 | Session/State | https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html | 2026-12-06 | Primary documentation | Session management and agent invocation context |
+| AWS-04 | Tool Execution | https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html | 2026-12-06 | Primary documentation | Action groups and tool execution overview |
+| AWS-05 | Orchestration | https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html | 2026-12-06 | Primary documentation | Agent orchestration and collaboration |
+| AWS-06 | IAM | https://docs.aws.amazon.com/bedrock/latest/userguide/security-iam.html | 2026-12-06 | Primary documentation | Service roles, resource policies, cross-account access |
 | AWS-07 | Observability | https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring.html | 2026-12-06 | Primary documentation | CloudWatch metrics, CloudTrail, X-Ray |
-| AWS-08 | Deployment | https://docs.aws.amazon.com/bedrock/latest/userguide/regions.html | 2026-12-06 | Primary documentation | Regional availability, endpoints |
-| AWS-09 | Interoperability | https://docs.aws.amazon.com/bedrock/latest/userguide/agents-mcp.html | 2026-12-06 | Primary documentation | MCP support (preview), agent aliases |
+| AWS-08 | Deployment | https://aws.amazon.com/bedrock/agents/ | 2026-12-06 | Vendor claim | Bedrock Agents product and deployment availability |
+| AWS-09 | Interoperability | https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html | 2026-12-06 | Unverified | Agent interoperability and aliases; MCP preview claim requires separate verification |
 | AWS-10 | Limitations | https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html | 2026-12-06 | Primary documentation | Service quotas, regional limits, model access |
 
 ---
@@ -37,7 +37,7 @@
 | AC-07 | Observability | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.md | 2026-12-06 | Primary documentation | Unified tracing, debugging, monitoring; OTEL-compatible; CloudWatch integration |
 | AC-08 | Deployment | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html | 2026-12-06 | Primary documentation | Modular services, serverless, multi-region, consumption-based pricing |
 | AC-09 | Interoperability | https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.md | 2026-12-06 | Primary documentation | Gateway: MCP-compatible tools from APIs/Lambda; connects to MCP servers; A2A protocol support |
-| AC-10 | Limitations | https://aws.amazon.com/bedrock/agentcore/pricing/ | 2026-12-06 | Primary documentation | Consumption-based pricing; newer service (GA 2024); some services in preview |
+| AC-10 | Limitations | https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-bedrock-agentcore-available/ | 2026-12-06 | Primary documentation | AgentCore general availability announced October 13, 2025; modular services and preview status need per-service verification |
 
 ---
 
@@ -47,12 +47,12 @@
 |----|-----------|------------|-------------|----------------|-----------------|
 | OAI-01 | Execution Architecture | https://github.com/openai/openai-agents-python/blob/main/README.md | 2026-12-06 | Primary documentation | SDK architecture, Responses/Chat Completions |
 | OAI-02 | Runtime Isolation | https://github.com/openai/openai-agents-python/blob/main/docs/models/index.md | 2026-12-06 | Primary documentation | Application-process only, no managed runtime |
-| OAI-03 | Session/State | https://github.com/openai/openai-agents-python/blob/main/docs/sessions.md | 2026-12-06 | Primary documentation | Sessions, Redis extra, conversation history |
+| OAI-03 | Session/State | https://github.com/openai/openai-agents-python/blob/main/docs/sessions/index.md | 2026-12-06 | Primary documentation | Sessions, Redis extra, conversation history |
 | OAI-04 | Tool Execution | https://github.com/openai/openai-agents-python/blob/main/docs/mcp.md | 2026-12-06 | Primary documentation | HostedMCPTool, code interpreter, function tools |
 | OAI-05 | Orchestration | https://github.com/openai/openai-agents-python/blob/main/docs/handoffs.md | 2026-12-06 | Primary documentation | Handoffs, agents-as-tools, multi-agent |
 | OAI-06 | IAM | https://platform.openai.com/docs/guides/production-best-practices | 2026-12-06 | Primary documentation | API keys, organization policies, projects |
 | OAI-07 | Observability | https://github.com/openai/openai-agents-python/blob/main/docs/tracing.md | 2026-12-06 | Primary documentation | Built-in tracing, OTel export, OpenAI platform |
-| OAI-08 | Deployment | https://github.com/openai/openai-agents-python/blob/main/docs/deployment.md | 2026-12-06 | Primary documentation | Self-hosted only, no managed offering |
+| OAI-08 | Deployment | https://github.com/openai/openai-agents-python/blob/main/README.md | 2026-12-06 | Primary documentation | Application-hosted SDK loop; no provider-managed runtime claim |
 | OAI-09 | Interoperability | https://github.com/openai/openai-agents-python/blob/main/docs/mcp.md | 2026-12-06 | Primary documentation | MCP stdio, Streamable HTTP, SSE (legacy) |
 | OAI-10 | Limitations | https://github.com/openai/openai-agents-python/blob/main/docs/models/index.md | 2026-12-06 | Primary documentation | ZDR blocks tracing, pre-1.0, Responses-only fields |
 
@@ -68,7 +68,7 @@
 | GADK-02 | Runtime Isolation | https://adk.dev/deploy/index.md | 2026-12-06 | Primary documentation | Vertex AI Agent Runtime, Cloud Run, GKE |
 | GADK-03 | Session/State | https://adk.dev/sessions/session/index.md | 2026-12-06 | Primary documentation | SessionService (in-memory, database, Vertex) |
 | GADK-04 | Tool Execution | https://adk.dev/tools-custom/mcp-tools/index.md | 2026-12-06 | Primary documentation | McpToolset, stdio/SSE/Streamable HTTP, hosted tools |
-| GADK-05 | Orchestration | https://adk.dev/agents/workflow/index.md | 2026-12-06 | Primary documentation | Graph, hierarchies, fan-out/fan-in, loops, retry |
+| GADK-05 | Orchestration | https://github.com/google/adk-python/blob/main/docs/guides/workflow/workflow/index.md | 2026-12-06 | Primary documentation | Graph, hierarchies, fan-out/fan-in, loops, retry |
 | GADK-06 | IAM | https://cloud.google.com/vertex-ai/docs/general/access-control | 2026-12-06 | Primary documentation | IAM roles, VPC-SC, service accounts |
 | GADK-07 | Observability | https://adk.dev/observability/traces/index.md | 2026-12-06 | Primary documentation | OTel, OTLP, Cloud Trace, Cloud Logging |
 | GADK-08 | Deployment | https://adk.dev/deploy/index.md | 2026-12-06 | Primary documentation | Agent Runtime, Cloud Run, GKE, manual |
@@ -85,13 +85,13 @@
 |----|-----------|------------|-------------|----------------|-----------------|
 | ANT-01 | Execution Architecture | https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview | 2026-12-06 | Primary documentation | Tool use, Tool Runner, server tools |
 | ANT-02 | Runtime Isolation | https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview | 2026-12-06 | Primary documentation | Application-process; server-side execution for server tools |
-| ANT-03 | Session/State | https://platform.claude.com/docs/en/api/conversations | 2026-12-06 | Primary documentation | Conversations API, no native agent session service |
-| ANT-04 | Tool Execution | https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview | 2026-12-06 | Primary documentation | Tool use, server tools, MCP connector |
+| ANT-03 | Session/State | https://platform.claude.com/docs/en/managed-agents/overview | 2026-12-06 | Primary documentation | Claude Managed Agents beta, managed sandbox and server-side session history |
+| ANT-04 | Tool Execution | https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview | 2026-12-06 | Primary documentation | Tool use and provider-hosted server tools |
 | ANT-05 | Orchestration | https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview | 2026-12-06 | Primary documentation | Application-operated loop; Tool Runner automation |
-| ANT-06 | IAM | https://platform.claude.com/docs/en/admin-api/organizations | 2026-12-06 | Primary documentation | API keys, organization admin, workspace settings |
+| ANT-06 | IAM | https://platform.claude.com/docs/en/managed-agents/overview | 2026-12-06 | Unverified | Managed Agents overview; IAM details remain unverified |
 | ANT-07 | Observability | https://platform.claude.com/docs/en/api/messages | 2026-12-06 | Primary documentation | SDK hooks, message batches, usage tracking |
 | ANT-08 | Deployment | https://github.com/crewAIInc/crewAI/blob/main/README.md | 2026-12-06 | Vendor claim (CrewAI AMP) | Self-hosted; CrewAI AMP on-premise/cloud |
-| ANT-09 | Interoperability | https://platform.claude.com/docs/en/agents-and-tools/mcp | 2026-12-06 | Primary documentation | MCP connector, server tools |
+| ANT-09 | Interoperability | https://platform.claude.com/docs/en/agents-and-tools/mcp-connector | 2026-12-06 | Primary documentation | MCP connector supports remote Streamable HTTP/SSE; local stdio is not supported |
 | ANT-10 | Limitations | https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview | 2026-12-06 | Primary documentation | No managed runtime, disable_parallel_tool_use |
 
 ---
