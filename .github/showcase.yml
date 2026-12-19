@@ -4,4 +4,4 @@ icon: assets/icon.png
 subtitle: "Research on cloud agent platforms, SDKs and runtimes"
 chips:
   key: ["Cloud agents"]
-  attrs: ["SDKs", "Runtimes", "Architecture"]
+  attrs: ["SDKs", "Runtimes"]

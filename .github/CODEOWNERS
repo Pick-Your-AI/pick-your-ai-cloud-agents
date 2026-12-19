@@ -1,0 +1,13 @@
+# Scoped review ownership for cloud-agents vocabulary foundation files (Refs #15).
+# GitHub branch-protection enforcement and team write access are configured separately.
+/INDEX.md             @Pick-Your-AI/lead-maintainers-cloud-agents
+/GLOSSARY.md          @Pick-Your-AI/lead-maintainers-cloud-agents
+/ROADMAP.md           @Pick-Your-AI/lead-maintainers-cloud-agents
+/llms.txt             @Pick-Your-AI/lead-maintainers-cloud-agents
+/AGENTS.md            @Pick-Your-AI/lead-maintainers-cloud-agents
+/.github/CODEOWNERS   @Pick-Your-AI/lead-maintainers-cloud-agents
+
+# Brand-check exceptions need a review from this repository's lead maintainers
+# and the brand kit owners (pick-your-ai-brand-kit decision 0005). Brand kit owners
+# are added once they have write access here; until then GitHub would not assign them.
+/.brand-check.yml     @Pick-Your-AI/lead-maintainers-cloud-agents
