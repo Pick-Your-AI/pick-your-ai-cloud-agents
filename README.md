@@ -42,21 +42,22 @@ A provisional, unaccepted [catalog handoff proposal](handoff/README.md) shows ho
 
 ## Install
 
-Clone the repository and install the pinned validation dependencies (Python 3.8+, PyYAML, Mistune):
+Clone the repository and install the pinned validation dependencies (Python 3.8+, PyYAML, Mistune, jsonschema):
 
 ```bash
 git clone https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents.git
 cd pick-your-ai-cloud-agents
-python -m pip install -r requirements-repository-validation.txt
+python -m pip install -r requirements-repository-validation.txt -r requirements-validation.txt
 ```
 
 ## Quick Start
 
-Install the pinned validation dependencies (Python 3.8+, PyYAML, Mistune) and run the offline repository conformance validator and unit tests:
+Install the pinned validation dependencies (Python 3.8+, PyYAML, Mistune, jsonschema) and run the offline repository conformance validator and unit tests:
 
 ```bash
-python -m pip install -r requirements-repository-validation.txt
+python -m pip install -r requirements-repository-validation.txt -r requirements-validation.txt
 python scripts/validate_repository.py
+python scripts/validate_handoff.py
 python -m unittest discover -s tests -v
 ```
 

@@ -81,5 +81,51 @@ class PinnedResearchTests(unittest.TestCase):
         self.assertTrue(any("id/kind" in e for e in errors))
 
 
+
+    def test_register_uri_check_rejects_partial_url_prefix(self):
+        import hashlib
+        import subprocess
+        import tempfile
+        from validate_handoff import _research_errors, _row_uris
+
+        row = "| A42 | Google ADK | `https://pypi.org/pypi/google-adk/json` |"
+        self.assertEqual(_row_uris(row), {"https://pypi.org/pypi/google-adk/json"})
+        self.assertNotIn("https://pypi.org/pypi/google-adk", _row_uris(row))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            def git(*args):
+                return subprocess.check_output(["git", *args], cwd=repo, text=True).strip()
+            git("init", "-b", "main")
+            git("config", "user.name", "Test")
+            git("config", "user.email", "test@example.com")
+            basis_rel = "research/T4-agents-integrations/agent-framework.md"
+            (repo / basis_rel).parent.mkdir(parents=True)
+            basis_bytes = (row + "\n").encode()
+            (repo / basis_rel).write_bytes(basis_bytes)
+            git("add", basis_rel)
+            git("commit", "-m", "basis")
+            sha = git("rev-parse", "HEAD")
+
+            rec = deepcopy(RECORDS["google-adk.provisional.json"])
+            rec["research_basis"] = {
+                "repository": "Pick-Your-AI/pick-your-ai-research",
+                "commit": sha,
+                "path": basis_rel,
+                "sha256": hashlib.sha256(basis_bytes).hexdigest(),
+            }
+            el = deepcopy(rec["elements"][0])
+            el["research_catalog_ref"] = None
+            el["evidence"] = [{"basis": "research_register", "register_id": "A42",
+                               "source_uri": "https://pypi.org/pypi/google-adk/json"}]
+            rec["elements"] = [el]
+            self.assertEqual(_research_errors(rec, repo), [])
+
+            bad = deepcopy(rec)
+            bad["elements"][0]["evidence"][0]["source_uri"] = "https://pypi.org/pypi/google-adk"
+            errs = _research_errors(bad, repo)
+            self.assertEqual(len(errs), 1)
+            self.assertIn("not in register A42", errs[0])
+
 if __name__ == "__main__":
     unittest.main()

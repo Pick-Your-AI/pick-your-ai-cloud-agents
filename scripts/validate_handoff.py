@@ -65,7 +65,7 @@ def _research_errors(record, research):
             if item["basis"] == "research_register":
                 if item["register_id"] not in registers:
                     errors.append(f"{element['element_id']}: register {item['register_id']} not in basis document")
-                elif item["source_uri"] not in _register_row(text.decode(), item["register_id"]):
+                elif item["source_uri"] not in _row_uris(_register_row(text.decode(), item["register_id"])):
                     errors.append(f"{element['element_id']}: {item['source_uri']} not in register {item['register_id']}")
         ref = element["research_catalog_ref"]
         if ref:
@@ -92,6 +92,10 @@ def _register_row(text, register_id):
         if line.startswith(f"| {register_id} |"):
             return line
     return ""
+
+
+def _row_uris(row):
+    return {uri.rstrip(".,;:") for uri in re.findall(r"https?://[^\s<>()|`\"']+", row)}
 
 
 def main(argv=None):
