@@ -80,7 +80,7 @@
     },
     {
       "element_id": "google.agent-runtime",
-      "role": "compute_infrastructure",
+      "role": "managed_runtime",
       "name": "Agent Runtime (ADK deployment target)",
       "version": null,
       "operator": "provider",
@@ -112,7 +112,7 @@
     },
     {
       "element_id": "google.gke",
-      "role": "managed_runtime",
+      "role": "compute_infrastructure",
       "name": "GKE (ADK deployment target)",
       "version": null,
       "operator": "provider",

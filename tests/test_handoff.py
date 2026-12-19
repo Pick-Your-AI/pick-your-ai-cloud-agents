@@ -31,6 +31,9 @@ class HandoffShapeTests(unittest.TestCase):
         self.assertIn("managed_runtime", roles["google-adk.provisional.json"])
         self.assertIn("compute_infrastructure",
                       roles["google-adk.provisional.json"])
+        google_roles = {e["element_id"]: e["role"] for e in RECORDS["google-adk.provisional.json"]["elements"]}
+        self.assertEqual(google_roles["google.agent-runtime"], "managed_runtime")
+        self.assertEqual(google_roles["google.gke"], "compute_infrastructure")
         self.assertNotIn("vendor_platform",
                          roles["openai-agents.provisional.json"] |
                          roles["google-adk.provisional.json"])
