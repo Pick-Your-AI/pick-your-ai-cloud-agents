@@ -43,6 +43,10 @@ def record_errors(record, research=None):
     ids = [e["element_id"] for e in record["elements"]]
     if len(ids) != len(set(ids)):
         errors.append("duplicate element_id")
+    for element in record["elements"]:
+        if (not element["research_catalog_ref"]
+                and any(i["basis"] == "research_catalog_provenance" for i in element["evidence"])):
+            errors.append(f"{element['element_id']}: catalog provenance evidence needs a catalog ref")
     if research is not None:
         errors += _research_errors(record, Path(research))
     return errors
@@ -83,8 +87,6 @@ def _research_errors(record, research):
             for item in element["evidence"]:
                 if item["basis"] == "research_catalog_provenance" and item["source_uri"] not in uris:
                     errors.append(f"{element['element_id']}: {item['source_uri']} not in {ref['path']} provenance")
-        elif any(i["basis"] == "research_catalog_provenance" for i in element["evidence"]):
-            errors.append(f"{element['element_id']}: catalog provenance evidence needs a catalog ref")
     return errors
 
 

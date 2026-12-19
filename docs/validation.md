@@ -12,9 +12,9 @@ The validator (`scripts/validate_repository.py`) performs deterministic, reposit
 python -m pip install -r requirements-repository-validation.txt
 ```
 
-**Required:** Python 3.8 or newer. The requirements file pins PyYAML for YAML parsing and Mistune for Markdown parsing.
+**Required:** Python 3.11 or newer for the full validation and test suite (Python 3.8+ suffices for `requirements-repository-validation.txt` alone, which pins PyYAML for YAML parsing and Mistune for Markdown parsing).
 
-Handoff validation has separate offline dependencies:
+Handoff validation has separate offline dependencies (Python 3.11 or newer):
 
 ```bash
 python -m pip install -r requirements-validation.txt

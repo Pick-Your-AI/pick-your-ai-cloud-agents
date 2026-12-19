@@ -56,6 +56,20 @@ class HandoffShapeTests(unittest.TestCase):
             with self.subTest(case=label):
                 self.assertTrue(record_errors(record))
 
+    def test_offline_rejects_catalog_provenance_without_catalog_ref(self):
+        record = deepcopy(RECORDS["openai-agents.provisional.json"])
+        session = next(
+            e for e in record["elements"]
+            if e["element_id"] == "openai.agents-sdk-python.sqlalchemy-session"
+        )
+        self.assertTrue(any(i["basis"] == "research_catalog_provenance" for i in session["evidence"]))
+        session["research_catalog_ref"] = None
+        errors = record_errors(record)
+        self.assertEqual(
+            errors,
+            ["openai.agents-sdk-python.sqlalchemy-session: catalog provenance evidence needs a catalog ref"],
+        )
+
     def test_register_uri_check_rejects_partial_url_prefix(self):
         import hashlib
         import subprocess
