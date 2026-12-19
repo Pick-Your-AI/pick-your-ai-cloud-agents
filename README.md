@@ -31,6 +31,8 @@
 
 Research and planning workspace for cloud agent platforms, SDKs, runtimes, and deployment architecture across AWS, OpenAI, Anthropic, and other providers.
 
+A provisional, unaccepted [catalog handoff proposal](handoff/README.md) shows how existing T4 research could reach the catalog pipeline as agent-platform records. It adds no new claims and is not an implementation, provider evaluation or accepted contract.
+
 > [!NOTE]
 > **Status: early research collaboration shell (no accepted provider capability catalog yet).** This repository establishes scope boundaries, a proposed platform-comparison classification test, a local vocabulary foundation, and an offline repository validator. Provider evaluations and delivery backlogs remain in review.
 
