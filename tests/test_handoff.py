@@ -56,32 +56,6 @@ class HandoffShapeTests(unittest.TestCase):
             with self.subTest(case=label):
                 self.assertTrue(record_errors(record))
 
-
-@unittest.skipUnless(os.environ.get("PYA_RESEARCH_CHECKOUT"), "set PYA_RESEARCH_CHECKOUT for pinned research checks")
-class PinnedResearchTests(unittest.TestCase):
-    def test_named_sdk_release_must_match_its_pinned_catalog_proposal(self):
-        research = os.environ["PYA_RESEARCH_CHECKOUT"]
-        record = deepcopy(RECORDS["google-adk.provisional.json"])
-        sdk = next(e for e in record["elements"] if e["role"] == "sdk_framework")
-        sdk["version"] = "different-release"
-        self.assertTrue(any("version" in e and sdk["element_id"] in e for e in record_errors(record, research)))
-        sdk["version"] = None  # unspecified is not a contradictory release claim
-        self.assertEqual(record_errors(record, research), [])
-
-    def test_every_citation_and_catalog_ref_matches_the_pinned_research_commit(self):
-        research = os.environ["PYA_RESEARCH_CHECKOUT"]
-        for name, record in RECORDS.items():
-            with self.subTest(name=name):
-                self.assertEqual(record_errors(record, research), [])
-        broken = deepcopy(RECORDS["google-adk.provisional.json"])
-        broken["elements"][1]["evidence"][0]["register_id"] = "A47"
-        broken["elements"][1]["research_catalog_ref"]["kind"] = "tool"
-        errors = record_errors(broken, research)
-        self.assertTrue(any("not in register A47" in e for e in errors))
-        self.assertTrue(any("id/kind" in e for e in errors))
-
-
-
     def test_register_uri_check_rejects_partial_url_prefix(self):
         import hashlib
         import subprocess
@@ -126,6 +100,30 @@ class PinnedResearchTests(unittest.TestCase):
             errs = _research_errors(bad, repo)
             self.assertEqual(len(errs), 1)
             self.assertIn("not in register A42", errs[0])
+
+
+@unittest.skipUnless(os.environ.get("PYA_RESEARCH_CHECKOUT"), "set PYA_RESEARCH_CHECKOUT for pinned research checks")
+class PinnedResearchTests(unittest.TestCase):
+    def test_named_sdk_release_must_match_its_pinned_catalog_proposal(self):
+        research = os.environ["PYA_RESEARCH_CHECKOUT"]
+        record = deepcopy(RECORDS["google-adk.provisional.json"])
+        sdk = next(e for e in record["elements"] if e["role"] == "sdk_framework")
+        sdk["version"] = "different-release"
+        self.assertTrue(any("version" in e and sdk["element_id"] in e for e in record_errors(record, research)))
+        sdk["version"] = None  # unspecified is not a contradictory release claim
+        self.assertEqual(record_errors(record, research), [])
+
+    def test_every_citation_and_catalog_ref_matches_the_pinned_research_commit(self):
+        research = os.environ["PYA_RESEARCH_CHECKOUT"]
+        for name, record in RECORDS.items():
+            with self.subTest(name=name):
+                self.assertEqual(record_errors(record, research), [])
+        broken = deepcopy(RECORDS["google-adk.provisional.json"])
+        broken["elements"][1]["evidence"][0]["register_id"] = "A47"
+        broken["elements"][1]["research_catalog_ref"]["kind"] = "tool"
+        errors = record_errors(broken, research)
+        self.assertTrue(any("not in register A47" in e for e in errors))
+        self.assertTrue(any("id/kind" in e for e in errors))
 
 if __name__ == "__main__":
     unittest.main()
