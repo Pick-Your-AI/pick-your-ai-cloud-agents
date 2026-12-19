@@ -119,8 +119,9 @@ class PinnedResearchTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertEqual(record_errors(record, research), [])
         broken = deepcopy(RECORDS["google-adk.provisional.json"])
-        broken["elements"][1]["evidence"][0]["register_id"] = "A47"
-        broken["elements"][1]["research_catalog_ref"]["kind"] = "tool"
+        sdk = next(e for e in broken["elements"] if e["element_id"] == "google.adk-python")
+        sdk["evidence"][0]["register_id"] = "A47"
+        sdk["research_catalog_ref"]["kind"] = "tool"
         errors = record_errors(broken, research)
         self.assertTrue(any("not in register A47" in e for e in errors))
         self.assertTrue(any("id/kind" in e for e in errors))

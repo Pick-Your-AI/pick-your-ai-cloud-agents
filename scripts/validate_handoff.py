@@ -59,13 +59,14 @@ def _research_errors(record, research):
     text = _show(research, basis["commit"], basis["path"])
     if hashlib.sha256(text).hexdigest() != basis["sha256"]:
         errors.append(f"{basis['path']} sha256 differs at {basis['commit']}")
-    registers = set(re.findall(r"^\| ([A-Z]+-?[A-Z]*[0-9]+) \|", text.decode(), re.M))
+    decoded = text.decode("utf-8")
+    registers = set(re.findall(r"^\| ([A-Z]+-?[A-Z]*[0-9]+) \|", decoded, re.M))
     for element in record["elements"]:
         for item in element["evidence"]:
             if item["basis"] == "research_register":
                 if item["register_id"] not in registers:
                     errors.append(f"{element['element_id']}: register {item['register_id']} not in basis document")
-                elif item["source_uri"] not in _row_uris(_register_row(text.decode(), item["register_id"])):
+                elif item["source_uri"] not in _row_uris(_register_row(decoded, item["register_id"])):
                     errors.append(f"{element['element_id']}: {item['source_uri']} not in register {item['register_id']}")
         ref = element["research_catalog_ref"]
         if ref:
@@ -107,7 +108,7 @@ def main(argv=None):
         errors = record_errors(load(path), args.research)
         failures += bool(errors)
         for error in errors:
-            print(f"{path.relative_to(ROOT)}: {error}")
+            print(f"{path.relative_to(ROOT).as_posix()}: {error}")
     count = len(list(FIXTURES.glob("*.json")))
     scope = "schema, identity and pinned research cross-checks" if args.research else "schema and identity checks"
     print(f"{'FAIL' if failures else 'PASS'}: {count} provisional fixtures, {scope}; no acceptance or publication.")
