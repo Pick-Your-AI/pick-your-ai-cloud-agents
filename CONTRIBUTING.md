@@ -9,7 +9,17 @@ Follow the [organization contribution policy](https://github.com/Pick-Your-AI/.g
 - Do not commit credentials, account details, personal or customer data, or large evidence downloads.
 - Submit changes through a pull request. The default branch requires independent approval, including approval after the latest push. Complete any applicable checks before merging.
 
-There is no application, build process, or test suite in this initial repository. Define appropriate validation with the first implementation proposal; do not report tests as passed when none were run.
+## Local checks
+
+From the repository root, install the pinned dependencies and run the same checks as CI with Python 3.12.
+
+```sh
+python -m pip install -r requirements-repository-validation.txt
+python scripts/validate_repository.py
+python -m unittest
+```
+
+The [validation guide](docs/validation.md) covers exit codes and how to run individual tests.
 
 ## Routing decisions
 
