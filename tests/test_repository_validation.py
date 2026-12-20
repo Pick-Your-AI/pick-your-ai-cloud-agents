@@ -280,6 +280,43 @@ jobs:
             validator.errors,
         )
 
+    def test_reference_checks_cover_research_and_docs_in_path_order(self):
+        self._create_minimal_repo()
+        for name in ("research/platforms/example.md", "docs/guides/overview.md"):
+            page = self.repo_root / name
+            page.parent.mkdir(parents=True)
+            page.write_text("[Home](../../README.md) [Evidence](../sources.md#pricing)\n")
+        (self.repo_root / "docs" / "sources.md").write_text("![Diagram](missing.png)\n")
+        (self.repo_root / "GLOSSARY.md").write_text("[Scope](docs/old-scope.md)\n")
+
+        result = self._run_validator("--json")
+
+        self.assertEqual(7, result.returncode, result.stderr)
+        self.assertEqual([
+            {"code": 7, "message": "GLOSSARY.md: local reference 'docs/old-scope.md' does not exist"},
+            {"code": 7, "message": "docs/sources.md: local reference 'missing.png' does not exist"},
+            {"code": 7, "message": "research/platforms/example.md: local reference '../sources.md#pricing' does not exist"},
+        ], json.loads(result.stdout)["errors"])
+
+    def test_discovery_skips_symlinked_markdown_and_directories(self):
+        self._create_minimal_repo()
+        outside = self.temp_dir / "outside"
+        outside.mkdir()
+        page = outside / "notes.md"
+        page.write_text("[Missing](missing.md)\n")
+        docs = self.repo_root / "docs"
+        docs.mkdir()
+        try:
+            (self.repo_root / "INDEX.md").symlink_to(page)
+            (self.repo_root / "research").symlink_to(outside, target_is_directory=True)
+            (docs / "link.md").symlink_to(page)
+        except OSError as error:
+            self.skipTest(str(error))
+
+        result = self._run_validator("--json")
+
+        self.assertEqual(0, result.returncode, result.stdout)
+
     def _run_validator(self, *args):
         script = Path(__file__).resolve().parent.parent / "scripts" / "validate_repository.py"
         return subprocess.run(

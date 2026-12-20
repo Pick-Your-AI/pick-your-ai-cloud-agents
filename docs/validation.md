@@ -76,7 +76,7 @@ Checks keys and values in `paseo.json` after JSON parsing:
 Runs `git diff --check` and `git diff --cached --check` for unstaged and staged changes. Use `git diff --check main...HEAD` locally to check committed branch changes against the local `main`. Untracked files are outside these checks.
 
 ### 7. Local Documentation References (Exit Code 7)
-Parses Markdown links and images in `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `SUPPORT.md`, and `docs/validation.md`. Paths beginning with `/` resolve from the repository root. Other paths resolve from the source document. Link titles, angle-bracket paths, percent-encoded filenames, reference links, and linked images are handled by the Markdown parser. Code examples are ignored.
+Parses Markdown links and images in `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `SUPPORT.md`, `GLOSSARY.md`, `INDEX.md`, `ROADMAP.md`, and all Markdown files (`*.md`) under `docs/` and `research/`. The check skips symbolic links and source documents that resolve outside the repository. Paths beginning with `/` resolve from the repository root. Other paths resolve from the source document. Link titles, angle-bracket paths, percent-encoded filenames, reference links, and linked images are handled by the Markdown parser. Code examples are ignored.
 
 The check skips external URLs and anchor-only links. It strips fragments and query strings when checking local file existence. Malformed local paths, including encoded NUL characters or invalid UTF-8, produce exit code 7. Outside-repository references produce warnings. HTML links and anchor targets within a file are outside this check.
 

@@ -227,8 +227,27 @@ class Validator:
 
         markdown = create_markdown(renderer="ast", plugins=["table"])
         repo_root = self.repo_root.resolve()
-        for relative_file in ("README.md", "CONTRIBUTING.md", "AGENTS.md", "SUPPORT.md", "docs/validation.md"):
+        documents = ["README.md", "CONTRIBUTING.md", "AGENTS.md", "SUPPORT.md",
+                     "GLOSSARY.md", "INDEX.md", "ROADMAP.md"]
+        for directory in ("docs", "research"):
+            root = repo_root / directory
+            if root.is_symlink():
+                continue
+            documents.extend(sorted(
+                path.relative_to(repo_root).as_posix()
+                for path in root.rglob("*.md")
+                if not path.is_symlink() and path.is_file()
+            ))
+
+        for relative_file in documents:
             md_file = repo_root / relative_file
+            try:
+                if md_file.is_symlink() or repo_root not in md_file.resolve().parents:
+                    continue
+            except (OSError, RuntimeError) as e:
+                reason = getattr(e, "strerror", None) or str(e)
+                self._add_error(7, f"{relative_file}: could not resolve document: {reason}")
+                continue
             content = self._read_file(relative_file, 7, required=False)
             if content is None:
                 continue
