@@ -106,8 +106,9 @@ class Validator:
             return None
 
         try:
+            # Invalid calendar dates in unquoted YAML scalars raise ValueError.
             data = yaml.safe_load(content)
-        except yaml.YAMLError as e:
+        except (yaml.YAMLError, ValueError) as e:
             self._add_error(3, f"{relative_path}: invalid YAML syntax: {e}")
             return None
 
@@ -151,7 +152,7 @@ class Validator:
                     if yaml is not None:
                         try:
                             frontmatter = yaml.safe_load("\n".join(lines[1:closing_line]))
-                        except yaml.YAMLError as e:
+                        except (yaml.YAMLError, ValueError) as e:
                             self._add_error(4, f".github/ISSUE_TEMPLATE/question.md: invalid frontmatter: {e}")
                         else:
                             if not isinstance(frontmatter, dict):

@@ -356,6 +356,25 @@ jobs:
 
         self.assertEqual([], validator.errors)
 
+    def test_invalid_yaml_timestamps_keep_all_diagnostics(self):
+        self._create_minimal_repo()
+        workflow = ".github/workflows/test.yml"
+        template = ".github/ISSUE_TEMPLATE/question.md"
+        (self.repo_root / workflow).write_text("name: 2026-02-29\n")
+        (self.repo_root / template).write_text("---\nname: 2026-12-01T25:00:00Z\n---\n")
+        (self.repo_root / ".github" / "PULL_REQUEST_TEMPLATE.md").write_text("")
+
+        for args in ((), ("--json",)):
+            with self.subTest(args=args):
+                result = self._run_validator(*args)
+                self.assertEqual(4, result.returncode, result.stderr)
+                self.assertEqual("", result.stderr)
+                if args:
+                    errors = json.loads(result.stdout)["errors"]
+                    self.assertEqual([3, 4, 4], [row["code"] for row in errors])
+                for path in (workflow, template, ".github/PULL_REQUEST_TEMPLATE.md"):
+                    self.assertIn(path, result.stdout)
+
     def test_invalid_workflows_report_in_filename_order_across_extensions(self):
         self._create_minimal_repo()
         workflows = self.repo_root / ".github" / "workflows"
