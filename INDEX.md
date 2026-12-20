@@ -13,6 +13,11 @@ Source map for [#13](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/i
 | [Showcase config](.github/showcase.yml) / [render metadata](docs/images/.showcase.json) | Tooling labels and rendering metadata; not platform capabilities or a domain taxonomy. |
 | [paseo.json](paseo.json) | Worktree setup/teardown and diff-check command vocabulary. |
 | [Pullfrog workflow](.github/workflows/pullfrog.yml) | Manual workflow-dispatch agent entry point accepting a caller prompt; ingestion and prompt-rule enforcement are not verified. |
+| [Targeted review workflow](.github/workflows/pullfrog-routine.yml) | Runs targeted reviews of pull request changes and publishes code findings. |
+| [Final review workflow](.github/workflows/pullfrog-final.yml) | Runs independent reviews of the merge candidate and reports the final verdict. |
+| [Review context reader](.github/scripts/pullfrog_context.py) | Collects the candidate diff and its related source, issue, and CI evidence. |
+| [Targeted review controller](.github/scripts/pullfrog_routine.py) | Prepares a targeted review and publishes verified findings on changed lines. |
+| [Final review controller](.github/scripts/pullfrog_final.py) | Verifies specialist results and records the verdict for the reviewed revision. |
 | [CODEOWNERS](.github/CODEOWNERS) | Scoped review ownership for vocabulary foundation files and brand-check exceptions; branch-protection enforcement remains separate. |
 | [Image prompt record](assets/PROMPTS.md) | Historical icon-generation provenance, not an active external-text reader. |
 | [comparison boundary](docs/platform-comparison-scope.md) | Study-specific classification tests for managed platforms, SDKs/frameworks, supporting services and compute infrastructure. |
