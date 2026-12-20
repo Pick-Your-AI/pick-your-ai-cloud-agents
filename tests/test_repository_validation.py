@@ -307,6 +307,7 @@ jobs:
         docs = self.repo_root / "docs"
         docs.mkdir()
         try:
+            (self.repo_root / "INDEX.md").symlink_to(page)
             (self.repo_root / "research").symlink_to(outside, target_is_directory=True)
             (docs / "link.md").symlink_to(page)
         except OSError as error:

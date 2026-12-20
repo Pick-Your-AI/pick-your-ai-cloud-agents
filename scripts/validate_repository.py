@@ -241,6 +241,13 @@ class Validator:
 
         for relative_file in documents:
             md_file = repo_root / relative_file
+            try:
+                if md_file.is_symlink() or repo_root not in md_file.resolve().parents:
+                    continue
+            except (OSError, RuntimeError) as e:
+                reason = getattr(e, "strerror", None) or str(e)
+                self._add_error(7, f"{relative_file}: could not resolve document: {reason}")
+                continue
             content = self._read_file(relative_file, 7, required=False)
             if content is None:
                 continue
