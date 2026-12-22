@@ -19,7 +19,7 @@ This matrix applies the classification tests from `docs/platform-comparison-scop
 | Managed agent platform (L6, passes 3 tests) | Amazon Bedrock AgentCore (Runtime), Vertex AI Agent Runtime, Azure AI Foundry Agent Service, Anthropic Claude Managed Agents (beta), Agents for Amazon Bedrock (Classic) | Compare managed orchestration, isolation, sessions, IAM and deployment; each bounded to a named component/deployment |
 | SDK/framework (L3) | OpenAI Agents SDK, Google ADK, Microsoft Agent Framework, Anthropic Claude SDK | Compare application loop, library primitives and customer-operated deployment; do not penalize for provider-managed runtime absence |
 | Compute infrastructure | Cloud Run, GKE, Azure Container Apps, Azure Functions, AKS | Deployment targets, not standalone SDK identity or alternate orchestration owner |
-| Hosted-tool service | Anthropic server tools (beta), OpenAI HostedMCPTool, AgentCore Code Interpreter/Browser/Gateway, MAF Hosted MCP tools | Evaluate provider-hosted operations separately; not a managed platform unless it passes the three tests |
+| Hosted-tool service | Anthropic server tools, OpenAI HostedMCPTool, AgentCore Code Interpreter/Browser/Gateway, MAF Hosted MCP tools | Evaluate provider-hosted operations separately; not a managed platform unless it passes the three tests |
 
 The separately assessed detailed pages cover 4 offerings: Bedrock Classic, AgentCore, Anthropic, and Azure. OpenAI, Google, and Microsoft framework content is detailed only in this matrix or its T4 crosswalk; it is not an 8-page detailed assessment set.
 
@@ -45,7 +45,7 @@ The separately assessed detailed pages cover 4 offerings: Bedrock Classic, Agent
 - **Dedicated managed agent runtimes (L6):** Amazon Bedrock AgentCore (Runtime), Vertex AI Agent Runtime, Azure AI Foundry Agent Service, Anthropic Claude Managed Agents (beta)
 - **Legacy managed service:** Agents for Amazon Bedrock (Classic) — maintenance mode
 - **Application-operated SDKs/frameworks (L3):** OpenAI Agents SDK, Google ADK, Microsoft Agent Framework, Anthropic Claude SDK
-- **Provider-hosted tool execution:** Anthropic server tools (beta), AgentCore Code Interpreter/Browser/Gateway, OpenAI HostedMCPTool, MAF Hosted MCP tools
+- **Provider-hosted tool execution:** Anthropic server tools, AgentCore Code Interpreter/Browser/Gateway, OpenAI HostedMCPTool, MAF Hosted MCP tools
 
 ---
 
@@ -236,7 +236,7 @@ The separately assessed detailed pages cover 4 offerings: Bedrock Classic, Agent
 | **OpenAI Agents SDK** | Pre-1.0, ZDR blocks tracing, Responses-only fields dropped on Chat Completions | Global API, rate limits | Pre-1.0 (0.24.0) | [OAI-10] Primary docs: ZDR, pre-1.0, Responses-only |
 | **Google ADK (Framework)** | Session restore doesn't reconnect MCP, Ollama requires `ollama_chat` | Global API, Vertex quotas | GA (v2.12.0) | [GADK-10] Primary docs: session restore, Ollama |
 | **Microsoft Agent Framework (MAF)** | GA/LTS term unclear, Go preview, .NET transports limited (stdio only) | Global | GA (v1.22.0) | [MAZ-10] Primary docs: GA/LTS unclear, Go preview |
-| **Anthropic Claude SDK** | SDK loop is application-operated; Managed Agents is separate beta; ZDR eligibility varies by feature (see ANT-11) | Global API, rate limits | SDK GA; Managed Agents beta; server-tool status varies | [ANT-10, ANT-11] Primary docs: Managed Agents, server tools, ZDR eligibility |
+| **Anthropic Claude SDK** | SDK loop is application-operated; Managed Agents is separate beta; ZDR eligibility varies by feature (see ANT-11) | Global API, rate limits | SDK GA; Managed Agents beta; server tools carry no beta label | [ANT-10, ANT-11] Primary docs: Managed Agents, server tools, ZDR eligibility |
 
 ---
 
@@ -263,10 +263,10 @@ The separately assessed detailed pages cover 4 offerings: Bedrock Classic, Agent
 
 | Schema Role | Bedrock Classic | Bedrock AgentCore | Vertex AI Runtime | Azure Foundry Agent Service | Anthropic Managed Agents | OpenAI SDK | ADK | MAF | Anthropic SDK |
 |-------------|-----------------|-------------------|-------------------|----------------------------|-------------------------|------------|-----|-----|---------------|
-| `vendor_platform` | Bedrock Agents (Classic) | Amazon Bedrock AgentCore | Vertex AI Agent Runtime | Azure AI Foundry | Anthropic Agent Platform | OpenAI Agents Platform | Google ADK Platform | Microsoft Agent Framework | Anthropic Agent Platform |
+| `vendor_platform` | Bedrock Agents (Classic) | Amazon Bedrock AgentCore | Vertex AI Agent Runtime | Azure AI Foundry | Claude API (Claude Managed Agents) | OpenAI Platform (OpenAI API) | None (open-source framework) | Microsoft Agent Framework | Claude API |
 | `sdk_framework` | Bedrock SDK (boto3) | AgentCore SDKs (Strands, LangGraph, etc.) | Same as ADK | agent-framework (Py/.NET/Go) | anthropic (Py/JS) | openai-agents (Py/JS) | google-adk (Py/JS) | agent-framework (Py/.NET/Go) | anthropic (Py/JS) |
 | `managed_runtime` | Bedrock Agents | Runtime, Harness | Vertex AI Agent Runtime | AI Foundry Agent Service | Managed Agents (beta) | **None** | **None** | **None** | **None** |
-| `hosted_tool` | Code interpreter, action groups | Gateway, Code Interpreter, Browser | McpToolset, Vertex extensions | Hosted MCP tools, approval modes | Server tools (beta), Tool Runner | HostedMCPTool, code interpreter | McpToolset | Hosted MCP tools, approval modes | Server tools, Tool Runner |
+| `hosted_tool` | Code interpreter, action groups | Gateway, Code Interpreter, Browser | McpToolset, Vertex extensions | Hosted MCP tools, approval modes | Server tools, Tool Runner | HostedMCPTool, code interpreter | McpToolset | Hosted MCP tools, approval modes | Server tools, Tool Runner |
 | `session_store` | Bedrock session mgmt | Memory service | SessionService (DB, Vertex) | App-defined (Redis, SQL, Cosmos) | Managed Agents session history | Sessions (Redis extra) | SessionService (DB, Vertex) | Workflow checkpoints | App-managed SDK state |
 | `telemetry_service` | CloudWatch, X-Ray | Observability (OTEL) | Cloud Trace, OTel | Azure Monitor, OTel | SDK hooks, message batches | OpenAI tracing, OTel | App-level | Built-in OTel | SDK hooks, message batches |
 | `model_offering` | Bedrock models (T1) | Bedrock, OpenAI, Gemini, etc. | Gemini, Vertex (T1) | Azure OpenAI, OpenAI, Anthropic, Ollama (T1) | Claude models (T1) | OpenAI models (T1) | Gemini, Vertex (T1) | Azure OpenAI, OpenAI, Ollama (T1) | Claude models (T1) |
@@ -298,7 +298,7 @@ The separately assessed detailed pages cover 4 offerings: Bedrock Classic, Agent
 
 | Activity | Planned Allocation (hours) | Estimated Equivalent Effort (hours) |
 |----------|---------------------------|-------------------------------------|
-| Worktree setup & environment | 0.25 | 0.25 |
+| Environment setup | 0.25 | 0.25 |
 | Primary source collection (44 unique URLs) | 2.5 | 3.0 |
 | Evidence register creation | 1.5 | 1.75 |
 | Cross-platform capability matrix (10×9) | 2.0 | 2.5 |

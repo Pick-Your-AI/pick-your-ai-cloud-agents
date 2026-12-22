@@ -44,7 +44,7 @@
 | OpenAI Agents SDK | 0.5h | Existing PR #6 fixture — validate/update |
 | Google ADK (Framework) | 0.5h | Existing PR #6 fixture — validate/update |
 | Vertex AI Agent Runtime | 0.75h | Managed runtime; GA status unclear |
-| Anthropic (SDK + Managed Agents beta) | 0.75h | No managed_runtime for SDK; hosted_tool = server tools (beta) |
+| Anthropic (SDK + Managed Agents beta) | 0.75h | No managed_runtime for SDK; hosted_tool = server tools |
 | Microsoft Agent Framework (MAF) | 0.5h | Existing T4 proposal; SDK only |
 | Azure AI Foundry Agent Service | 1.0h | Managed runtime; complex mapping |
 

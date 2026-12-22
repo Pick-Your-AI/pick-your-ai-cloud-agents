@@ -124,7 +124,7 @@
 |-----------|-----|----------------|-------|
 | Managed Runtime | None for SDK loop | Confirmed | Self-hosted only (Managed Agents separate) |
 | Native Session Service | Managed Agents only (separate offering) | Confirmed | SDK state remains application-managed |
-| Server Tools GA | Beta — no timeline | Unknown | Not Python-only; Anthropic-run |
+| Server Tools status | No beta label or beta header on the web_search, web_fetch, code_execution or tool_search pages (checked 2026-12-18) | Documented | Not Python-only; Anthropic-run |
 | Server Tools Isolation | Guarantees not documented | Unknown | Sandbox details not public |
 | MCP Connector Protocol | Version not specified | Unknown | Remote HTTP/SSE only; no local stdio |
 | ZDR + Server Tools | Feature-specific eligibility | Documented | ANT-11 |

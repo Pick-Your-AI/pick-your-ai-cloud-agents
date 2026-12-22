@@ -16,7 +16,7 @@
 - **Model API:** Anthropic Messages API (`/v1/messages`)
 - **Tool Use:** Model returns `tool_use` blocks → application executes → sends `tool_result`
 - **Tool Runner (SDK Helper):** Automates the round-trip (model → tool → model)
-- **Server Tools (Provider-Hosted):** Anthropic-defined tools execute on Anthropic's infrastructure (beta). Customer does not supply implementation. Examples include web_search, web_fetch, code_execution, tool_search.
+- **Server Tools (Provider-Hosted):** Anthropic-defined tools execute on Anthropic's infrastructure. Customer does not supply implementation. The tool pages carry no beta label and require no beta header (checked 2026-12-18). Examples include web_search, web_fetch, code_execution, tool_search.
 - **MCP Connector:** Connects to remote external MCP servers over Streamable HTTP or SSE; local stdio is not supported.
 - **Claude Managed Agents (Beta):** Provider-hosted agent runtime with a managed sandbox and server-side session history. Separate offering from the SDK loop.
 
@@ -245,7 +245,7 @@ Detailed workspace roles, OAuth, cross-organization access and resource-level au
 
 | Schema Role | Anthropic Mapping | Status |
 |-------------|-------------------|--------|
-| `vendor_platform` | Anthropic Agent Platform | ✅ Clear |
+| `vendor_platform` | Claude API | ✅ Clear |
 | `sdk_framework` | `anthropic` (Python), `@anthropic-ai/sdk` (JS) | ✅ T4 proposal exists |
 | `managed_runtime` | Managed Agents (beta) | ✅ Present (beta) |
 | `hosted_tool` | Server tools, Tool Runner | ⚠️ Schema decision pending |

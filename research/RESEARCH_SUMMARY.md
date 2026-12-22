@@ -11,7 +11,7 @@
 
 | Activity | Original Allocation (hours) | Revised Allocation (hours) | Notes |
 |----------|----------------------------|----------------------------|-------|
-| Worktree setup & environment | 0.25 | 0.25 | Git worktree created |
+| Environment setup | 0.25 | 0.25 | — |
 | Primary source collection (44 unique URLs) | 2.5 | 3.0 | Expanded to 9 assessed offerings |
 | Evidence register creation | 1.5 | 1.75 | 64 source records |
 | Cross-platform capability matrix (10×9) | 2.0 | 2.5 | 9 assessed offerings × 10 dimensions |
@@ -99,7 +99,7 @@
 | **Legacy Managed Service** | Agents for Amazon Bedrock (Classic) — maintenance mode |
 | **General-Purpose Managed Compute** | Cloud Run, GKE, Azure Container Apps, Azure Functions, AKS |
 | **Application-Operated SDKs/Frameworks (L3)** | OpenAI Agents SDK, Google ADK, Microsoft Agent Framework, Anthropic Claude SDK |
-| **Provider-Hosted Tool Execution** | OpenAI HostedMCPTool, Anthropic server tools (beta), AgentCore Gateway/Code Interpreter/Browser, MAF Hosted MCP tools |
+| **Provider-Hosted Tool Execution** | OpenAI HostedMCPTool, Anthropic server tools, AgentCore Gateway/Code Interpreter/Browser, MAF Hosted MCP tools |
 
 ### Critical Distinctions
 
