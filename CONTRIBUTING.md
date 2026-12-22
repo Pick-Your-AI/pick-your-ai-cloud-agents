@@ -7,7 +7,7 @@ Follow the [organization contribution policy](https://github.com/Pick-Your-AI/.g
 - Keep research evidence, implementation, and deployed behavior distinct. Label unknown or untested capabilities explicitly.
 - Existing shared contracts remain owned by the research repository. Propose changes through its versioned review process rather than copying and editing generated schemas here.
 - Do not commit credentials, account details, personal or customer data, or large evidence downloads.
-- Submit changes through a pull request. The default branch requires independent approval, including approval after the latest push. Complete any applicable checks before merging.
+- Submit changes through a pull request. The default branch requires approvals from two different reviewers other than the author, including approval after the latest push. Complete any applicable checks before merging.
 
 ## Local checks
 
