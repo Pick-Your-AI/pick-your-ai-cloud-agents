@@ -31,6 +31,8 @@
 
 Research and planning workspace for cloud agent platforms, SDKs, runtimes, and deployment architecture across AWS, OpenAI, Anthropic, and other providers.
 
+A provisional, unaccepted [catalog handoff proposal](handoff/README.md) shows how existing T4 research could reach the catalog pipeline as agent-platform records. It adds no new claims and is not an implementation, provider evaluation or accepted contract.
+
 > [!NOTE]
 > **Status: early research collaboration shell (no accepted provider capability catalog yet).** This repository establishes scope boundaries, a proposed platform-comparison classification test, a local vocabulary foundation, and an offline repository validator. Provider evaluations and delivery backlogs remain in review.
 
@@ -40,21 +42,22 @@ Research and planning workspace for cloud agent platforms, SDKs, runtimes, and d
 
 ## Install
 
-Clone the repository and install the pinned validation dependencies (Python 3.8+, PyYAML, Mistune):
+Clone the repository and install the pinned validation dependencies (Python 3.11+, PyYAML, Mistune, jsonschema):
 
 ```bash
 git clone https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents.git
 cd pick-your-ai-cloud-agents
-python -m pip install -r requirements-repository-validation.txt
+python -m pip install -r requirements-repository-validation.txt -r requirements-validation.txt
 ```
 
 ## Quick Start
 
-Install the pinned validation dependencies (Python 3.8+, PyYAML, Mistune) and run the offline repository conformance validator and unit tests:
+Install the pinned validation dependencies (Python 3.11+, PyYAML, Mistune, jsonschema) and run the offline repository conformance validator and unit tests:
 
 ```bash
-python -m pip install -r requirements-repository-validation.txt
+python -m pip install -r requirements-repository-validation.txt -r requirements-validation.txt
 python scripts/validate_repository.py
+python scripts/validate_handoff.py
 python -m unittest discover -s tests -v
 ```
 
