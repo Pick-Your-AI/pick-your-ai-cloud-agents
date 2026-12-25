@@ -36,7 +36,7 @@ Research and planning workspace for cloud agent platforms, SDKs, runtimes, and d
 
 - **GitHub Project:** [Pick Your AI — Research — Cloud Agents (#12)](https://github.com/orgs/Pick-Your-AI/projects/12)
 - **Teams:** [Cloud Agents](https://github.com/orgs/Pick-Your-AI/teams/cloud-agents) · [Lead Maintainers — Cloud Agents](https://github.com/orgs/Pick-Your-AI/teams/lead-maintainers-cloud-agents)
-- **Initial delegated team maintainer:** [@oxfern](https://github.com/oxfern) (live GitHub membership and issue assignments are authoritative)
+- **Initial delegated team maintainer:** [@lmist](https://github.com/lmist) (live GitHub membership and issue assignments are authoritative)
 
 ## Install
 
