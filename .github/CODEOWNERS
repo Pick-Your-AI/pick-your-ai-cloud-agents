@@ -1,3 +1,5 @@
+* @Pick-Your-AI/lead-maintainers-cloud-agents
+
 # Scoped review ownership for cloud-agents vocabulary foundation files (Refs #15).
 # GitHub branch-protection enforcement and team write access are configured separately.
 /INDEX.md             @Pick-Your-AI/lead-maintainers-cloud-agents
