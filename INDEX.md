@@ -26,6 +26,7 @@ Source map for [#13](https://github.com/Pick-Your-AI/pick-your-ai-cloud-agents/i
 | [llms.txt](llms.txt) | Published repository-file entry point for agents. |
 | [CI workflows](.github/workflows/ci.yml), [brand check](.github/workflows/brand-check.yml), [.brand-check.yml](.brand-check.yml) | Repository CI validation, brand-check workflow, and brand-check exceptions; automation config, not domain vocabulary. |
 | [Validation dependencies](requirements-repository-validation.txt) | Pinned Python dependencies for `scripts/validate_repository.py`; tooling config, not domain terms. |
+| [Handoff proposal](handoff/README.md), [record schema](handoff/agent-platform-record.schema.json), [Google fixture](handoff/fixtures/google-adk.provisional.json), [OpenAI fixture](handoff/fixtures/openai-agents.provisional.json), [handoff validator](scripts/validate_handoff.py), [handoff tests](tests/test_handoff.py), [handoff dependencies](requirements-validation.txt) | Provisional producer-side handoff shape and offline checks; no accepted platform taxonomy or catalog record. |
 | [License](LICENSE), [.gitignore](.gitignore) | Repository MIT license and Git ignore rules; metadata only, not domain vocabulary. |
 
 The [extracted report](https://github.com/Pick-Your-AI/Knowledge-Base/issues/5#issuecomment-7499795391) is a lead, not an authoritative schema: it predates the validator, omits some instruction/validation sources and suggests non-existent upper IDs such as `Software` and `Process`. Its prose status lists are not enums.
