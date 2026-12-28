@@ -69,7 +69,7 @@
 - **Claude Managed Agents:** Provider-managed server-side session history
 - **Application-Managed:** Claude SDK customers may store conversation history and context themselves
 - **SDK Helpers:** Message history management in the SDK
-- **Not established:** Conversations API support for a general agent session store (ANT-03 source page returns 404)
+- **Not established:** Conversations API support for a general agent session store (not found in the sources read)
 
 **Evidence:** [ANT-03] https://platform.claude.com/docs/en/managed-agents/overview
 
@@ -192,7 +192,7 @@ Detailed workspace roles, OAuth, cross-organization access and resource-level au
 
 **Model Support:** Claude models only (no multi-provider routing in SDK)
 
-**Evidence:** [ANT-10] https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview; [ANT-11] https://platform.claude.com/docs/en/managed-agents/overview
+- **Evidence:** [ANT-10] https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview; [ANT-11] https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#feature-eligibility
 
 ---
 
@@ -248,7 +248,7 @@ Detailed workspace roles, OAuth, cross-organization access and resource-level au
 | `vendor_platform` | Claude API | ✅ Clear |
 | `sdk_framework` | `anthropic` (Python), `@anthropic-ai/sdk` (JS) | ✅ T4 proposal exists |
 | `managed_runtime` | Managed Agents (beta) | ✅ Present (beta) |
-| `hosted_tool` | Server tools, Tool Runner | ⚠️ Schema decision pending |
+| `hosted_tool` | Server tools (Tool Runner runs in the application process, not provider-hosted) | ⚠️ Schema decision pending |
 | `session_store` | Managed Agents session history / application-managed SDK state | ⚠️ Treat SDK and hosted runtime state separately |
 | `telemetry_service` | SDK hooks, message batches | ⚠️ Not a monitoring_stack |
 | `model_offering` | Claude models (T1: `t1-model-sonnet55-anthropic.json`) | ✅ T1 exists |

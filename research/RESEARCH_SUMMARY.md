@@ -19,7 +19,7 @@
 | Gap/uncertainty analysis | 1.0 | 1.25 | Expanded scope |
 | Schema mapping & T4 compatibility | 1.0 | 1.5 | 9 assessed offerings + multi-runtime |
 | Integration strategy (Phase B) | 0.5 | 0.5 | Updated for 9 assessed offerings |
-| **Total Original Allocation** | **10.0** | — | Authorized budget ceiling |
+| **Total Original Allocation** | **10.75** | — | Row allocations attributed to a 10.0-hour authorized ceiling |
 | **Revised Estimated Equivalent Effort** | — | **13.75** | Exceeds budget due to scope expansion |
 
 **Effort Reporting Clarification:**
@@ -34,17 +34,17 @@
 
 | File | Location | Lines | Description |
 |------|----------|-------|-------------|
-| `EVIDENCE_REGISTER.md` | `research/evidence/` | 170 | 64 evidence entries (44 unique URLs) |
-| `CAPABILITY_MATRIX.md` | `research/matrix/` | 420 | 10 dimensions × 9 offerings + schema mapping |
-| `GAP_ANALYSIS.md` | `research/matrix/` | 240 | Per-platform gaps, cross-cutting uncertainties |
-| `INTEGRATION_STRATEGY.md` | `research/matrix/` | 210 | Phase B plan (deferred) |
-| `AGENTS_FOR_AMAZON_BEDROCK_CLASSIC.md` | `research/platforms/` | 251 | Legacy Bedrock assessment |
-| `AMAZON_BEDROCK_AGENTCORE.md` | `research/platforms/` | 278 | AgentCore assessment (bounded to Runtime) |
-| `ANTHROPIC.md` | `research/platforms/` | 280 | Anthropic assessment (SDK + Managed Agents + Server Tools) |
-| `AZURE_AI.md` | `research/platforms/` | 450 | MAF + Azure Foundry Agent Service assessment |
-| `RESEARCH_SUMMARY.md` | `research/` | 180 | This summary |
+| `EVIDENCE_REGISTER.md` | `research/evidence/` | 150 | 64 evidence entries (44 unique URLs) |
+| `CAPABILITY_MATRIX.md` | `research/matrix/` | 331 | 10 dimensions × 9 offerings + schema mapping |
+| `GAP_ANALYSIS.md` | `research/matrix/` | 219 | Per-platform gaps, cross-cutting uncertainties |
+| `INTEGRATION_STRATEGY.md` | `research/matrix/` | 196 | Phase B plan (deferred) |
+| `AGENTS_FOR_AMAZON_BEDROCK_CLASSIC.md` | `research/platforms/` | 252 | Legacy Bedrock assessment |
+| `AMAZON_BEDROCK_AGENTCORE.md` | `research/platforms/` | 296 | AgentCore assessment (bounded to Runtime) |
+| `ANTHROPIC.md` | `research/platforms/` | 259 | Anthropic assessment (SDK + Managed Agents + Server Tools) |
+| `AZURE_AI.md` | `research/platforms/` | 525 | MAF + Azure Foundry Agent Service assessment |
+| `RESEARCH_SUMMARY.md` | `research/` | 157 | This summary |
 
-**Total: 9 research documents, ~2,479 lines**
+**Total: 9 research documents, ~2,385 lines**
 
 ---
 
@@ -123,7 +123,7 @@
   3. `model_offering` acceptance criteria
   4. Multiple `managed_runtime` per platform (AgentCore: Runtime; Azure: Foundry Agent Service + Container Apps + Functions)
   5. Legacy vs current platform distinction (Bedrock Classic vs AgentCore)
-  5. Separate `vendor_platform` records for MAF vs Azure AI Foundry Agent Service
+  6. Separate `vendor_platform` records for MAF vs Azure AI Foundry Agent Service
 - Records will remain `provisional`/`withheld` per PR #6 design
 
 ---
