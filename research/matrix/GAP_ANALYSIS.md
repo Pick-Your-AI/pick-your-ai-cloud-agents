@@ -79,7 +79,7 @@
 | MCP Connector Protocol | Version not specified | Unknown | Remote HTTP/SSE only |
 | Server Tools Isolation | Guarantees not documented | Unknown | Sandbox details not public |
 | ZDR Eligibility | Not eligible except self-hosted | Confirmed | Per Managed Agents overview |
-| Fine-Grained IAM | Not available | Confirmed | Workspace-level only |
+| Fine-Grained IAM | Not available | Unverified | Workspace-level only; ANT-06 admin page 404 |
 | OTel/Tracing Export | Not documented | Unknown | Not in overview |
 
 ### OpenAI Agents SDK
@@ -128,7 +128,7 @@
 | Server Tools Isolation | Guarantees not documented | Unknown | Sandbox details not public |
 | MCP Connector Protocol | Version not specified | Unknown | Remote HTTP/SSE only; no local stdio |
 | ZDR + Server Tools | Feature-specific eligibility | Documented | ANT-11 |
-| Fine-Grained IAM | Not available | Confirmed | Workspace-level only |
+| Fine-Grained IAM | Not available | Unverified | Workspace-level only; ANT-06 admin page 404 |
 | OTel/Tracing Export | Not documented | Unknown | SDK hooks only |
 | Admin API Page | Organizations page returns 404 | Unverified | IAM details remain unverified |
 
@@ -196,15 +196,15 @@
 | Execution Architecture | 9/9 complete | High |
 | Runtime Isolation | 9/9 complete | High |
 | Session/State | 9/9 complete | Medium (some Unverified) |
-| Tool Execution | 9/9 complete | High |
+| Tool Execution | 9/9 complete | Medium (Bedrock Classic Unverified) |
 | Orchestration | 9/9 complete | Medium (some Unverified) |
-| IAM | 9/9 complete | Medium (Anthropic Unverified) |
+| IAM | 9/9 complete | Medium (Anthropic and Bedrock Classic Unverified) |
 | Observability | 9/9 complete | Medium (Anthropic, Managed Agents limited) |
 | Deployment | 9/9 complete | High |
 | Interoperability | 9/9 complete | Medium (MCP details gaps, protocol versions) |
 | Limitations | 9/9 complete | High |
 
-**Overall Confidence:** High for confirmed capabilities; Medium for MCP details, AgentCore service maturity, schema mapping decisions, and classification boundary acceptance.
+**Overall Confidence:** High for confirmed capabilities; Medium for any dimension resting on an Unverified register row (Bedrock Classic session, orchestration, tool execution and IAM; Anthropic IAM), MCP details, AgentCore service maturity, schema mapping decisions, and classification boundary acceptance.
 
 ---
 
